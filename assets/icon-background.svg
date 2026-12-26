@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+<linearGradient id="gA" gradientUnits="userSpaceOnUse" x1="300" y1="280" x2="724" y2="744"><stop offset="0" stop-color="#99f6e4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<linearGradient id="gB" gradientUnits="userSpaceOnUse" x1="300" y1="280" x2="724" y2="744"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#16506b"/><stop offset="1" stop-color="#071522"/></radialGradient>
+</defs><rect width="1024" height="1024" fill="url(#glow)"/></svg>

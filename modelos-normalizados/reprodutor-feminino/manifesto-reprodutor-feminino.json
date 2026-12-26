@@ -1,0 +1,245 @@
+{
+ "fonte": "Human Reference Atlas 3D Reference Object Library (Visible Human Female), via NIH 3D — CC BY 4.0",
+ "unidades": "metros, eixo Y para cima, frente +Z, direito do paciente em -X, no mesmo referencial do corpo BodyParts3D do projeto",
+ "alinhamento": {
+  "metodo": "peças extraídas do atlas público e deslocadas como um bloco rígido: +0,100 m em Z para o referencial do projeto, mais +0,050 m em Y e +0,030 m em Z para sair de dentro da bexiga masculina. As mamas e ductos lactíferos NÃO receberam o deslocamento extra.",
+  "nota": "Útero, tubas e ovários ficam livres da bexiga e do reto masculinos. O colo do útero (~28%) e a vagina (~44%) ainda têm parte do volume dentro do reto masculino do projeto: é uma limitação de colocar órgãos femininos num corpo masculino."
+ },
+ "ocultar_no_modo_feminino": [
+  "FJ3132",
+  "FJ3133",
+  "FJ3134",
+  "FJ3135",
+  "FJ3136",
+  "FJ3137",
+  "FJ3138",
+  "FJ3139",
+  "FJ3140",
+  "FJ3141",
+  "FJ3142",
+  "FJ3143"
+ ],
+ "ocultar_no_modo_feminino_nomes": "pênis (corpo cavernoso, corpo esponjoso, glande), ductos deferentes, epidídimos, vesículas seminais, testículos, próstata",
+ "pecas": [
+  {
+   "id": "utero",
+   "nome_en": "Uterus",
+   "nome_pt": "Útero",
+   "grupo": "utero",
+   "triangulos": 2685,
+   "limites_m": [
+    [
+     -0.0205,
+     0.9257,
+     0.0766
+    ],
+    [
+     0.0205,
+     0.9612,
+     0.1205
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "colo_do_utero",
+   "nome_en": "Uterine cervix",
+   "nome_pt": "Colo do útero (cérvix)",
+   "grupo": "utero",
+   "triangulos": 1199,
+   "limites_m": [
+    [
+     -0.0087,
+     0.9142,
+     0.0618
+    ],
+    [
+     0.0126,
+     0.9431,
+     0.0861
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "vagina",
+   "nome_en": "Vagina",
+   "nome_pt": "Vagina",
+   "grupo": "vagina",
+   "triangulos": 1200,
+   "limites_m": [
+    [
+     -0.014,
+     0.9104,
+     0.0576
+    ],
+    [
+     0.0159,
+     0.9337,
+     0.0829
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "tuba_uterina_esq",
+   "nome_en": "Left fallopian tube",
+   "nome_pt": "Tuba uterina esquerda",
+   "grupo": "tubas",
+   "triangulos": 1800,
+   "limites_m": [
+    [
+     0.0199,
+     0.9489,
+     0.096
+    ],
+    [
+     0.0501,
+     0.9934,
+     0.1145
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "tuba_uterina_dir",
+   "nome_en": "Right fallopian tube",
+   "nome_pt": "Tuba uterina direita",
+   "grupo": "tubas",
+   "triangulos": 1799,
+   "limites_m": [
+    [
+     -0.047,
+     0.9479,
+     0.09
+    ],
+    [
+     -0.0201,
+     0.9925,
+     0.1109
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "ovario_esq",
+   "nome_en": "Left ovary",
+   "nome_pt": "Ovário esquerdo",
+   "grupo": "ovarios",
+   "triangulos": 424,
+   "limites_m": [
+    [
+     0.0403,
+     0.957,
+     0.0973
+    ],
+    [
+     0.0499,
+     0.9809,
+     0.1078
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "ovario_dir",
+   "nome_en": "Right ovary",
+   "nome_pt": "Ovário direito",
+   "grupo": "ovarios",
+   "triangulos": 410,
+   "limites_m": [
+    [
+     -0.0493,
+     0.9569,
+     0.0972
+    ],
+    [
+     -0.0397,
+     0.9809,
+     0.1078
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "glandula_mamaria_esq",
+   "nome_en": "Left mammary gland",
+   "nome_pt": "Glândula mamária esquerda",
+   "grupo": "mama",
+   "triangulos": 2763,
+   "limites_m": [
+    [
+     0.0585,
+     1.2103,
+     0.1819
+    ],
+    [
+     0.1204,
+     1.3206,
+     0.2365
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "glandula_mamaria_dir",
+   "nome_en": "Right mammary gland",
+   "nome_pt": "Glândula mamária direita",
+   "grupo": "mama",
+   "triangulos": 2757,
+   "limites_m": [
+    [
+     -0.1215,
+     1.2123,
+     0.1812
+    ],
+    [
+     -0.0586,
+     1.3224,
+     0.2361
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "ductos_lactiferos_esq",
+   "nome_en": "Left lactiferous ducts",
+   "nome_pt": "Ductos lactíferos esquerdos",
+   "grupo": "mama",
+   "triangulos": 1594,
+   "limites_m": [
+    [
+     0.0673,
+     1.2134,
+     0.1918
+    ],
+    [
+     0.1188,
+     1.3144,
+     0.2487
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  },
+  {
+   "id": "ductos_lactiferos_dir",
+   "nome_en": "Right lactiferous ducts",
+   "nome_pt": "Ductos lactíferos direitos",
+   "grupo": "mama",
+   "triangulos": 1593,
+   "limites_m": [
+    [
+     -0.1195,
+     1.2152,
+     0.1911
+    ],
+    [
+     -0.0679,
+     1.3163,
+     0.2485
+    ]
+   ],
+   "fonte": "Human Reference Atlas (Visible Human Female), CC BY 4.0"
+  }
+ ]
+}

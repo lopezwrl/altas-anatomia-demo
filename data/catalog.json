@@ -1,0 +1,163 @@
+[
+  {
+    "id": "esqueleto-completo",
+    "titulo": "Esqueleto Humano Completo",
+    "subtitulo": "Todos os 206+ ossos do corpo",
+    "regiao": "tronco",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/esqueleto-completo.svg",
+    "focoInicialNoId": "corpo"
+  },
+  {
+    "id": "cranio-e-face",
+    "titulo": "Crânio e Viscerocrânio",
+    "subtitulo": "Neurocrânio, ossos faciais e cavidades",
+    "regiao": "cabeca",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/cranio.svg",
+    "focoInicialNoId": "cranio"
+  },
+  {
+    "id": "mandibula-e-dentes",
+    "titulo": "Mandíbula e Arcada Dentária",
+    "subtitulo": "Dentes superiores, inferiores e mandíbula",
+    "regiao": "cabeca",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/mandibula.svg",
+    "focoInicialNoId": "mandibula"
+  },
+  {
+    "id": "coluna-vertebral-completa",
+    "titulo": "Coluna Vertebral",
+    "subtitulo": "Vértebras cervicais, torácicas, lombares e sacro",
+    "regiao": "tronco",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/coluna.svg",
+    "focoInicialNoId": "coluna-vertebral"
+  },
+  {
+    "id": "caixa-toracica",
+    "titulo": "Caixa Torácica e Esterno",
+    "subtitulo": "Costelas verdadeiras, falsas, flutuantes e esterno",
+    "regiao": "tronco",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/torax.svg",
+    "focoInicialNoId": "torax-osseo"
+  },
+  {
+    "id": "coracao-e-vasos",
+    "titulo": "Coração e Grandes Vasos",
+    "subtitulo": "Artéria pulmonar, aorta, miocárdio e circulação coronária",
+    "regiao": "tronco",
+    "sistema": "cardiovascular",
+    "arquivoGlb": "/models/coracao.glb",
+    "arquivoMiniatura": "/thumbs/torax.svg",
+    "focoInicialNoId": "coracao"
+  },
+  {
+    "id": "pelve-e-quadril",
+    "titulo": "Pelve e Cíngulo Pélvico",
+    "subtitulo": "Ílio, ísquio, púbis e sacro",
+    "regiao": "tronco",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/pelve.svg",
+    "focoInicialNoId": "cingulo-pelvico"
+  },
+  {
+    "id": "membro-superior",
+    "titulo": "Cíngulo Escapular e Braço",
+    "subtitulo": "Escápula, clavícula, úmero, rádio e ulna",
+    "regiao": "membro-superior",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/membro-superior.svg",
+    "focoInicialNoId": "membros-superiores"
+  },
+  {
+    "id": "mao-e-punho",
+    "titulo": "Mão e Ossos do Carpo",
+    "subtitulo": "Carpo, metacarpos e falanges",
+    "regiao": "membro-superior",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/mao.svg",
+    "focoInicialNoId": "mao"
+  },
+  {
+    "id": "membro-inferior",
+    "titulo": "Coxa, Joelho e Perna",
+    "subtitulo": "Fêmur, patela, tíbia e fíbula",
+    "regiao": "membro-inferior",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/membro-inferior.svg",
+    "focoInicialNoId": "coxa-joelho-perna"
+  },
+  {
+    "id": "pe-e-tornozelo",
+    "titulo": "Pé e Ossos do Tarso",
+    "subtitulo": "Tarso, metatarsos e falanges podais",
+    "regiao": "membro-inferior",
+    "sistema": "esqueletico",
+    "arquivoGlb": "/models/esqueleto.glb",
+    "arquivoMiniatura": "/thumbs/pe.svg",
+    "focoInicialNoId": "pe"
+  },
+  {
+    "id": "musculos-completo",
+    "titulo": "Sistema Muscular Completo",
+    "subtitulo": "Camadas superficial, intermediária e profunda",
+    "regiao": "tronco",
+    "sistema": "muscular",
+    "arquivoGlb": "/models/musculos.glb",
+    "arquivoMiniatura": "/thumbs/musculos-completo.svg",
+    "focoInicialNoId": "muscular"
+  },
+  {
+    "id": "musculos-cabeca",
+    "titulo": "Músculos da Cabeça e Pescoço",
+    "subtitulo": "Mímica facial, mastigação e região cervical",
+    "regiao": "cabeca",
+    "sistema": "muscular",
+    "arquivoGlb": "/models/musculos.glb",
+    "arquivoMiniatura": "/thumbs/musculos-cabeca.svg",
+    "focoInicialNoId": "musculos-cabeca-pescoco"
+  },
+  {
+    "id": "musculos-tronco",
+    "titulo": "Músculos do Tronco e Abdome",
+    "subtitulo": "Peitorais, reto abdominal, oblíquos e dorso",
+    "regiao": "tronco",
+    "sistema": "muscular",
+    "arquivoGlb": "/models/musculos.glb",
+    "arquivoMiniatura": "/thumbs/musculos-tronco.svg",
+    "focoInicialNoId": "musculos-tronco"
+  },
+  {
+    "id": "musculos-membro-superior",
+    "titulo": "Músculos do Membro Superior",
+    "subtitulo": "Deltoide, bíceps, tríceps e antebraço",
+    "regiao": "membro-superior",
+    "sistema": "muscular",
+    "arquivoGlb": "/models/musculos.glb",
+    "arquivoMiniatura": "/thumbs/musculos-membro-superior.svg",
+    "focoInicialNoId": "musculos-membro-superior"
+  },
+  {
+    "id": "musculos-membro-inferior",
+    "titulo": "Músculos do Membro Inferior",
+    "subtitulo": "Glúteos, quadríceps, isquiotibiais e panturrilha",
+    "regiao": "membro-inferior",
+    "sistema": "muscular",
+    "arquivoGlb": "/models/musculos.glb",
+    "arquivoMiniatura": "/thumbs/musculos-membro-inferior.svg",
+    "focoInicialNoId": "musculos-membro-inferior"
+  }
+]
+

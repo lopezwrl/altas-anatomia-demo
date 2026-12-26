@@ -1,0 +1,278 @@
+[
+  {
+    "id": "pin-glabela",
+    "estruturaId": "osso-frontal",
+    "malhaAssociada": "Frontal bone.001",
+    "nome": {
+      "pt": "Glabela",
+      "en": "Glabella",
+      "la": "Glabella"
+    },
+    "posicao": [0, 1.646, 0.088],
+    "hasteDirecao": [0, 0.04, 0.06]
+  },
+  {
+    "id": "pin-bregma",
+    "estruturaId": "neurocranio",
+    "malhaAssociada": "Frontal bone.001",
+    "nome": {
+      "pt": "Bregma (Sutura Coronal e Sagital)",
+      "en": "Bregma",
+      "la": "Bregma"
+    },
+    "posicao": [0, 1.699, 0.025],
+    "hasteDirecao": [0, 0.06, 0.02]
+  },
+  {
+    "id": "pin-processo-mastoide",
+    "estruturaId": "ossos-temporais",
+    "malhaAssociada": "Temporal bone.r.001",
+    "nome": {
+      "pt": "Processo Mastoide",
+      "en": "Mastoid process",
+      "la": "Processus mastoideus"
+    },
+    "posicao": [-0.065, 1.565, -0.025],
+    "hasteDirecao": [-0.05, -0.03, -0.02]
+  },
+  {
+    "id": "pin-angulo-mandibula",
+    "estruturaId": "mandibula",
+    "malhaAssociada": "Mandible.001",
+    "nome": {
+      "pt": "Ângulo da Mandíbula",
+      "en": "Angle of mandible",
+      "la": "Angulus mandibulae"
+    },
+    "posicao": [-0.052, 1.515, 0.010],
+    "hasteDirecao": [-0.04, -0.03, 0.02]
+  },
+  {
+    "id": "pin-processo-coronoide",
+    "estruturaId": "mandibula",
+    "malhaAssociada": "Mandible.001",
+    "nome": {
+      "pt": "Processo Coronoide",
+      "en": "Coronoid process of mandible",
+      "la": "Processus coronoideus mandibulae"
+    },
+    "posicao": [-0.045, 1.565, 0.032],
+    "hasteDirecao": [-0.03, 0.04, 0.03]
+  },
+  {
+    "id": "pin-processo-alveolar",
+    "estruturaId": "mandibula",
+    "malhaAssociada": "Mandible.001",
+    "nome": {
+      "pt": "Processo Alveolar Mandibular",
+      "en": "Alveolar part of mandible",
+      "la": "Pars alveolaris mandibulae"
+    },
+    "posicao": [0, 1.528, 0.084],
+    "hasteDirecao": [0, 0.03, 0.06]
+  },
+  {
+    "id": "pin-incisura-jugular",
+    "estruturaId": "esterno",
+    "malhaAssociada": "Manubrium of sternum.001",
+    "nome": {
+      "pt": "Incisura Jugular (Fúrcula Esternal)",
+      "en": "Jugular notch / Suprasternal notch",
+      "la": "Incisura jugularis"
+    },
+    "posicao": [0, 1.385, 0.058],
+    "hasteDirecao": [0, 0.04, 0.05]
+  },
+  {
+    "id": "pin-angulo-esternal",
+    "estruturaId": "esterno",
+    "malhaAssociada": "Manubrium of sternum.001",
+    "nome": {
+      "pt": "Ângulo Esternal (Ângulo de Louis)",
+      "en": "Sternal angle (Angle of Louis)",
+      "la": "Angulus sterni"
+    },
+    "posicao": [0, 1.340, 0.085],
+    "hasteDirecao": [0, 0.03, 0.06]
+  },
+  {
+    "id": "pin-processo-xifoide",
+    "estruturaId": "esterno",
+    "malhaAssociada": "Xiphoid process.001",
+    "nome": {
+      "pt": "Processo Xifoide",
+      "en": "Xiphoid process",
+      "la": "Processus xiphoideus"
+    },
+    "posicao": [0, 1.232, 0.110],
+    "hasteDirecao": [0, -0.04, 0.05]
+  },
+  {
+    "id": "pin-acromio",
+    "estruturaId": "cingulo-superior",
+    "malhaAssociada": "Scapula.r.001",
+    "nome": {
+      "pt": "Acrômio da Escápula",
+      "en": "Acromion",
+      "la": "Acromion"
+    },
+    "posicao": [-0.170, 1.410, -0.040],
+    "hasteDirecao": [-0.05, 0.04, -0.02]
+  },
+  {
+    "id": "pin-olecrano",
+    "estruturaId": "braco-antebraco",
+    "malhaAssociada": "Ulna.r.001",
+    "nome": {
+      "pt": "Olécrano da Ulna (Cotovelo)",
+      "en": "Olecranon",
+      "la": "Olecranon"
+    },
+    "posicao": [-0.235, 1.100, -0.055],
+    "hasteDirecao": [-0.04, -0.03, -0.05]
+  },
+  {
+    "id": "pin-espinha-iliaca",
+    "estruturaId": "cingulo-pelvico",
+    "malhaAssociada": "Hip bone.r.001",
+    "nome": {
+      "pt": "Espinha Ilíaca Ântero-Superior (EIAS)",
+      "en": "Anterior superior iliac spine (ASIS)",
+      "la": "Spina iliaca anterior superior"
+    },
+    "posicao": [-0.125, 0.940, 0.055],
+    "hasteDirecao": [-0.05, 0.03, 0.05]
+  },
+  {
+    "id": "pin-patela",
+    "estruturaId": "coxa-joelho-perna",
+    "malhaAssociada": "Patella.r.001",
+    "nome": {
+      "pt": "Patela (Rótula do Joelho)",
+      "en": "Patella (Kneecap)",
+      "la": "Patella"
+    },
+    "posicao": [-0.084, 0.444, 0.022],
+    "hasteDirecao": [-0.03, 0.03, 0.06]
+  },
+  {
+    "id": "pin-maleolo-lateral",
+    "estruturaId": "coxa-joelho-perna",
+    "malhaAssociada": "Fibula.r.001",
+    "nome": {
+      "pt": "Maléolo Lateral (Tornozelo)",
+      "en": "Lateral malleolus",
+      "la": "Malleolus lateralis"
+    },
+    "posicao": [-0.105, 0.080, -0.035],
+    "hasteDirecao": [-0.05, -0.02, -0.02]
+  },
+  {
+    "id": "pin-arteria-pulmonar-dir",
+    "estruturaId": "arteria-pulmonar-direita",
+    "malhaAssociada": "Left pulmonary artery",
+    "nome": {
+      "pt": "Artéria Pulmonar",
+      "en": "Pulmonary artery",
+      "la": "Arteria pulmonalis"
+    },
+    "posicao": [0.056, 1.313, -0.020],
+    "hasteDirecao": [0.04, 0.05, 0]
+  },
+  {
+    "id": "pin-tronco-pulmonar",
+    "estruturaId": "tronco-pulmonar",
+    "malhaAssociada": "Pulmonary trunk",
+    "nome": {
+      "pt": "Tronco Pulmonar",
+      "en": "Pulmonary trunk",
+      "la": "Truncus pulmonalis"
+    },
+    "posicao": [0.028, 1.341, 0.044],
+    "hasteDirecao": [0.03, 0.04, 0.04]
+  },
+  {
+    "id": "pin-aorta-arco",
+    "estruturaId": "aorta",
+    "malhaAssociada": "Aortic arch",
+    "nome": {
+      "pt": "Arco da Aorta",
+      "en": "Aortic arch",
+      "la": "Arcus aortae"
+    },
+    "posicao": [0.012, 1.376, 0.000],
+    "hasteDirecao": [0.02, 0.05, -0.02]
+  },
+  {
+    "id": "pin-tronco-braquiocefalico",
+    "estruturaId": "aorta",
+    "malhaAssociada": "Brachiocephalic trunk",
+    "nome": {
+      "pt": "Tronco Braquiocefálico",
+      "en": "Brachiocephalic trunk",
+      "la": "Truncus brachiocephalicus"
+    },
+    "posicao": [-0.001, 1.398, 0.015],
+    "hasteDirecao": [-0.02, 0.05, 0]
+  },
+  {
+    "id": "pin-veia-cava-superior",
+    "estruturaId": "veia-cava-superior",
+    "malhaAssociada": "Superior vena cava",
+    "nome": {
+      "pt": "Veia Cava Superior",
+      "en": "Superior vena cava",
+      "la": "Vena cava superior"
+    },
+    "posicao": [-0.016, 1.359, 0.019],
+    "hasteDirecao": [-0.04, 0.04, 0]
+  },
+  {
+    "id": "pin-ventriculo-esquerdo",
+    "estruturaId": "ventriculo-esquerdo",
+    "malhaAssociada": "Left ventricle",
+    "nome": {
+      "pt": "Ventrículo Esquerdo (Miocárdio)",
+      "en": "Left ventricle",
+      "la": "Ventriculus sinister"
+    },
+    "posicao": [0.045, 1.250, 0.035],
+    "hasteDirecao": [0.05, -0.03, 0.04]
+  },
+  {
+    "id": "pin-ventriculo-direito",
+    "estruturaId": "ventriculo-direito",
+    "malhaAssociada": "Right ventricle",
+    "nome": {
+      "pt": "Ventrículo Direito",
+      "en": "Right ventricle",
+      "la": "Ventriculus dexter"
+    },
+    "posicao": [0.015, 1.265, 0.045],
+    "hasteDirecao": [-0.04, -0.02, 0.04]
+  },
+  {
+    "id": "pin-arteria-coronaria-lad",
+    "estruturaId": "arteria-coronaria-esquerda",
+    "malhaAssociada": "Anterior interventricular artery",
+    "nome": {
+      "pt": "Artéria Coronária Esquerda (Ramo Interventricular Anterior - LAD)",
+      "en": "Left anterior descending artery (LAD)",
+      "la": "Ramus interventricularis anterior"
+    },
+    "posicao": [0.055, 1.284, 0.051],
+    "hasteDirecao": [0.04, 0.03, 0.05]
+  },
+  {
+    "id": "pin-veia-cardiaca-magna",
+    "estruturaId": "veia-cardiaca-magna",
+    "malhaAssociada": "Great cardiac vein",
+    "nome": {
+      "pt": "Veia Cardíaca Magna",
+      "en": "Great cardiac vein",
+      "la": "Vena cordis magna"
+    },
+    "posicao": [0.035, 1.295, 0.042],
+    "hasteDirecao": [0.03, -0.03, 0.04]
+  }
+]

@@ -1,0 +1,677 @@
+{
+ "fonte": "Z-Anatomy (CC BY-SA 4.0)",
+ "unidades": "metros, eixo Y para cima",
+ "pecas": [
+  {
+   "id": "anteromedial_basal_segmental_bronchus_of_left_lung",
+   "nome_en": "(Anteromedial basal segmental bronchus of left lung)",
+   "nome_pt": "Brônquio segmentar basal anteromedial do pulmão esquerdo",
+   "tipo": "bronquio",
+   "triangulos": 2880,
+   "limites_m": [
+    [
+     0.0731,
+     1.2001,
+     0.0762
+    ],
+    [
+     0.1281,
+     1.2992,
+     0.1386
+    ]
+   ]
+  },
+  {
+   "id": "anterior_basal_segmental_bronchus_of_left_lung_bviii",
+   "nome_en": "Anterior basal segmental bronchus of left lung (BVIII)",
+   "nome_pt": "Brônquio segmentar basal anterior do pulmão esquerdo (BVIII)",
+   "tipo": "bronquio",
+   "triangulos": 1440,
+   "limites_m": [
+    [
+     0.0792,
+     1.238,
+     0.0828
+    ],
+    [
+     0.1247,
+     1.2949,
+     0.151
+    ]
+   ]
+  },
+  {
+   "id": "anterior_basal_segmental_bronchus_of_right_lung_bviii",
+   "nome_en": "Anterior basal segmental bronchus of right lung (BVIII)",
+   "nome_pt": "Brônquio segmentar basal anterior do pulmão direito (BVIII)",
+   "tipo": "bronquio",
+   "triangulos": 2880,
+   "limites_m": [
+    [
+     -0.1194,
+     1.2488,
+     0.0661
+    ],
+    [
+     -0.0403,
+     1.3103,
+     0.0999
+    ]
+   ]
+  },
+  {
+   "id": "anterior_segmental_bronchus_of_left_lung_biii",
+   "nome_en": "Anterior segmental bronchus of left lung (BIII)",
+   "nome_pt": "Brônquio segmentar anterior do pulmão esquerdo (BIII)",
+   "tipo": "bronquio",
+   "triangulos": 3456,
+   "limites_m": [
+    [
+     0.0325,
+     1.3333,
+     0.0826
+    ],
+    [
+     0.096,
+     1.3823,
+     0.1574
+    ]
+   ]
+  },
+  {
+   "id": "anterior_segmental_bronchus_of_right_lung_biii",
+   "nome_en": "Anterior segmental bronchus of right lung (BIII)",
+   "nome_pt": "Brônquio segmentar anterior do pulmão direito (BIII)",
+   "tipo": "bronquio",
+   "triangulos": 4896,
+   "limites_m": [
+    [
+     -0.0854,
+     1.3326,
+     0.0765
+    ],
+    [
+     -0.0123,
+     1.3794,
+     0.1561
+    ]
+   ]
+  },
+  {
+   "id": "apical_segmental_bronchus_of_right_lung_bi",
+   "nome_en": "Apical segmental bronchus of right lung (BI)",
+   "nome_pt": "Brônquio segmentar apical do pulmão direito (BI)",
+   "tipo": "bronquio",
+   "triangulos": 6624,
+   "limites_m": [
+    [
+     -0.0501,
+     1.3613,
+     0.0562
+    ],
+    [
+     -0.0266,
+     1.439,
+     0.1201
+    ]
+   ]
+  },
+  {
+   "id": "apicoposterior_segmental_bronchus_of_left_lung_bi_bii",
+   "nome_en": "Apicoposterior segmental bronchus of left lung (BI+BII)",
+   "nome_pt": "Brônquio segmentar apicoposterior do pulmão esquerdo (BI+BII)",
+   "tipo": "bronquio",
+   "triangulos": 7488,
+   "limites_m": [
+    [
+     0.0306,
+     1.3537,
+     0.0341
+    ],
+    [
+     0.0925,
+     1.4359,
+     0.095
+    ]
+   ]
+  },
+  {
+   "id": "inferior_lingular_segmental_bronchus_of_left_lung_bv",
+   "nome_en": "Inferior lingular segmental bronchus of left lung (BV)",
+   "nome_pt": "Brônquio segmentar lingular inferior do pulmão esquerdo (BV)",
+   "tipo": "bronquio",
+   "triangulos": 2016,
+   "limites_m": [
+    [
+     0.0813,
+     1.2568,
+     0.0956
+    ],
+    [
+     0.1064,
+     1.3264,
+     0.1813
+    ]
+   ]
+  },
+  {
+   "id": "inferior_lobe_of_left_lung",
+   "nome_en": "Inferior lobe of left lung",
+   "nome_pt": "Lobo inferior do pulmão esquerdo",
+   "tipo": "lobo",
+   "triangulos": 9258,
+   "limites_m": [
+    [
+     0.0185,
+     1.1775,
+     0.0128
+    ],
+    [
+     0.1299,
+     1.371,
+     0.1947
+    ]
+   ]
+  },
+  {
+   "id": "inferior_lobe_of_right_lung",
+   "nome_en": "Inferior lobe of right lung",
+   "nome_pt": "Lobo inferior do pulmão direito",
+   "tipo": "lobo",
+   "triangulos": 8452,
+   "limites_m": [
+    [
+     -0.131,
+     1.1804,
+     0.0124
+    ],
+    [
+     -0.0026,
+     1.3609,
+     0.1882
+    ]
+   ]
+  },
+  {
+   "id": "intermediate_bronchus_r",
+   "nome_en": "Intermediate bronchus.r",
+   "nome_pt": "Brônquio intermédio (direito)",
+   "tipo": "bronquio",
+   "triangulos": 288,
+   "limites_m": [
+    [
+     -0.0371,
+     1.3242,
+     0.0675
+    ],
+    [
+     -0.0074,
+     1.363,
+     0.0858
+    ]
+   ]
+  },
+  {
+   "id": "lateral_basal_segmental_bronchus_of_left_lung_bix",
+   "nome_en": "Lateral basal segmental bronchus of left lung (BIX)",
+   "nome_pt": "Brônquio segmentar basal lateral do pulmão esquerdo (BIX)",
+   "tipo": "bronquio",
+   "triangulos": 2304,
+   "limites_m": [
+    [
+     0.0718,
+     1.188,
+     0.0454
+    ],
+    [
+     0.1233,
+     1.298,
+     0.0899
+    ]
+   ]
+  },
+  {
+   "id": "lateral_basal_segmental_bronchus_of_right_lung_bix",
+   "nome_en": "Lateral basal segmental bronchus of right lung (BIX)",
+   "nome_pt": "Brônquio segmentar basal lateral do pulmão direito (BIX)",
+   "tipo": "bronquio",
+   "triangulos": 4608,
+   "limites_m": [
+    [
+     -0.1233,
+     1.2009,
+     0.0442
+    ],
+    [
+     -0.0445,
+     1.2971,
+     0.0867
+    ]
+   ]
+  },
+  {
+   "id": "lateral_segmental_bronchus_of_right_lung_biv",
+   "nome_en": "Lateral segmental bronchus of right lung (BIV)",
+   "nome_pt": "Brônquio segmentar lateral do pulmão direito (BIV)",
+   "tipo": "bronquio",
+   "triangulos": 3168,
+   "limites_m": [
+    [
+     -0.1198,
+     1.2709,
+     0.0935
+    ],
+    [
+     -0.0393,
+     1.3177,
+     0.1386
+    ]
+   ]
+  },
+  {
+   "id": "left_inferior_lobar_bronchus",
+   "nome_en": "Left inferior lobar bronchus",
+   "nome_pt": "Brônquio lobar inferior esquerdo",
+   "tipo": "bronquio",
+   "triangulos": 864,
+   "limites_m": [
+    [
+     0.0393,
+     1.2935,
+     0.0674
+    ],
+    [
+     0.0798,
+     1.3371,
+     0.0833
+    ]
+   ]
+  },
+  {
+   "id": "left_main_bronchus",
+   "nome_en": "Left main bronchus",
+   "nome_pt": "Brônquio principal esquerdo",
+   "tipo": "bronquio",
+   "triangulos": 576,
+   "limites_m": [
+    [
+     -0.0074,
+     1.3258,
+     0.0675
+    ],
+    [
+     0.048,
+     1.3863,
+     0.0925
+    ]
+   ]
+  },
+  {
+   "id": "left_superior_lobar_bronchus",
+   "nome_en": "Left superior lobar bronchus",
+   "nome_pt": "Brônquio lobar superior esquerdo",
+   "tipo": "bronquio",
+   "triangulos": 1152,
+   "limites_m": [
+    [
+     0.0403,
+     1.3214,
+     0.0682
+    ],
+    [
+     0.0867,
+     1.3562,
+     0.1001
+    ]
+   ]
+  },
+  {
+   "id": "medial_basal_segmental_bronchus_of_left_lung_bvii",
+   "nome_en": "Medial basal segmental bronchus of left lung (BVII)",
+   "nome_pt": "Brônquio segmentar basal medial do pulmão esquerdo (BVII)",
+   "tipo": "bronquio",
+   "triangulos": 5760,
+   "limites_m": [
+    [
+     0.0243,
+     1.1952,
+     0.0223
+    ],
+    [
+     0.0729,
+     1.3093,
+     0.0782
+    ]
+   ]
+  },
+  {
+   "id": "medial_basal_segmental_bronchus_of_right_lung_bvii",
+   "nome_en": "Medial basal segmental bronchus of right lung (BVII)",
+   "nome_pt": "Brônquio segmentar basal medial do pulmão direito (BVII)",
+   "tipo": "bronquio",
+   "triangulos": 1728,
+   "limites_m": [
+    [
+     -0.0411,
+     1.2589,
+     0.0691
+    ],
+    [
+     -0.0249,
+     1.3212,
+     0.0785
+    ]
+   ]
+  },
+  {
+   "id": "medial_segmental_bronchus_of_right_lung_bv",
+   "nome_en": "Medial segmental bronchus of right lung (BV)",
+   "nome_pt": "Brônquio segmentar medial do pulmão direito (BV)",
+   "tipo": "bronquio",
+   "triangulos": 3168,
+   "limites_m": [
+    [
+     -0.0774,
+     1.2732,
+     0.0946
+    ],
+    [
+     -0.0387,
+     1.3174,
+     0.1719
+    ]
+   ]
+  },
+  {
+   "id": "middle_lobar_bronchus_r",
+   "nome_en": "Middle lobar bronchus.r",
+   "nome_pt": "Brônquio lobar médio (direito)",
+   "tipo": "bronquio",
+   "triangulos": 288,
+   "limites_m": [
+    [
+     -0.0478,
+     1.3084,
+     0.0709
+    ],
+    [
+     -0.0265,
+     1.3331,
+     0.1008
+    ]
+   ]
+  },
+  {
+   "id": "middle_lobe_of_right_lung",
+   "nome_en": "Middle lobe of right lung",
+   "nome_pt": "Lobo médio do pulmão direito",
+   "tipo": "lobo",
+   "triangulos": 7396,
+   "limites_m": [
+    [
+     -0.1235,
+     1.2261,
+     0.0481
+    ],
+    [
+     -0.0056,
+     1.3297,
+     0.1981
+    ]
+   ]
+  },
+  {
+   "id": "pleura",
+   "nome_en": "Pleura",
+   "nome_pt": "Pleura",
+   "tipo": "pleura",
+   "triangulos": 112288,
+   "limites_m": [
+    [
+     -0.1322,
+     1.1788,
+     0.0111
+    ],
+    [
+     0.1312,
+     1.4428,
+     0.1993
+    ]
+   ]
+  },
+  {
+   "id": "posterior_basal_segmental_bronchus_of_left_lung_bx",
+   "nome_en": "Posterior basal segmental bronchus of left lung (BX)",
+   "nome_pt": "Brônquio segmentar basal posterior do pulmão esquerdo (BX)",
+   "tipo": "bronquio",
+   "triangulos": 1152,
+   "limites_m": [
+    [
+     0.0801,
+     1.2018,
+     0.0274
+    ],
+    [
+     0.092,
+     1.2758,
+     0.0786
+    ]
+   ]
+  },
+  {
+   "id": "posterior_basal_segmental_bronchus_of_right_lung_bx",
+   "nome_en": "Posterior basal segmental bronchus of right lung (BX)",
+   "nome_pt": "Brônquio segmentar basal posterior do pulmão direito (BX)",
+   "tipo": "bronquio",
+   "triangulos": 4320,
+   "limites_m": [
+    [
+     -0.0728,
+     1.1919,
+     0.0244
+    ],
+    [
+     -0.0325,
+     1.2706,
+     0.0522
+    ]
+   ]
+  },
+  {
+   "id": "posterior_segmental_bronchus_of_right_lung_bii",
+   "nome_en": "Posterior segmental bronchus of right lung (BII)",
+   "nome_pt": "Brônquio segmentar posterior do pulmão direito (BII)",
+   "tipo": "bronquio",
+   "triangulos": 4896,
+   "limites_m": [
+    [
+     -0.1009,
+     1.3432,
+     0.0278
+    ],
+    [
+     -0.0283,
+     1.4049,
+     0.0847
+    ]
+   ]
+  },
+  {
+   "id": "right_inferior_lobar_bronchus",
+   "nome_en": "Right inferior lobar bronchus",
+   "nome_pt": "Brônquio lobar inferior direito",
+   "tipo": "bronquio",
+   "triangulos": 1152,
+   "limites_m": [
+    [
+     -0.0567,
+     1.2652,
+     0.045
+    ],
+    [
+     -0.0255,
+     1.3322,
+     0.0812
+    ]
+   ]
+  },
+  {
+   "id": "right_main_bronchus",
+   "nome_en": "Right main bronchus",
+   "nome_pt": "Brônquio principal direito",
+   "tipo": "bronquio",
+   "triangulos": 288,
+   "limites_m": [
+    [
+     -0.0202,
+     1.3548,
+     0.0714
+    ],
+    [
+     0.0065,
+     1.3854,
+     0.0923
+    ]
+   ]
+  },
+  {
+   "id": "right_superior_lobar_bronchus",
+   "nome_en": "Right superior lobar bronchus",
+   "nome_pt": "Brônquio lobar superior direito",
+   "tipo": "bronquio",
+   "triangulos": 288,
+   "limites_m": [
+    [
+     -0.0313,
+     1.3533,
+     0.0726
+    ],
+    [
+     -0.0124,
+     1.3681,
+     0.0855
+    ]
+   ]
+  },
+  {
+   "id": "superior_lingular_segmental_bronchus_of_left_lung_biv",
+   "nome_en": "Superior lingular segmental bronchus of left lung (BIV)",
+   "nome_pt": "Brônquio segmentar lingular superior do pulmão esquerdo (BIV)",
+   "tipo": "bronquio",
+   "triangulos": 2016,
+   "limites_m": [
+    [
+     0.0679,
+     1.2937,
+     0.0797
+    ],
+    [
+     0.1096,
+     1.3273,
+     0.1732
+    ]
+   ]
+  },
+  {
+   "id": "superior_lobe_of_left_lung",
+   "nome_en": "Superior lobe of left lung",
+   "nome_pt": "Lobo superior do pulmão esquerdo",
+   "tipo": "lobo",
+   "triangulos": 9290,
+   "limites_m": [
+    [
+     0.009,
+     1.23,
+     0.0263
+    ],
+    [
+     0.1231,
+     1.4415,
+     0.1971
+    ]
+   ]
+  },
+  {
+   "id": "superior_lobe_of_right_lung",
+   "nome_en": "Superior lobe of right lung",
+   "nome_pt": "Lobo superior do pulmão direito",
+   "tipo": "lobo",
+   "triangulos": 7748,
+   "limites_m": [
+    [
+     -0.1181,
+     1.3026,
+     0.0242
+    ],
+    [
+     -0.0079,
+     1.44,
+     0.1799
+    ]
+   ]
+  },
+  {
+   "id": "superior_segmental_bronchus_of_left_lung_bvi",
+   "nome_en": "Superior segmental bronchus of left lung (BVI)",
+   "nome_pt": "Brônquio segmentar superior do pulmão esquerdo (BVI)",
+   "tipo": "bronquio",
+   "triangulos": 4320,
+   "limites_m": [
+    [
+     0.036,
+     1.2811,
+     0.02
+    ],
+    [
+     0.0981,
+     1.3561,
+     0.0765
+    ]
+   ]
+  },
+  {
+   "id": "superior_segmental_bronchus_of_right_lung_bvi",
+   "nome_en": "Superior segmental bronchus of right lung (BVI)",
+   "nome_pt": "Brônquio segmentar superior do pulmão direito (BVI)",
+   "tipo": "bronquio",
+   "triangulos": 8928,
+   "limites_m": [
+    [
+     -0.0993,
+     1.2789,
+     0.0198
+    ],
+    [
+     -0.028,
+     1.3548,
+     0.0775
+    ]
+   ]
+  },
+  {
+   "id": "trachea",
+   "nome_en": "Trachea",
+   "nome_pt": "Traqueia",
+   "tipo": "traqueia",
+   "triangulos": 4756,
+   "limites_m": [
+    [
+     -0.0137,
+     1.3657,
+     0.0743
+    ],
+    [
+     0.0134,
+     1.4711,
+     0.1133
+    ]
+   ]
+  }
+ ],
+ "alinhamento_aplicado_m": {
+  "x": 0.0001,
+  "y": 0.0105,
+  "z": 0.0956,
+  "nota": "translação rígida medida na traqueia: BodyParts3D FJ2541 menos Z-Anatomy trachea"
+ }
+}

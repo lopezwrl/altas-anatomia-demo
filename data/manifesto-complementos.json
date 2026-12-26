@@ -1,0 +1,497 @@
+{
+ "unidades": "metros, eixo Y para cima, alinhado ao corpo BodyParts3D",
+ "ajuste_aplicado": {
+  "dX": -0.0006057117164134972,
+  "dY_poly": [
+   -0.03437379246516401,
+   0.05764721337811237
+  ],
+  "dZ_poly": [
+   -0.01298336412011527,
+   0.11117819687708118
+  ]
+ },
+ "pecas": [
+  {
+   "id": "colo_sigmoide",
+   "nome_en": "Sigmoid colon",
+   "nome_pt": "Colo sigmoide",
+   "grupo": "digestorio",
+   "triangulos": 3432,
+   "limites_m": [
+    [
+     -0.0268,
+     0.8338,
+     0.0281
+    ],
+    [
+     0.0347,
+     0.9522,
+     0.0772
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "omento_maior",
+   "nome_en": "Greater omentum",
+   "nome_pt": "Omento maior",
+   "grupo": "peritoneo_omento",
+   "triangulos": 77968,
+   "limites_m": [
+    [
+     -0.1032,
+     0.907,
+     0.1162
+    ],
+    [
+     0.1087,
+     1.1805,
+     0.1849
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "omento_menor",
+   "nome_en": "Lesser omentum",
+   "nome_pt": "Omento menor",
+   "grupo": "peritoneo_omento",
+   "triangulos": 4760,
+   "limites_m": [
+    [
+     -0.0352,
+     1.1604,
+     0.1124
+    ],
+    [
+     0.0248,
+     1.2164,
+     0.1769
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "mesocolo",
+   "nome_en": "Mesocolon",
+   "nome_pt": "Mesocolo",
+   "grupo": "peritoneo_omento",
+   "triangulos": 15768,
+   "limites_m": [
+    [
+     -0.0321,
+     1.1201,
+     0.0955
+    ],
+    [
+     0.0993,
+     1.1655,
+     0.1837
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "meso_apendice",
+   "nome_en": "Meso-appendix",
+   "nome_pt": "Meso-apêndice",
+   "grupo": "peritoneo_omento",
+   "triangulos": 468,
+   "limites_m": [
+    [
+     -0.0726,
+     0.9718,
+     0.086
+    ],
+    [
+     -0.0231,
+     1.0143,
+     0.1186
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "glandula_parotida_esq",
+   "nome_en": "Parotid gland.l",
+   "nome_pt": "Glândula parótida esquerda",
+   "grupo": "digestorio",
+   "triangulos": 1704,
+   "limites_m": [
+    [
+     0.033,
+     1.534,
+     0.0942
+    ],
+    [
+     0.0644,
+     1.58,
+     0.1272
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "glandula_parotida_dir",
+   "nome_en": "Parotid gland.r",
+   "nome_pt": "Glândula parótida direita",
+   "grupo": "digestorio",
+   "triangulos": 1704,
+   "limites_m": [
+    [
+     -0.0656,
+     1.534,
+     0.0942
+    ],
+    [
+     -0.0342,
+     1.58,
+     0.1272
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "parotida_acessoria_esq",
+   "nome_en": "(Accessory parotid gland).l",
+   "nome_pt": "Glândula parótida acessória esquerda",
+   "grupo": "digestorio",
+   "triangulos": 212,
+   "limites_m": [
+    [
+     0.0525,
+     1.5558,
+     0.1292
+    ],
+    [
+     0.0608,
+     1.5642,
+     0.1409
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "parotida_acessoria_dir",
+   "nome_en": "(Accessory parotid gland).r",
+   "nome_pt": "Glândula parótida acessória direita",
+   "grupo": "digestorio",
+   "triangulos": 212,
+   "limites_m": [
+    [
+     -0.062,
+     1.5558,
+     0.1292
+    ],
+    [
+     -0.0537,
+     1.5642,
+     0.1409
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "glandula_tireoide",
+   "nome_en": "Thyroid gland",
+   "nome_pt": "Glândula tireoide",
+   "grupo": "endocrino",
+   "triangulos": 2600,
+   "limites_m": [
+    [
+     -0.0249,
+     1.4623,
+     0.0876
+    ],
+    [
+     0.0237,
+     1.4952,
+     0.1289
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "paratireoide_sup_esq",
+   "nome_en": "Superior parathyroid gland.l",
+   "nome_pt": "Paratireoide superior esquerda",
+   "grupo": "endocrino",
+   "triangulos": 128,
+   "limites_m": [
+    [
+     0.0138,
+     1.4854,
+     0.0875
+    ],
+    [
+     0.0177,
+     1.4884,
+     0.09
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "paratireoide_sup_dir",
+   "nome_en": "Superior parathyroid gland.r",
+   "nome_pt": "Paratireoide superior direita",
+   "grupo": "endocrino",
+   "triangulos": 128,
+   "limites_m": [
+    [
+     -0.0189,
+     1.4854,
+     0.0875
+    ],
+    [
+     -0.015,
+     1.4884,
+     0.09
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "paratireoide_inf_esq",
+   "nome_en": "Inferior parathyroid gland.l",
+   "nome_pt": "Paratireoide inferior esquerda",
+   "grupo": "endocrino",
+   "triangulos": 128,
+   "limites_m": [
+    [
+     0.0094,
+     1.4663,
+     0.0891
+    ],
+    [
+     0.0111,
+     1.4692,
+     0.0929
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "paratireoide_inf_dir",
+   "nome_en": "Inferior parathyroid gland.r",
+   "nome_pt": "Paratireoide inferior direita",
+   "grupo": "endocrino",
+   "triangulos": 128,
+   "limites_m": [
+    [
+     -0.0123,
+     1.4663,
+     0.0891
+    ],
+    [
+     -0.0107,
+     1.4692,
+     0.0929
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "martelo_esq",
+   "nome_en": "Malleus.l",
+   "nome_pt": "Martelo (esquerdo)",
+   "grupo": "ossiculos_ouvido",
+   "triangulos": 3982,
+   "limites_m": [
+    [
+     0.0458,
+     1.5815,
+     0.0852
+    ],
+    [
+     0.0494,
+     1.5894,
+     0.0882
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "martelo_dir",
+   "nome_en": "Malleus.r",
+   "nome_pt": "Martelo (direito)",
+   "grupo": "ossiculos_ouvido",
+   "triangulos": 3982,
+   "limites_m": [
+    [
+     -0.0506,
+     1.5815,
+     0.0852
+    ],
+    [
+     -0.047,
+     1.5894,
+     0.0882
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "bigorna_esq",
+   "nome_en": "Incus.l",
+   "nome_pt": "Bigorna (esquerda)",
+   "grupo": "ossiculos_ouvido",
+   "triangulos": 2532,
+   "limites_m": [
+    [
+     0.0444,
+     1.5829,
+     0.081
+    ],
+    [
+     0.0486,
+     1.5889,
+     0.0859
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "bigorna_dir",
+   "nome_en": "Incus.r",
+   "nome_pt": "Bigorna (direita)",
+   "grupo": "ossiculos_ouvido",
+   "triangulos": 2532,
+   "limites_m": [
+    [
+     -0.0498,
+     1.5829,
+     0.081
+    ],
+    [
+     -0.0456,
+     1.5889,
+     0.0859
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "estribo_esq",
+   "nome_en": "Stapes.l",
+   "nome_pt": "Estribo (esquerdo)",
+   "grupo": "ossiculos_ouvido",
+   "triangulos": 4342,
+   "limites_m": [
+    [
+     0.0403,
+     1.5832,
+     0.0847
+    ],
+    [
+     0.0444,
+     1.5855,
+     0.0877
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "estribo_dir",
+   "nome_en": "Stapes.r",
+   "nome_pt": "Estribo (direito)",
+   "grupo": "ossiculos_ouvido",
+   "triangulos": 4342,
+   "limites_m": [
+    [
+     -0.0456,
+     1.5832,
+     0.0847
+    ],
+    [
+     -0.0416,
+     1.5855,
+     0.0877
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "medula_subst_branca",
+   "nome_en": "White matter of spinal cord",
+   "nome_pt": "Substância branca da medula espinhal",
+   "grupo": "medula_espinhal",
+   "triangulos": 15554,
+   "limites_m": [
+    [
+     -0.0081,
+     1.0761,
+     0.017
+    ],
+    [
+     0.0066,
+     1.5498,
+     0.0745
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "medula_corno_ant",
+   "nome_en": "Anterior horn of spinal cord",
+   "nome_pt": "Corno anterior da medula espinhal",
+   "grupo": "medula_espinhal",
+   "triangulos": 8888,
+   "limites_m": [
+    [
+     -0.0048,
+     1.0761,
+     0.0221
+    ],
+    [
+     0.0034,
+     1.5488,
+     0.0734
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "medula_corno_post",
+   "nome_en": "Posterior horn of spinal cord",
+   "nome_pt": "Corno posterior da medula espinhal",
+   "grupo": "medula_espinhal",
+   "triangulos": 12928,
+   "limites_m": [
+    [
+     -0.005,
+     1.0761,
+     0.0188
+    ],
+    [
+     0.0033,
+     1.5494,
+     0.0734
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "ceco",
+   "nome_en": "Caecum",
+   "nome_pt": "Ceco",
+   "grupo": "digestorio",
+   "triangulos": 3331,
+   "limites_m": [
+    [
+     -0.1042,
+     0.9174,
+     0.1075
+    ],
+    [
+     -0.035,
+     1.006,
+     0.1693
+    ]
+   ],
+   "fonte": "Human Reference Atlas, Large Intestine Male (SBU_M), via NIH 3D, CC BY 4.0",
+   "observacao": "Encaixado ao colo do projeto por ajuste de escala 0,801 e translação; erro médio ~18 mm. Aproximação."
+  }
+ ]
+}

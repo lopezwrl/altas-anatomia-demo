@@ -1,0 +1,69 @@
+/* ==========================================================================
+   src/styles/tokens.css
+   Design Tokens centralizados: Cores, Dimensões, Tipografia e Tempos
+   Clone fiel da experiência do atlas de anatomia 3D profissional (viewport 360x800)
+   ========================================================================== */
+
+:root {
+  /* 1. CORES BASE */
+  --cor-fundo-app: #000000;
+  --cor-texto-claro: #f8fafc;
+  --cor-texto-escuro: #333333;
+  --cor-texto-secundario: #555555;
+  --cor-texto-esmaecido: #4a4a4a;
+
+  /* 2. CORES DE DESTAQUE E MARCADORES (PINS) */
+  --cor-laranja-destaque: #06b6d4;       /* Botão Conteúdo, modo ativo, Mostrar interface */
+  --cor-laranja-ativo-barra: #0891b2;    /* Fundo ativo dos botões da barra inferior */
+  --cor-amarelo-pins: #ffe600;           /* Pins ativos e botão PINS ligado */
+  --cor-peca-selecionada: #22d3ee;       /* Tom creme/amarelado da peça anatômica selecionada */
+
+  /* 3. CARTÃO DE IDENTIFICAÇÃO SUPERIOR */
+  --cor-fundo-cartao: #f7f7f7;
+  --raio-borda-cartao: 7px;
+  --altura-cartao: 45px;
+  --fonte-titulo-cartao: 13.5px;
+  --fonte-subtitulo-cartao: 11px;
+
+  /* 4. BOTÃO CONTEÚDO (TOPO ESQUERDO) */
+  --altura-btn-conteudo: 37px;
+  --largura-btn-conteudo: 74px;
+  --cor-borda-btn-conteudo: #22d3ee;
+  --cor-fundo-btn-conteudo: #071a26;
+
+  /* 5. BOTÕES CIRCULARES LATERAIS (BUSCA, FILTRO, CONFIG, FAV, AJUDA) */
+  --tamanho-btn-circular: 32px;
+  --espacamento-btn-lateral: 12px;
+  --cor-fundo-btn-circular: #1b1b1b;
+  --cor-borda-btn-circular: rgba(255, 255, 255, 0.7);
+
+  /* 6. BARRA INFERIOR DE FERRAMENTAS */
+  --altura-barra-inferior: 130px;
+  --cor-fundo-barra-inferior: #161616;
+  --cor-btn-barra-normal: #2b2b2b;
+  --cor-btn-barra-desabilitado: #1b1b1b;
+  --cor-icone-desabilitado: #4a4a4a;
+  --cor-texto-desabilitado: #4a4a4a;
+  --gap-grade-barra: 2px;
+  --raio-btn-barra: 4px;
+  --fonte-rotulo-barra: 8.5px;
+
+  /* 7. CATÁLOGO */
+  --cor-fundo-catalogo: #1a1a1a;
+  --cor-barra-topo-catalogo: #222222;
+  --cor-cartao-catalogo: #2c2c2c;
+  --cor-legenda-cartao-catalogo: #151515;
+
+  /* 8. SUPERFÍCIES DA INTERFACE */
+  --cor-superficie-elevada: rgba(15, 23, 42, 0.94);
+  --cor-superficie-controle: #1b1b1b;
+  --cor-borda-interface: rgba(255, 255, 255, 0.12);
+  --cor-borda-destaque-suave: rgba(34, 211, 238, 0.28);
+  --cor-destaque-suave: rgba(34, 211, 238, 0.12);
+  --sombra-interface: 0 16px 40px rgba(0, 0, 0, 0.42);
+
+  /* 9. TRANSIÇÕES E ANIMAÇÕES */
+  --duracao-camera-rapida: 450ms;
+  --duracao-camera-padrao: 600ms;
+  --curva-suavizacao: cubic-bezier(0.25, 1, 0.5, 1);
+}

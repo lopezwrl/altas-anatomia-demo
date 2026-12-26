@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="muscle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="16" fill="url(#bg)"/>
+  <!-- Trapézio superior -->
+  <polygon points="120,40 160,70 140,85 120,80 100,85 80,70" fill="url(#muscle)" opacity="0.8"/>
+  <!-- Peitorais Maiores -->
+  <path d="M78,75 C95,95 118,90 118,78 C118,90 142,95 162,75 C164,115 76,115 78,75 Z" fill="url(#muscle)"/>
+  <!-- Reto Abdominal com gomos -->
+  <rect x="108" y="118" width="24" height="65" rx="5" fill="#7f1d1d" stroke="url(#muscle)" stroke-width="2.5"/>
+  <line x1="108" y1="134" x2="132" y2="134" stroke="url(#muscle)" stroke-width="2"/>
+  <line x1="108" y1="150" x2="132" y2="150" stroke="url(#muscle)" stroke-width="2"/>
+  <line x1="108" y1="166" x2="132" y2="166" stroke="url(#muscle)" stroke-width="2"/>
+  <!-- Oblíquos Externos -->
+  <path d="M78,125 L104,145 L102,175 L74,155 Z" fill="url(#muscle)" opacity="0.85"/>
+  <path d="M162,125 L136,145 L138,175 L166,155 Z" fill="url(#muscle)" opacity="0.85"/>
+</svg>

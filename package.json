@@ -1,0 +1,35 @@
+{
+  "name": "atlas-anatomia",
+  "private": true,
+  "version": "2.2.9",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host --open",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "validar": "node scripts/validar-nomes.mjs",
+    "validar-modelos": "node scripts/validar-modelos.mjs",
+    "validar-complementos": "node scripts/validar-complementos.mjs",
+    "gerar-modelos-leves": "node scripts/gerar-modelos-leves.mjs",
+    "baixar-modelos": "node scripts/obter-modelos-z-anatomy.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/cli": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/three": "^0.160.0",
+    "draco3d": "^1.5.9",
+    "happy-dom": "^21.0.4",
+    "meshoptimizer": "^0.18.1",
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0",
+    "vitest": "^2.1.9"
+  }
+}

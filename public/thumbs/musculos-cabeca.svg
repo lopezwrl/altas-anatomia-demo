@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="muscle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="16" fill="url(#bg)"/>
+  <!-- Cabeça em perfil lateral com músculos -->
+  <!-- Músculo Temporal em leque -->
+  <path d="M100,75 C115,65 145,70 148,95 C145,115 130,120 125,130 C125,110 110,95 100,75 Z" fill="url(#muscle)" opacity="0.85"/>
+  <!-- Masseter na mandíbula -->
+  <polygon points="124,130 142,126 138,158 120,154" fill="url(#muscle)"/>
+  <!-- Orbicular do Olho -->
+  <circle cx="100" cy="104" r="12" fill="none" stroke="url(#muscle)" stroke-width="3"/>
+  <!-- Orbicular da Boca e Bucinador -->
+  <ellipse cx="88" cy="142" rx="8" ry="12" fill="none" stroke="url(#muscle)" stroke-width="2.5"/>
+  <rect x="98" y="132" width="20" height="14" rx="3" fill="url(#muscle)" opacity="0.7"/>
+  <!-- Esternocleidomastoideo descendo no pescoço -->
+  <path d="M142,145 L118,205" stroke="url(#muscle)" stroke-width="7" stroke-linecap="round"/>
+</svg>

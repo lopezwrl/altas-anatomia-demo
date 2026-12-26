@@ -1,0 +1,475 @@
+{
+  "id": "respiratorio",
+  "nome": {
+    "pt": "Sistema respiratório",
+    "en": "Respiratory system"
+  },
+  "malhas": [],
+  "filhos": [
+    {
+      "id": "pulmao-direito",
+      "nome": {
+        "pt": "Pulmão direito",
+        "en": "Right lung"
+      },
+      "malhas": [],
+      "filhos": [
+        {
+          "id": "r-superior_lobe_of_right_lung",
+          "nome": {
+            "pt": "Lobo superior do pulmão direito",
+            "en": "Superior lobe of right lung"
+          },
+          "malhas": [
+            "superior_lobe_of_right_lung"
+          ],
+          "filhos": []
+        },
+        {
+          "id": "r-middle_lobe_of_right_lung",
+          "nome": {
+            "pt": "Lobo médio do pulmão direito",
+            "en": "Middle lobe of right lung"
+          },
+          "malhas": [
+            "middle_lobe_of_right_lung"
+          ],
+          "filhos": []
+        },
+        {
+          "id": "r-inferior_lobe_of_right_lung",
+          "nome": {
+            "pt": "Lobo inferior do pulmão direito",
+            "en": "Inferior lobe of right lung"
+          },
+          "malhas": [
+            "inferior_lobe_of_right_lung"
+          ],
+          "filhos": []
+        }
+      ]
+    },
+    {
+      "id": "pulmao-esquerdo",
+      "nome": {
+        "pt": "Pulmão esquerdo",
+        "en": "Left lung"
+      },
+      "malhas": [],
+      "filhos": [
+        {
+          "id": "r-superior_lobe_of_left_lung",
+          "nome": {
+            "pt": "Lobo superior do pulmão esquerdo",
+            "en": "Superior lobe of left lung"
+          },
+          "malhas": [
+            "superior_lobe_of_left_lung"
+          ],
+          "filhos": []
+        },
+        {
+          "id": "r-inferior_lobe_of_left_lung",
+          "nome": {
+            "pt": "Lobo inferior do pulmão esquerdo",
+            "en": "Inferior lobe of left lung"
+          },
+          "malhas": [
+            "inferior_lobe_of_left_lung"
+          ],
+          "filhos": []
+        }
+      ]
+    },
+    {
+      "id": "pleura-grupo",
+      "nome": {
+        "pt": "Pleura",
+        "en": "Pleura"
+      },
+      "malhas": [],
+      "filhos": [
+        {
+          "id": "r-pleura",
+          "nome": {
+            "pt": "Pleura",
+            "en": "Pleura"
+          },
+          "malhas": [
+            "pleura"
+          ],
+          "filhos": []
+        }
+      ]
+    },
+    {
+      "id": "arvore-traqueobronquica",
+      "nome": {
+        "pt": "Traqueia e árvore brônquica",
+        "en": "Tracheobronchial tree"
+      },
+      "malhas": [],
+      "filhos": [
+        {
+          "id": "r-trachea",
+          "nome": {
+            "pt": "Traqueia",
+            "en": "Trachea"
+          },
+          "malhas": [
+            "trachea"
+          ],
+          "filhos": []
+        },
+        {
+          "id": "bronquios-principais",
+          "nome": {
+            "pt": "Brônquios principais",
+            "en": "Main bronchi"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "r-right_main_bronchus",
+              "nome": {
+                "pt": "Brônquio principal direito",
+                "en": "Right main bronchus"
+              },
+              "malhas": [
+                "right_main_bronchus"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-left_main_bronchus",
+              "nome": {
+                "pt": "Brônquio principal esquerdo",
+                "en": "Left main bronchus"
+              },
+              "malhas": [
+                "left_main_bronchus"
+              ],
+              "filhos": []
+            }
+          ]
+        },
+        {
+          "id": "bronquios-lobares",
+          "nome": {
+            "pt": "Brônquios lobares",
+            "en": "Lobar bronchi"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "r-right_superior_lobar_bronchus",
+              "nome": {
+                "pt": "Brônquio lobar superior direito",
+                "en": "Right superior lobar bronchus"
+              },
+              "malhas": [
+                "right_superior_lobar_bronchus"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-middle_lobar_bronchus_r",
+              "nome": {
+                "pt": "Brônquio lobar médio (direito)",
+                "en": "Middle lobar bronchus.r"
+              },
+              "malhas": [
+                "middle_lobar_bronchus_r"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-right_inferior_lobar_bronchus",
+              "nome": {
+                "pt": "Brônquio lobar inferior direito",
+                "en": "Right inferior lobar bronchus"
+              },
+              "malhas": [
+                "right_inferior_lobar_bronchus"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-intermediate_bronchus_r",
+              "nome": {
+                "pt": "Brônquio intermédio (direito)",
+                "en": "Intermediate bronchus.r"
+              },
+              "malhas": [
+                "intermediate_bronchus_r"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-left_superior_lobar_bronchus",
+              "nome": {
+                "pt": "Brônquio lobar superior esquerdo",
+                "en": "Left superior lobar bronchus"
+              },
+              "malhas": [
+                "left_superior_lobar_bronchus"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-left_inferior_lobar_bronchus",
+              "nome": {
+                "pt": "Brônquio lobar inferior esquerdo",
+                "en": "Left inferior lobar bronchus"
+              },
+              "malhas": [
+                "left_inferior_lobar_bronchus"
+              ],
+              "filhos": []
+            }
+          ]
+        },
+        {
+          "id": "bronquios-segmentares-direitos",
+          "nome": {
+            "pt": "Brônquios segmentares do pulmão direito",
+            "en": "Segmental bronchi, right lung"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "r-anterior_basal_segmental_bronchus_of_right_lung_bviii",
+              "nome": {
+                "pt": "Brônquio segmentar basal anterior do pulmão direito (BVIII)",
+                "en": "Anterior basal segmental bronchus of right lung (BVIII)"
+              },
+              "malhas": [
+                "anterior_basal_segmental_bronchus_of_right_lung_bviii"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-anterior_segmental_bronchus_of_right_lung_biii",
+              "nome": {
+                "pt": "Brônquio segmentar anterior do pulmão direito (BIII)",
+                "en": "Anterior segmental bronchus of right lung (BIII)"
+              },
+              "malhas": [
+                "anterior_segmental_bronchus_of_right_lung_biii"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-apical_segmental_bronchus_of_right_lung_bi",
+              "nome": {
+                "pt": "Brônquio segmentar apical do pulmão direito (BI)",
+                "en": "Apical segmental bronchus of right lung (BI)"
+              },
+              "malhas": [
+                "apical_segmental_bronchus_of_right_lung_bi"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-lateral_basal_segmental_bronchus_of_right_lung_bix",
+              "nome": {
+                "pt": "Brônquio segmentar basal lateral do pulmão direito (BIX)",
+                "en": "Lateral basal segmental bronchus of right lung (BIX)"
+              },
+              "malhas": [
+                "lateral_basal_segmental_bronchus_of_right_lung_bix"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-lateral_segmental_bronchus_of_right_lung_biv",
+              "nome": {
+                "pt": "Brônquio segmentar lateral do pulmão direito (BIV)",
+                "en": "Lateral segmental bronchus of right lung (BIV)"
+              },
+              "malhas": [
+                "lateral_segmental_bronchus_of_right_lung_biv"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-medial_basal_segmental_bronchus_of_right_lung_bvii",
+              "nome": {
+                "pt": "Brônquio segmentar basal medial do pulmão direito (BVII)",
+                "en": "Medial basal segmental bronchus of right lung (BVII)"
+              },
+              "malhas": [
+                "medial_basal_segmental_bronchus_of_right_lung_bvii"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-medial_segmental_bronchus_of_right_lung_bv",
+              "nome": {
+                "pt": "Brônquio segmentar medial do pulmão direito (BV)",
+                "en": "Medial segmental bronchus of right lung (BV)"
+              },
+              "malhas": [
+                "medial_segmental_bronchus_of_right_lung_bv"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-posterior_basal_segmental_bronchus_of_right_lung_bx",
+              "nome": {
+                "pt": "Brônquio segmentar basal posterior do pulmão direito (BX)",
+                "en": "Posterior basal segmental bronchus of right lung (BX)"
+              },
+              "malhas": [
+                "posterior_basal_segmental_bronchus_of_right_lung_bx"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-posterior_segmental_bronchus_of_right_lung_bii",
+              "nome": {
+                "pt": "Brônquio segmentar posterior do pulmão direito (BII)",
+                "en": "Posterior segmental bronchus of right lung (BII)"
+              },
+              "malhas": [
+                "posterior_segmental_bronchus_of_right_lung_bii"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-superior_segmental_bronchus_of_right_lung_bvi",
+              "nome": {
+                "pt": "Brônquio segmentar superior do pulmão direito (BVI)",
+                "en": "Superior segmental bronchus of right lung (BVI)"
+              },
+              "malhas": [
+                "superior_segmental_bronchus_of_right_lung_bvi"
+              ],
+              "filhos": []
+            }
+          ]
+        },
+        {
+          "id": "bronquios-segmentares-esquerdos",
+          "nome": {
+            "pt": "Brônquios segmentares do pulmão esquerdo",
+            "en": "Segmental bronchi, left lung"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "r-anteromedial_basal_segmental_bronchus_of_left_lung",
+              "nome": {
+                "pt": "Brônquio segmentar basal anteromedial do pulmão esquerdo",
+                "en": "(Anteromedial basal segmental bronchus of left lung)"
+              },
+              "malhas": [
+                "anteromedial_basal_segmental_bronchus_of_left_lung"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-anterior_basal_segmental_bronchus_of_left_lung_bviii",
+              "nome": {
+                "pt": "Brônquio segmentar basal anterior do pulmão esquerdo (BVIII)",
+                "en": "Anterior basal segmental bronchus of left lung (BVIII)"
+              },
+              "malhas": [
+                "anterior_basal_segmental_bronchus_of_left_lung_bviii"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-anterior_segmental_bronchus_of_left_lung_biii",
+              "nome": {
+                "pt": "Brônquio segmentar anterior do pulmão esquerdo (BIII)",
+                "en": "Anterior segmental bronchus of left lung (BIII)"
+              },
+              "malhas": [
+                "anterior_segmental_bronchus_of_left_lung_biii"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-apicoposterior_segmental_bronchus_of_left_lung_bi_bii",
+              "nome": {
+                "pt": "Brônquio segmentar apicoposterior do pulmão esquerdo (BI+BII)",
+                "en": "Apicoposterior segmental bronchus of left lung (BI+BII)"
+              },
+              "malhas": [
+                "apicoposterior_segmental_bronchus_of_left_lung_bi_bii"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-inferior_lingular_segmental_bronchus_of_left_lung_bv",
+              "nome": {
+                "pt": "Brônquio segmentar lingular inferior do pulmão esquerdo (BV)",
+                "en": "Inferior lingular segmental bronchus of left lung (BV)"
+              },
+              "malhas": [
+                "inferior_lingular_segmental_bronchus_of_left_lung_bv"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-lateral_basal_segmental_bronchus_of_left_lung_bix",
+              "nome": {
+                "pt": "Brônquio segmentar basal lateral do pulmão esquerdo (BIX)",
+                "en": "Lateral basal segmental bronchus of left lung (BIX)"
+              },
+              "malhas": [
+                "lateral_basal_segmental_bronchus_of_left_lung_bix"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-medial_basal_segmental_bronchus_of_left_lung_bvii",
+              "nome": {
+                "pt": "Brônquio segmentar basal medial do pulmão esquerdo (BVII)",
+                "en": "Medial basal segmental bronchus of left lung (BVII)"
+              },
+              "malhas": [
+                "medial_basal_segmental_bronchus_of_left_lung_bvii"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-posterior_basal_segmental_bronchus_of_left_lung_bx",
+              "nome": {
+                "pt": "Brônquio segmentar basal posterior do pulmão esquerdo (BX)",
+                "en": "Posterior basal segmental bronchus of left lung (BX)"
+              },
+              "malhas": [
+                "posterior_basal_segmental_bronchus_of_left_lung_bx"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-superior_lingular_segmental_bronchus_of_left_lung_biv",
+              "nome": {
+                "pt": "Brônquio segmentar lingular superior do pulmão esquerdo (BIV)",
+                "en": "Superior lingular segmental bronchus of left lung (BIV)"
+              },
+              "malhas": [
+                "superior_lingular_segmental_bronchus_of_left_lung_biv"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "r-superior_segmental_bronchus_of_left_lung_bvi",
+              "nome": {
+                "pt": "Brônquio segmentar superior do pulmão esquerdo (BVI)",
+                "en": "Superior segmental bronchus of left lung (BVI)"
+              },
+              "malhas": [
+                "superior_segmental_bronchus_of_left_lung_bvi"
+              ],
+              "filhos": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="16" fill="url(#bg)"/>
+  <!-- Asas do Ílio bilaterais -->
+  <path d="M52,90 C45,65 95,60 110,95 C98,135 60,125 52,90 Z" fill="none" stroke="url(#bone)" stroke-width="3.5"/>
+  <path d="M188,90 C195,65 145,60 130,95 C142,135 180,125 188,90 Z" fill="none" stroke="url(#bone)" stroke-width="3.5"/>
+  <!-- Sacro no centro -->
+  <polygon points="106,85 134,85 120,135" fill="none" stroke="#64748b" stroke-width="3"/>
+  <!-- Abertura pélvica superior (Estreito Superior) -->
+  <ellipse cx="120" cy="135" rx="35" ry="25" fill="none" stroke="#64748b" stroke-width="2"/>
+  <!-- Ramos púbicos e sínfise púbica -->
+  <path d="M96,155 C108,172 132,172 144,155" fill="none" stroke="url(#bone)" stroke-width="3.5"/>
+  <!-- Forames obturados -->
+  <circle cx="95" cy="158" r="9" fill="none" stroke="#475569" stroke-width="2"/>
+  <circle cx="145" cy="158" r="9" fill="none" stroke="#475569" stroke-width="2"/>
+</svg>

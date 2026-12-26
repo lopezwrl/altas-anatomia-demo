@@ -1,0 +1,3415 @@
+{
+ "fonte": "Z-Anatomy (CC BY-SA 4.0)",
+ "unidades": "metros, Y para cima, frente +Z, direito do paciente em −X, alinhado ao corpo BodyParts3D",
+ "alinhamento": "campo de deslocamento ajustado em 199 estruturas em comum; erro mediano ~4 mm no tronco; pode variar alguns cm nos membros e nos linfonodos",
+ "observacoes": [
+  "Linfonodos aparecem como grupos (uma malha por grupo), não como gânglios individuais.",
+  "Ouvido: cóclea, vestíbulo, membrana timpânica e tuba auditiva. Canais semicirculares NÃO existem como peças separadas neste arquivo.",
+  "A cóclea e o vestíbulo podem ter licença não comercial (parte do ouvido interno do Z-Anatomy vem de outra fonte). Confira antes de uso comercial.",
+  "nome_pt = null quando não há tradução revisada; o app deve mostrar o nome em inglês com o selo EN."
+ ],
+ "pecas": [
+  {
+   "id": "anterior_tibial_node_l",
+   "nome_en": "Anterior tibial node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo tibial anterior (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.1073,
+     0.3571,
+     0.0886
+    ],
+    [
+     0.1099,
+     0.3598,
+     0.0912
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "anterior_tibial_node_r",
+   "nome_en": "Anterior tibial node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo tibial anterior (direito)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.1119,
+     0.3571,
+     0.0886
+    ],
+    [
+     -0.1093,
+     0.3598,
+     0.0912
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "fibular_node_l",
+   "nome_en": "Fibular node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo fibular (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.1109,
+     0.3458,
+     0.0491
+    ],
+    [
+     0.1135,
+     0.3484,
+     0.0517
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "fibular_node_r",
+   "nome_en": "Fibular node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo fibular (direito)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.1155,
+     0.3458,
+     0.0491
+    ],
+    [
+     -0.1129,
+     0.3484,
+     0.0517
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intermediate_deep_inguinal_node_l",
+   "nome_en": "Intermediate deep inguinal node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo inguinal profundo intermédio (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.0408,
+     0.8624,
+     0.1509
+    ],
+    [
+     0.0434,
+     0.865,
+     0.1535
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intermediate_deep_inguinal_node_r",
+   "nome_en": "Intermediate deep inguinal node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo inguinal profundo intermédio (direito)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0454,
+     0.8624,
+     0.1509
+    ],
+    [
+     -0.0428,
+     0.865,
+     0.1535
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_lacunar_node_l",
+   "nome_en": "Lateral lacunar node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo lacunar lateral (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.0469,
+     0.8805,
+     0.1371
+    ],
+    [
+     0.0495,
+     0.8831,
+     0.1397
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_lacunar_node_r",
+   "nome_en": "Lateral lacunar node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo lacunar lateral (direito)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0515,
+     0.8805,
+     0.1371
+    ],
+    [
+     -0.0489,
+     0.8831,
+     0.1397
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "posterior_tibial_node_l",
+   "nome_en": "Posterior tibial node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo tibial posterior (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.0763,
+     0.3296,
+     0.0569
+    ],
+    [
+     0.0789,
+     0.3322,
+     0.0594
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "posterior_tibial_node_r",
+   "nome_en": "Posterior tibial node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo tibial posterior (direito)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0809,
+     0.3296,
+     0.0569
+    ],
+    [
+     -0.0783,
+     0.3322,
+     0.0594
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "proximal_deep_inguinal_node_l",
+   "nome_en": "Proximal deep inguinal node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo inguinal profundo proximal (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.0405,
+     0.8728,
+     0.1462
+    ],
+    [
+     0.0431,
+     0.8754,
+     0.1488
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "proximal_deep_inguinal_node_r",
+   "nome_en": "Proximal deep inguinal node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo inguinal profundo proximal (direito)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0451,
+     0.8728,
+     0.1462
+    ],
+    [
+     -0.0425,
+     0.8754,
+     0.1488
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "retropyloric_nodes",
+   "nome_en": "Retropyloric nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos retropilóricos",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0132,
+     1.1604,
+     0.1515
+    ],
+    [
+     -0.0107,
+     1.1629,
+     0.154
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "subpyloric_nodes",
+   "nome_en": "Subpyloric nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos subpilóricos",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.0223,
+     1.1396,
+     0.1525
+    ],
+    [
+     -0.016,
+     1.1433,
+     0.1567
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "suprapyloric_node",
+   "nome_en": "Suprapyloric node",
+   "lado": null,
+   "nome_pt": "Linfonodo suprapilórico",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0148,
+     1.1618,
+     0.1538
+    ],
+    [
+     -0.0122,
+     1.1643,
+     0.1564
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "anterior_axillary_nodes_l",
+   "nome_en": "Anterior axillary nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos axilares anteriores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     0.1098,
+     1.3194,
+     0.1086
+    ],
+    [
+     0.1252,
+     1.3616,
+     0.1337
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "anterior_axillary_nodes_r",
+   "nome_en": "Anterior axillary nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos axilares anteriores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.1272,
+     1.3194,
+     0.1086
+    ],
+    [
+     -0.1118,
+     1.3616,
+     0.1337
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "anterior_inferior_jugular_nodes_l",
+   "nome_en": "Anterior inferior jugular nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos jugulares inferiores anteriores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     0.0229,
+     1.4381,
+     0.1044
+    ],
+    [
+     0.0344,
+     1.4797,
+     0.1157
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "anterior_inferior_jugular_nodes_r",
+   "nome_en": "Anterior inferior jugular nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos jugulares inferiores anteriores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.0364,
+     1.4381,
+     0.1044
+    ],
+    [
+     -0.0249,
+     1.4797,
+     0.1157
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "apical_axillary_nodes_l",
+   "nome_en": "Apical axillary nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos axilares apicais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.138,
+     1.343,
+     0.0559
+    ],
+    [
+     0.1471,
+     1.3455,
+     0.0584
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "apical_axillary_nodes_r",
+   "nome_en": "Apical axillary nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos axilares apicais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.1491,
+     1.343,
+     0.0559
+    ],
+    [
+     -0.14,
+     1.3455,
+     0.0584
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "appendicular_nodes",
+   "nome_en": "Appendicular nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos apendiculares",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0587,
+     0.9782,
+     0.1073
+    ],
+    [
+     -0.0401,
+     1.0017,
+     0.1155
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "brachial_nodes_l",
+   "nome_en": "Brachial nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos braquiais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     0.1417,
+     1.3641,
+     0.0998
+    ],
+    [
+     0.1637,
+     1.3918,
+     0.1075
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "brachial_nodes_r",
+   "nome_en": "Brachial nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos braquiais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.1657,
+     1.3641,
+     0.0998
+    ],
+    [
+     -0.1437,
+     1.3918,
+     0.1075
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "brachiocephalic_nodes",
+   "nome_en": "Brachiocephalic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos braquiocefálicos",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0297,
+     1.4008,
+     0.102
+    ],
+    [
+     -0.0157,
+     1.4131,
+     0.1241
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "bucinator_node_l",
+   "nome_en": "Bucinator node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo bucinador (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0234,
+     1.5469,
+     0.1593
+    ],
+    [
+     0.0307,
+     1.5542,
+     0.1669
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "bucinator_node_r",
+   "nome_en": "Bucinator node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo bucinador (direito)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0327,
+     1.5469,
+     0.1593
+    ],
+    [
+     -0.0254,
+     1.5542,
+     0.1669
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "central_axillary_nodes_l",
+   "nome_en": "Central axillary nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos axilares centrais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.1409,
+     1.3238,
+     0.0548
+    ],
+    [
+     0.1443,
+     1.3321,
+     0.0599
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "central_axillary_nodes_r",
+   "nome_en": "Central axillary nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos axilares centrais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.1463,
+     1.3238,
+     0.0548
+    ],
+    [
+     -0.1429,
+     1.3321,
+     0.0599
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "central_superior_mesenteric_nodes",
+   "nome_en": "Central superior mesenteric nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos mesentéricos superiores centrais",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.01,
+     1.0708,
+     0.1431
+    ],
+    [
+     -0.0074,
+     1.119,
+     0.1504
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "coeliac_nodes",
+   "nome_en": "Coeliac nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos celíacos",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     0.0022,
+     1.1581,
+     0.1163
+    ],
+    [
+     0.0163,
+     1.1733,
+     0.1225
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "cubital_nodes_l",
+   "nome_en": "Cubital nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos cubitais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     0.2072,
+     1.0773,
+     0.0847
+    ],
+    [
+     0.2251,
+     1.115,
+     0.0968
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "cubital_nodes_r",
+   "nome_en": "Cubital nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos cubitais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.2271,
+     1.0773,
+     0.0847
+    ],
+    [
+     -0.2092,
+     1.115,
+     0.0968
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "cystic_node",
+   "nome_en": "Cystic node",
+   "lado": null,
+   "nome_pt": "Linfonodo cístico",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0253,
+     1.1778,
+     0.1322
+    ],
+    [
+     -0.0227,
+     1.1803,
+     0.1348
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "deep_popliteal_nodes_l",
+   "nome_en": "Deep popliteal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos poplíteos profundos (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.0722,
+     0.5072,
+     0.0624
+    ],
+    [
+     0.0764,
+     0.5179,
+     0.0669
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "deep_popliteal_nodes_r",
+   "nome_en": "Deep popliteal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos poplíteos profundos (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.0784,
+     0.5072,
+     0.0624
+    ],
+    [
+     -0.0742,
+     0.5179,
+     0.0669
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "ileocolic_nodes",
+   "nome_en": "Ileocolic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos ileocólicos",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.0103,
+     1.1255,
+     0.1176
+    ],
+    [
+     -0.002,
+     1.1425,
+     0.124
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_deep_lateral_cervical_nodes_l",
+   "nome_en": "Inferior deep lateral cervical nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos cervicais laterais profundos inferiores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     0.0253,
+     1.4262,
+     0.1008
+    ],
+    [
+     0.0357,
+     1.4337,
+     0.1079
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_deep_lateral_cervical_nodes_r",
+   "nome_en": "Inferior deep lateral cervical nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos cervicais laterais profundos inferiores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0377,
+     1.4262,
+     0.1008
+    ],
+    [
+     -0.0273,
+     1.4337,
+     0.1079
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_diaphragmatic_nodes",
+   "nome_en": "Inferior diaphragmatic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos diafragmáticos inferiores",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.0318,
+     1.2465,
+     0.0936
+    ],
+    [
+     0.0181,
+     1.2663,
+     0.1318
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_epigastric_nodes_l",
+   "nome_en": "Inferior epigastric nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos epigástricos inferiores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.04,
+     0.8926,
+     0.152
+    ],
+    [
+     0.049,
+     0.9041,
+     0.1588
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_epigastric_nodes_r",
+   "nome_en": "Inferior epigastric nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos epigástricos inferiores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.051,
+     0.8926,
+     0.152
+    ],
+    [
+     -0.042,
+     0.9041,
+     0.1588
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_gluteal_nodes_l",
+   "nome_en": "Inferior gluteal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos glúteos inferiores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     0.0229,
+     0.9307,
+     0.0622
+    ],
+    [
+     0.0364,
+     0.9457,
+     0.0809
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_gluteal_nodes_r",
+   "nome_en": "Inferior gluteal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos glúteos inferiores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0384,
+     0.9307,
+     0.0622
+    ],
+    [
+     -0.0249,
+     0.9457,
+     0.0809
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_pancreatic_nodes",
+   "nome_en": "Inferior pancreatic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pancreáticos inferiores",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0105,
+     1.1252,
+     0.0958
+    ],
+    [
+     0.0588,
+     1.1541,
+     0.1379
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_superficial_inguinal_nodes_l",
+   "nome_en": "Inferior superficial inguinal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos inguinais superficiais inferiores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     0.0543,
+     0.8154,
+     0.1428
+    ],
+    [
+     0.0661,
+     0.861,
+     0.1496
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_superficial_inguinal_nodes_r",
+   "nome_en": "Inferior superficial inguinal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos inguinais superficiais inferiores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0681,
+     0.8154,
+     0.1428
+    ],
+    [
+     -0.0563,
+     0.861,
+     0.1496
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "inferior_tracheobronchial_nodes",
+   "nome_en": "Inferior tracheobronchial nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos traqueobrônquicos inferiores",
+   "grupo": "linfatico",
+   "triangulos": 1680,
+   "limites_m": [
+    [
+     -0.0197,
+     1.3669,
+     0.0716
+    ],
+    [
+     0.0161,
+     1.3837,
+     0.0889
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "infra_auricular_nodes_l",
+   "nome_en": "Infra-auricular nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos infra-auriculares (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.0554,
+     1.5642,
+     0.095
+    ],
+    [
+     0.0587,
+     1.5725,
+     0.0983
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "infra_auricular_nodes_r",
+   "nome_en": "Infra-auricular nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos infra-auriculares (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.061,
+     1.5655,
+     0.0928
+    ],
+    [
+     -0.0572,
+     1.5711,
+     0.1005
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "infraclavicular_nodes_l",
+   "nome_en": "Infraclavicular nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos infraclaviculares (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     0.0816,
+     1.4056,
+     0.0882
+    ],
+    [
+     0.1113,
+     1.4193,
+     0.1015
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "infraclavicular_nodes_r",
+   "nome_en": "Infraclavicular nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos infraclaviculares (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.1133,
+     1.4056,
+     0.0882
+    ],
+    [
+     -0.0836,
+     1.4193,
+     0.1015
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intercostal_nodes_l",
+   "nome_en": "Intercostal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos intercostais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 2016,
+   "limites_m": [
+    [
+     0.0146,
+     1.1557,
+     0.0287
+    ],
+    [
+     0.0244,
+     1.4437,
+     0.0725
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intercostal_nodes_r",
+   "nome_en": "Intercostal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos intercostais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 2016,
+   "limites_m": [
+    [
+     -0.0264,
+     1.1557,
+     0.0287
+    ],
+    [
+     -0.0166,
+     1.4437,
+     0.0725
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intermediate_common_iliac_nodes",
+   "nome_en": "Intermediate common iliac nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos ilíacos comuns intermédios",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0051,
+     1.0223,
+     0.1163
+    ],
+    [
+     0.0051,
+     1.0406,
+     0.1212
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intermediate_external_iliac_nodes_l",
+   "nome_en": "Intermediate external iliac nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos ilíacos externos intermédios (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1176,
+   "limites_m": [
+    [
+     0.0318,
+     0.9178,
+     0.1026
+    ],
+    [
+     0.0515,
+     0.9871,
+     0.1344
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intermediate_external_iliac_nodes_r",
+   "nome_en": "Intermediate external iliac nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos ilíacos externos intermédios (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1176,
+   "limites_m": [
+    [
+     -0.0535,
+     0.9178,
+     0.1026
+    ],
+    [
+     -0.0338,
+     0.9871,
+     0.1344
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intermediate_lumbar_nodes",
+   "nome_en": "Intermediate lumbar nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos lombares intermédios",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0046,
+     1.0748,
+     0.1063
+    ],
+    [
+     0.0024,
+     1.1953,
+     0.1302
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "interpectoral_nodes_l",
+   "nome_en": "Interpectoral nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos interpeitorais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     0.1073,
+     1.3289,
+     0.1285
+    ],
+    [
+     0.1207,
+     1.3642,
+     0.1523
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "interpectoral_nodes_r",
+   "nome_en": "Interpectoral nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos interpeitorais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.1227,
+     1.3289,
+     0.1285
+    ],
+    [
+     -0.1093,
+     1.3642,
+     0.1523
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intraglandular_parotid_nodes_l",
+   "nome_en": "Intraglandular parotid nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos parotídeos intraglandulares (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0496,
+     1.5463,
+     0.1133
+    ],
+    [
+     0.059,
+     1.5618,
+     0.1236
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intraglandular_parotid_nodes_r",
+   "nome_en": "Intraglandular parotid nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos parotídeos intraglandulares (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.061,
+     1.5463,
+     0.1133
+    ],
+    [
+     -0.0516,
+     1.5618,
+     0.1236
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "intrapulmonary_nodes",
+   "nome_en": "Intrapulmonary nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos intrapulmonares",
+   "grupo": "linfatico",
+   "triangulos": 3864,
+   "limites_m": [
+    [
+     -0.0826,
+     1.2401,
+     0.0255
+    ],
+    [
+     0.0999,
+     1.414,
+     0.1572
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "jugulodigastric_node_l",
+   "nome_en": "Jugulodigastric node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo jugulodigástrico (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.0305,
+     1.5358,
+     0.0878
+    ],
+    [
+     0.0331,
+     1.5383,
+     0.0904
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "jugulodigastric_node_r",
+   "nome_en": "Jugulodigastric node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo jugulodigástrico (direito)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0351,
+     1.5358,
+     0.0878
+    ],
+    [
+     -0.0325,
+     1.5383,
+     0.0904
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "juxta_intestinal_mesenteric_nodes",
+   "nome_en": "Juxta-intestinal mesenteric nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos mesentéricos justaintestinais",
+   "grupo": "linfatico",
+   "triangulos": 2520,
+   "limites_m": [
+    [
+     -0.0687,
+     0.9373,
+     0.1397
+    ],
+    [
+     0.0747,
+     1.0835,
+     0.1698
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "juxta_oesophageal_nodes",
+   "nome_en": "Juxta-oesophageal nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos justaesofágicos",
+   "grupo": "linfatico",
+   "triangulos": 1680,
+   "limites_m": [
+    [
+     -0.0031,
+     1.2334,
+     0.056
+    ],
+    [
+     0.0017,
+     1.4416,
+     0.0903
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_aortic_nodes",
+   "nome_en": "Lateral aortic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos aórticos laterais",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0145,
+     1.0748,
+     0.1141
+    ],
+    [
+     -0.0108,
+     1.1915,
+     0.1354
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_axillary_nodes_l",
+   "nome_en": "Lateral axillary nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos axilares laterais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.1514,
+     1.3238,
+     0.0547
+    ],
+    [
+     0.1548,
+     1.332,
+     0.06
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_axillary_nodes_r",
+   "nome_en": "Lateral axillary nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos axilares laterais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.1568,
+     1.3238,
+     0.0547
+    ],
+    [
+     -0.1534,
+     1.332,
+     0.06
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_caval_nodes",
+   "nome_en": "Lateral caval nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos cavais laterais",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0099,
+     1.0748,
+     0.1154
+    ],
+    [
+     -0.0058,
+     1.1966,
+     0.1354
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_common_iliac_nodes",
+   "nome_en": "Lateral common iliac nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos ilíacos comuns laterais",
+   "grupo": "linfatico",
+   "triangulos": 1344,
+   "limites_m": [
+    [
+     -0.0268,
+     1.022,
+     0.1162
+    ],
+    [
+     0.0277,
+     1.0404,
+     0.122
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_pericardial_nodes",
+   "nome_en": "Lateral pericardial nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pericárdicos laterais",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0376,
+     1.2742,
+     0.1202
+    ],
+    [
+     -0.0215,
+     1.3139,
+     0.1286
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_sacral_nodes_l",
+   "nome_en": "Lateral sacral nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos sacrais laterais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     0.013,
+     0.9042,
+     0.0221
+    ],
+    [
+     0.0301,
+     0.9571,
+     0.062
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_sacral_nodes_r",
+   "nome_en": "Lateral sacral nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos sacrais laterais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0321,
+     0.9042,
+     0.0221
+    ],
+    [
+     -0.015,
+     0.9571,
+     0.062
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_superior_jugular_node_l",
+   "nome_en": "Lateral superior jugular node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo jugular superior lateral (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     0.0244,
+     1.4948,
+     0.0946
+    ],
+    [
+     0.0328,
+     1.5286,
+     0.1046
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_superior_jugular_node_r",
+   "nome_en": "Lateral superior jugular node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo jugular superior lateral (direito)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0348,
+     1.4948,
+     0.0946
+    ],
+    [
+     -0.0264,
+     1.5286,
+     0.1046
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_vesical_nodes_l",
+   "nome_en": "Lateral vesical nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos vesicais laterais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     0.0191,
+     0.8594,
+     0.0836
+    ],
+    [
+     0.0375,
+     0.8822,
+     0.117
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lateral_vesical_nodes_r",
+   "nome_en": "Lateral vesical nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos vesicais laterais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.0395,
+     0.8594,
+     0.0836
+    ],
+    [
+     -0.0211,
+     0.8822,
+     0.117
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "left_colic_nodes",
+   "nome_en": "Left colic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos cólicos esquerdos",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0383,
+     1.0801,
+     0.1136
+    ],
+    [
+     0.0484,
+     1.1127,
+     0.1254
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "lymph_node",
+   "nome_en": "Lymph node",
+   "lado": null,
+   "nome_pt": "Linfonodo",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.002,
+     -0.0057,
+     0.1068
+    ],
+    [
+     0.0,
+     -0.0036,
+     0.1088
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "mandibular_node_l",
+   "nome_en": "Mandibular node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo mandibular (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0077,
+     1.5123,
+     0.1585
+    ],
+    [
+     0.027,
+     1.5277,
+     0.1742
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "mandibular_node_r",
+   "nome_en": "Mandibular node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo mandibular (direito)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.029,
+     1.5123,
+     0.1585
+    ],
+    [
+     -0.0097,
+     1.5277,
+     0.1742
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "mastoid_nodes_l",
+   "nome_en": "Mastoid nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos mastóideos (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     0.0502,
+     1.5555,
+     0.0667
+    ],
+    [
+     0.0605,
+     1.5721,
+     0.084
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "mastoid_nodes_r",
+   "nome_en": "Mastoid nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos mastóideos (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0625,
+     1.5555,
+     0.0667
+    ],
+    [
+     -0.0522,
+     1.5721,
+     0.084
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "medial_common_iliac_nodes",
+   "nome_en": "Medial common iliac nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos ilíacos comuns mediais",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.0099,
+     1.0099,
+     0.1122
+    ],
+    [
+     0.0049,
+     1.0223,
+     0.1179
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "medial_external_iliac_nodes_l",
+   "nome_en": "Medial external iliac nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos ilíacos externos mediais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1344,
+   "limites_m": [
+    [
+     0.011,
+     0.9178,
+     0.0971
+    ],
+    [
+     0.0382,
+     0.9968,
+     0.1311
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "medial_external_iliac_nodes_r",
+   "nome_en": "Medial external iliac nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos ilíacos externos mediais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1344,
+   "limites_m": [
+    [
+     -0.0402,
+     0.9178,
+     0.0971
+    ],
+    [
+     -0.013,
+     0.9968,
+     0.1311
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "middle_colic_nodes",
+   "nome_en": "Middle colic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos cólicos médios",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0614,
+     1.1203,
+     0.1176
+    ],
+    [
+     -0.0215,
+     1.1341,
+     0.1437
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "nasolabial_node_l",
+   "nome_en": "Nasolabial node",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodo nasolabial (esquerdo)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.0185,
+     1.5684,
+     0.1687
+    ],
+    [
+     0.0211,
+     1.5708,
+     0.1713
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "nasolabial_node_r",
+   "nome_en": "Nasolabial node",
+   "lado": "direito",
+   "nome_pt": "Linfonodo nasolabial (direito)",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.0231,
+     1.5684,
+     0.1687
+    ],
+    [
+     -0.0205,
+     1.5708,
+     0.1713
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "node_of_arch_of_azygos_vein",
+   "nome_en": "Node of arch of azygos vein",
+   "lado": null,
+   "nome_pt": "Linfonodo do arco da veia ázigo",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     -0.013,
+     1.369,
+     0.0841
+    ],
+    [
+     -0.0104,
+     1.3715,
+     0.0867
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "node_of_ligamentum_arteriosum",
+   "nome_en": "Node of ligamentum arteriosum",
+   "lado": null,
+   "nome_pt": "Linfonodo do ligamento arterioso",
+   "grupo": "linfatico",
+   "triangulos": 168,
+   "limites_m": [
+    [
+     0.0265,
+     1.38,
+     0.0954
+    ],
+    [
+     0.029,
+     1.3825,
+     0.098
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "obturator_nodes_l",
+   "nome_en": "Obturator nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos obturadores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     0.0403,
+     0.8878,
+     0.0634
+    ],
+    [
+     0.0544,
+     0.9123,
+     0.0957
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "obturator_nodes_r",
+   "nome_en": "Obturator nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos obturadores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0564,
+     0.8878,
+     0.0634
+    ],
+    [
+     -0.0423,
+     0.9123,
+     0.0957
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "occipital_nodes_l",
+   "nome_en": "Occipital nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos occipitais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.0294,
+     1.5894,
+     -0.0033
+    ],
+    [
+     0.0339,
+     1.5961,
+     0.0057
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "occipital_nodes_r",
+   "nome_en": "Occipital nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos occipitais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.0359,
+     1.5894,
+     -0.0033
+    ],
+    [
+     -0.0314,
+     1.5961,
+     0.0057
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "paracolic_superior_mesenteric_nodes",
+   "nome_en": "Paracolic superior mesenteric nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos mesentéricos superiores paracólicos",
+   "grupo": "linfatico",
+   "triangulos": 2856,
+   "limites_m": [
+    [
+     -0.0816,
+     0.9453,
+     0.0992
+    ],
+    [
+     0.0978,
+     1.1005,
+     0.1692
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "pararectal_nodes",
+   "nome_en": "Pararectal nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pararretais",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.0112,
+     0.8311,
+     0.0389
+    ],
+    [
+     0.0118,
+     0.8461,
+     0.0514
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "parasternal_nodes_l",
+   "nome_en": "Parasternal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos paraesternais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1344,
+   "limites_m": [
+    [
+     0.0149,
+     1.2587,
+     0.1513
+    ],
+    [
+     0.025,
+     1.3791,
+     0.1972
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "parasternal_nodes_r",
+   "nome_en": "Parasternal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos paraesternais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1344,
+   "limites_m": [
+    [
+     -0.027,
+     1.2587,
+     0.1513
+    ],
+    [
+     -0.0169,
+     1.3791,
+     0.1972
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "paratracheal_cervical_nodes",
+   "nome_en": "Paratracheal cervical nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos cervicais paratraqueais",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.0141,
+     1.4385,
+     0.0948
+    ],
+    [
+     0.0121,
+     1.4615,
+     0.1018
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "paratracheal_thoracic_nodes",
+   "nome_en": "Paratracheal thoracic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos torácicos paratraqueais",
+   "grupo": "linfatico",
+   "triangulos": 1680,
+   "limites_m": [
+    [
+     -0.0139,
+     1.3857,
+     0.0807
+    ],
+    [
+     0.0119,
+     1.4304,
+     0.095
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "posterior_axillary_nodes_l",
+   "nome_en": "Posterior axillary nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos axilares posteriores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     0.1505,
+     1.3477,
+     0.0738
+    ],
+    [
+     0.173,
+     1.3877,
+     0.0884
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "posterior_axillary_nodes_r",
+   "nome_en": "Posterior axillary nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos axilares posteriores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.175,
+     1.3477,
+     0.0738
+    ],
+    [
+     -0.1524,
+     1.3877,
+     0.0884
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "postvesical_nodes",
+   "nome_en": "Postvesical nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pós-vesicais",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.024,
+     0.8615,
+     0.054
+    ],
+    [
+     0.0264,
+     0.8914,
+     0.0631
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "pre_aortic_nodes",
+   "nome_en": "Pre-aortic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pré-aórticos",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0109,
+     1.0793,
+     0.1089
+    ],
+    [
+     -0.0044,
+     1.1922,
+     0.1339
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "pre_auricular_nodes_l",
+   "nome_en": "Pre-auricular nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos pré-auriculares (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0596,
+     1.588,
+     0.1019
+    ],
+    [
+     0.0652,
+     1.5939,
+     0.1101
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "pre_auricular_nodes_r",
+   "nome_en": "Pre-auricular nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos pré-auriculares (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0672,
+     1.588,
+     0.1019
+    ],
+    [
+     -0.0616,
+     1.5939,
+     0.1101
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "precaecal_nodes",
+   "nome_en": "Precaecal nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pré-cecais",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.0835,
+     0.9816,
+     0.1366
+    ],
+    [
+     -0.0776,
+     0.9907,
+     0.1393
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "precaval_nodes",
+   "nome_en": "Precaval nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pré-cavais",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0112,
+     1.0707,
+     0.1189
+    ],
+    [
+     -0.0042,
+     1.1925,
+     0.1325
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "prepericardial_nodes",
+   "nome_en": "Prepericardial nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pré-pericárdicos",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0314,
+     1.3831,
+     0.1142
+    ],
+    [
+     -0.0206,
+     1.4199,
+     0.1291
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "pretracheal_nodes_l",
+   "nome_en": "Pretracheal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos pré-traqueais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0051,
+     1.4486,
+     0.1152
+    ],
+    [
+     0.0116,
+     1.4688,
+     0.1186
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "pretracheal_nodes_r",
+   "nome_en": "Pretracheal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos pré-traqueais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0136,
+     1.4486,
+     0.1152
+    ],
+    [
+     -0.0071,
+     1.4688,
+     0.1186
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "prevertebral_nodes",
+   "nome_en": "Prevertebral nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pré-vertebrais",
+   "grupo": "linfatico",
+   "triangulos": 1680,
+   "limites_m": [
+    [
+     -0.0039,
+     1.2334,
+     0.0581
+    ],
+    [
+     0.002,
+     1.4416,
+     0.0818
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "prevesical_nodes",
+   "nome_en": "Prevesical nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pré-vesicais",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0048,
+     0.8646,
+     0.12
+    ],
+    [
+     0.0042,
+     0.8767,
+     0.1331
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "retro_aortic_nodes",
+   "nome_en": "Retro-aortic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos retroaórticos",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     0.0046,
+     1.0707,
+     0.0914
+    ],
+    [
+     0.0116,
+     1.1816,
+     0.1142
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "retrocaecal_nodes",
+   "nome_en": "Retrocaecal nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos retrocecais",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.065,
+     0.9706,
+     0.097
+    ],
+    [
+     -0.0537,
+     0.9797,
+     0.104
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "retrocaval_nodes",
+   "nome_en": "Retrocaval nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos retrocavais",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0112,
+     1.0707,
+     0.0998
+    ],
+    [
+     -0.0042,
+     1.1816,
+     0.114
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "retropharyngeal_nodes_l",
+   "nome_en": "Retropharyngeal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos retrofaríngeos (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.0095,
+     1.5442,
+     0.1034
+    ],
+    [
+     0.0122,
+     1.5552,
+     0.1068
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "retropharyngeal_nodes_r",
+   "nome_en": "Retropharyngeal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos retrofaríngeos (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.0142,
+     1.5442,
+     0.1034
+    ],
+    [
+     -0.0115,
+     1.5552,
+     0.1068
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "right_colic_nodes",
+   "nome_en": "Right colic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos cólicos direitos",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0562,
+     1.1224,
+     0.1257
+    ],
+    [
+     -0.0216,
+     1.1332,
+     0.1473
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "right_gastric_nodes",
+   "nome_en": "Right gastric nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos gástricos direitos",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0247,
+     1.1655,
+     0.1433
+    ],
+    [
+     -0.0049,
+     1.2004,
+     0.1737
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "right_gastro_omental_nodes",
+   "nome_en": "Right gastro-omental nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos gastro-omentais direitos",
+   "grupo": "linfatico",
+   "triangulos": 1176,
+   "limites_m": [
+    [
+     -0.0608,
+     1.1686,
+     0.1404
+    ],
+    [
+     -0.0015,
+     1.24,
+     0.19
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "sigmoid_nodes",
+   "nome_en": "Sigmoid nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos sigmoides",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     0.0225,
+     0.9764,
+     0.0732
+    ],
+    [
+     0.0527,
+     1.0474,
+     0.1239
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "splenic_nodes",
+   "nome_en": "Splenic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos esplênicos",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0781,
+     1.1796,
+     0.0882
+    ],
+    [
+     0.0908,
+     1.1874,
+     0.1078
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "subaortic_nodes",
+   "nome_en": "Subaortic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos subaórticos",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0003,
+     1.0292,
+     0.1265
+    ],
+    [
+     0.0069,
+     1.0343,
+     0.131
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "submandibular_nodes_l",
+   "nome_en": "Submandibular nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos submandibulares (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0021,
+     1.5064,
+     0.134
+    ],
+    [
+     0.0086,
+     1.5089,
+     0.1552
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "submandibular_nodes_r",
+   "nome_en": "Submandibular nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos submandibulares (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0106,
+     1.5064,
+     0.134
+    ],
+    [
+     -0.0041,
+     1.5089,
+     0.1552
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "submental_nodes_l",
+   "nome_en": "Submental nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos submentonianos (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     0.0036,
+     1.5018,
+     0.1503
+    ],
+    [
+     0.0272,
+     1.5089,
+     0.1676
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "submental_nodes_r",
+   "nome_en": "Submental nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos submentonianos (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0292,
+     1.5018,
+     0.1503
+    ],
+    [
+     -0.0056,
+     1.5089,
+     0.1676
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superficial_anterior_cervical_nodes",
+   "nome_en": "Superficial anterior cervical nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos cervicais anteriores superficiais",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.013,
+     1.4299,
+     0.1289
+    ],
+    [
+     0.011,
+     1.4526,
+     0.1404
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superficial_lateral_cervical_nodes_l",
+   "nome_en": "Superficial lateral cervical nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos cervicais laterais superficiais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     0.0418,
+     1.4559,
+     0.0725
+    ],
+    [
+     0.0643,
+     1.4955,
+     0.087
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superficial_lateral_cervical_nodes_r",
+   "nome_en": "Superficial lateral cervical nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos cervicais laterais superficiais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.0663,
+     1.4559,
+     0.0725
+    ],
+    [
+     -0.0438,
+     1.4955,
+     0.087
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superficial_parotid_nodes_l",
+   "nome_en": "Superficial parotid nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos parotídeos superficiais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0454,
+     1.5513,
+     0.097
+    ],
+    [
+     0.0558,
+     1.5592,
+     0.1071
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superficial_parotid_nodes_r",
+   "nome_en": "Superficial parotid nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos parotídeos superficiais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0578,
+     1.5513,
+     0.097
+    ],
+    [
+     -0.0474,
+     1.5592,
+     0.1071
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superficial_popliteal_nodes_l",
+   "nome_en": "Superficial popliteal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos poplíteos superficiais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.0705,
+     0.503,
+     0.0481
+    ],
+    [
+     0.0798,
+     0.5132,
+     0.056
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superficial_popliteal_nodes_r",
+   "nome_en": "Superficial popliteal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos poplíteos superficiais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.0818,
+     0.503,
+     0.0481
+    ],
+    [
+     -0.0725,
+     0.5132,
+     0.056
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superior_diaphragmatic_nodes",
+   "nome_en": "Superior diaphragmatic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos diafragmáticos superiores",
+   "grupo": "linfatico",
+   "triangulos": 1008,
+   "limites_m": [
+    [
+     -0.0318,
+     1.2466,
+     0.086
+    ],
+    [
+     0.017,
+     1.2655,
+     0.1277
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superior_gluteal_nodes_l",
+   "nome_en": "Superior gluteal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos glúteos superiores (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     0.0297,
+     0.9386,
+     0.0578
+    ],
+    [
+     0.0455,
+     0.9578,
+     0.0778
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superior_gluteal_nodes_r",
+   "nome_en": "Superior gluteal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos glúteos superiores (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0475,
+     0.9386,
+     0.0578
+    ],
+    [
+     -0.0317,
+     0.9578,
+     0.0778
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superior_pancreatic_nodes",
+   "nome_en": "Superior pancreatic nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pancreáticos superiores",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.0118,
+     1.1598,
+     0.1069
+    ],
+    [
+     0.0386,
+     1.1699,
+     0.1315
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superior_pancreaticoduodenal_nodes",
+   "nome_en": "Superior pancreaticoduodenal nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos pancreaticoduodenais superiores",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0461,
+     1.1336,
+     0.1207
+    ],
+    [
+     -0.0342,
+     1.142,
+     0.1372
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superior_tracheobronchial_nodes",
+   "nome_en": "Superior tracheobronchial nodes",
+   "lado": null,
+   "nome_pt": "Linfonodos traqueobrônquicos superiores",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.0138,
+     1.3861,
+     0.0751
+    ],
+    [
+     0.0119,
+     1.394,
+     0.0913
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superolateral_superficial_inguinal_nodes_l",
+   "nome_en": "Superolateral superficial inguinal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos inguinais superficiais superolaterais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0516,
+     0.8829,
+     0.1519
+    ],
+    [
+     0.0654,
+     0.8952,
+     0.1552
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superolateral_superficial_inguinal_nodes_r",
+   "nome_en": "Superolateral superficial inguinal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos inguinais superficiais superolaterais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0674,
+     0.8829,
+     0.1519
+    ],
+    [
+     -0.0536,
+     0.8952,
+     0.1552
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superomedial_superficial_inguinal_nodes_l",
+   "nome_en": "Superomedial superficial inguinal nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos inguinais superficiais superomediais (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     0.0143,
+     0.8634,
+     0.1542
+    ],
+    [
+     0.0276,
+     0.87,
+     0.1584
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "superomedial_superficial_inguinal_nodes_r",
+   "nome_en": "Superomedial superficial inguinal nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos inguinais superficiais superomediais (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 504,
+   "limites_m": [
+    [
+     -0.0296,
+     0.8634,
+     0.1542
+    ],
+    [
+     -0.0163,
+     0.87,
+     0.1584
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "supraclavicular_nodes_l",
+   "nome_en": "Supraclavicular nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos supraclaviculares (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     0.0265,
+     1.4224,
+     0.1093
+    ],
+    [
+     0.0351,
+     1.4322,
+     0.1156
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "supraclavicular_nodes_r",
+   "nome_en": "Supraclavicular nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos supraclaviculares (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 672,
+   "limites_m": [
+    [
+     -0.037,
+     1.4224,
+     0.1093
+    ],
+    [
+     -0.0285,
+     1.4322,
+     0.1156
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "supratrochlear_nodes_l",
+   "nome_en": "Supratrochlear nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos supratrocleares (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     0.184,
+     1.1284,
+     0.0573
+    ],
+    [
+     0.1999,
+     1.1545,
+     0.0722
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "supratrochlear_nodes_r",
+   "nome_en": "Supratrochlear nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos supratrocleares (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 840,
+   "limites_m": [
+    [
+     -0.2019,
+     1.1284,
+     0.0573
+    ],
+    [
+     -0.186,
+     1.1545,
+     0.0722
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "thyroid_nodes_l",
+   "nome_en": "Thyroid nodes",
+   "lado": "esquerdo",
+   "nome_pt": "Linfonodos tireóideos (esquerdos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     0.0087,
+     1.4796,
+     0.1088
+    ],
+    [
+     0.013,
+     1.4905,
+     0.1118
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "thyroid_nodes_r",
+   "nome_en": "Thyroid nodes",
+   "lado": "direito",
+   "nome_pt": "Linfonodos tireóideos (direitos)",
+   "grupo": "linfatico",
+   "triangulos": 336,
+   "limites_m": [
+    [
+     -0.015,
+     1.4796,
+     0.1088
+    ],
+    [
+     -0.0107,
+     1.4905,
+     0.1118
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "cochlea_l",
+   "nome_en": "Cochlea",
+   "lado": "esquerdo",
+   "nome_pt": "Cóclea (esquerda)",
+   "grupo": "orelha",
+   "triangulos": 6168,
+   "limites_m": [
+    [
+     0.0353,
+     1.5801,
+     0.085
+    ],
+    [
+     0.0417,
+     1.5877,
+     0.0948
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "cochlea_r",
+   "nome_en": "Cochlea",
+   "lado": "direito",
+   "nome_pt": "Cóclea (direita)",
+   "grupo": "orelha",
+   "triangulos": 6168,
+   "limites_m": [
+    [
+     -0.0437,
+     1.5801,
+     0.085
+    ],
+    [
+     -0.0373,
+     1.5877,
+     0.0948
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "vestibule_l",
+   "nome_en": "Vestibule",
+   "lado": "esquerdo",
+   "nome_pt": "Vestíbulo (esquerdo)",
+   "grupo": "orelha",
+   "triangulos": 8580,
+   "limites_m": [
+    [
+     0.0336,
+     1.5812,
+     0.0757
+    ],
+    [
+     0.0439,
+     1.5933,
+     0.0877
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "vestibule_r",
+   "nome_en": "Vestibule",
+   "lado": "direito",
+   "nome_pt": "Vestíbulo (direito)",
+   "grupo": "orelha",
+   "triangulos": 8580,
+   "limites_m": [
+    [
+     -0.0459,
+     1.5812,
+     0.0757
+    ],
+    [
+     -0.0356,
+     1.5933,
+     0.0877
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "tympanic_membrane_l",
+   "nome_en": "Tympanic membrane",
+   "lado": "esquerdo",
+   "nome_pt": "Membrana timpânica (tímpano) (esquerda)",
+   "grupo": "orelha",
+   "triangulos": 1572,
+   "limites_m": [
+    [
+     0.0447,
+     1.5777,
+     0.0803
+    ],
+    [
+     0.0496,
+     1.5857,
+     0.0908
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "tympanic_membrane_r",
+   "nome_en": "Tympanic membrane",
+   "lado": "direito",
+   "nome_pt": "Membrana timpânica (tímpano) (direita)",
+   "grupo": "orelha",
+   "triangulos": 1572,
+   "limites_m": [
+    [
+     -0.0516,
+     1.5777,
+     0.0803
+    ],
+    [
+     -0.0467,
+     1.5857,
+     0.0908
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "auditory_tube_l",
+   "nome_en": "Auditory tube",
+   "lado": "esquerdo",
+   "nome_pt": "Tuba auditiva (de Eustáquio) (esquerda)",
+   "grupo": "orelha",
+   "triangulos": 1840,
+   "limites_m": [
+    [
+     0.008,
+     1.5797,
+     0.0875
+    ],
+    [
+     0.0295,
+     1.5867,
+     0.1044
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  },
+  {
+   "id": "auditory_tube_r",
+   "nome_en": "Auditory tube",
+   "lado": "direito",
+   "nome_pt": "Tuba auditiva (de Eustáquio) (direita)",
+   "grupo": "orelha",
+   "triangulos": 1840,
+   "limites_m": [
+    [
+     -0.0315,
+     1.5797,
+     0.0875
+    ],
+    [
+     -0.01,
+     1.5867,
+     0.1044
+    ]
+   ],
+   "fonte": "Z-Anatomy (CC BY-SA 4.0)"
+  }
+ ]
+}

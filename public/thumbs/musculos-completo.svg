@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="muscle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="16" fill="url(#bg)"/>
+  <!-- Cabeça e Masseter/ECOM -->
+  <circle cx="120" cy="40" r="14" fill="#7f1d1d" stroke="url(#muscle)" stroke-width="2"/>
+  <path d="M112,50 L110,65 M128,50 L130,65" stroke="url(#muscle)" stroke-width="3"/>
+  <!-- Tórax / Peitoral e Reto Abdominal -->
+  <path d="M102,74 C112,82 120,78 120,74 C120,78 128,82 138,74 C140,94 100,94 102,74 Z" fill="url(#muscle)" opacity="0.9"/>
+  <rect x="112" y="98" width="16" height="34" rx="4" fill="none" stroke="url(#muscle)" stroke-width="2.5"/>
+  <line x1="112" y1="109" x2="128" y2="109" stroke="url(#muscle)" stroke-width="2"/>
+  <line x1="112" y1="120" x2="128" y2="120" stroke="url(#muscle)" stroke-width="2"/>
+  <!-- Deltoides e Braços -->
+  <ellipse cx="90" cy="78" rx="8" ry="12" fill="url(#muscle)"/>
+  <ellipse cx="150" cy="78" rx="8" ry="12" fill="url(#muscle)"/>
+  <path d="M86,90 L78,135 M154,90 L162,135" stroke="url(#muscle)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Glúteos / Quadríceps -->
+  <ellipse cx="110" cy="142" rx="9" ry="7" fill="url(#muscle)"/>
+  <ellipse cx="130" cy="142" rx="9" ry="7" fill="url(#muscle)"/>
+  <path d="M108,148 L104,180 L102,216" stroke="url(#muscle)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M132,148 L136,180 L138,216" stroke="url(#muscle)" stroke-width="5" stroke-linecap="round"/>
+</svg>

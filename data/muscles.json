@@ -1,0 +1,458 @@
+[
+  {
+    "id": "masseter",
+    "nome": {
+      "pt": "Músculo Masseter",
+      "en": "Masseter muscle",
+      "la": "Musculus masseter"
+    },
+    "regiao": "cabeca-pescoco",
+    "grupo": "Mastigação",
+    "camada": "superficial",
+    "origem": "Arco zigomático e processo maxilar do osso zigomático",
+    "insercao": "Face lateral do ramo e ângulo da mandíbula",
+    "inervacao": "Nervo massetérico (ramo do nervo mandibular - V3 / Trigêmeo)",
+    "acao": "Elevação da mandíbula (oclusão dentária) e protusão mandibular",
+    "descricao": "Músculo potente de formato quadrangular, crucial para a mastigação e força de mordida.",
+    "malhas": ["Masseter.r.001", "Masseter.l.001"],
+    "origem3D": [0.08, 1.35, 0.04],
+    "insercao3D": [0.06, 1.25, -0.01]
+  },
+  {
+    "id": "temporal",
+    "nome": {
+      "pt": "Músculo Temporal",
+      "en": "Temporalis muscle",
+      "la": "Musculus temporalis"
+    },
+    "regiao": "cabeca-pescoco",
+    "grupo": "Mastigação",
+    "camada": "superficial",
+    "origem": "Fossa temporal e fáscia temporal profunda",
+    "insercao": "Processo coronoide e margem anterior do ramo da mandíbula",
+    "inervacao": "Nervos temporais profundos (ramo mandibular - V3 / Trigêmeo)",
+    "acao": "Elevação da mandíbula e retração (retropulsão) mandibular",
+    "descricao": "Músculo em forma de leque ocupando a fossa temporal lateral do crânio.",
+    "malhas": ["Temporalis.r.001", "Temporalis.l.001"],
+    "origem3D": [0.07, 1.46, -0.02],
+    "insercao3D": [0.05, 1.32, 0.04]
+  },
+  {
+    "id": "orbicular-olho",
+    "nome": {
+      "pt": "Músculo Orbicular do Olho",
+      "en": "Orbicularis oculi muscle",
+      "la": "Musculus orbicularis oculi"
+    },
+    "regiao": "cabeca-pescoco",
+    "grupo": "Mímica Facial",
+    "camada": "superficial",
+    "origem": "Parte nasal do osso frontal, processo frontal da maxila e ligamento palpebral medial",
+    "insercao": "Pele ao redor de toda a circunferência da órbita e rafe palpebral lateral",
+    "inervacao": "Ramos temporais e zigomáticos do nervo facial (NC VII)",
+    "acao": "Fechamento das pálpebras (piscar suave e oclusão forçada dos olhos)",
+    "descricao": "Músculo esfincteriano circular que circunda a órbita ocular.",
+    "malhas": ["Orbicularis oculi.r.001", "Orbicularis oculi.l.001"],
+    "origem3D": [0.02, 1.42, 0.08],
+    "insercao3D": [0.06, 1.42, 0.07]
+  },
+  {
+    "id": "orbicular-boca",
+    "nome": {
+      "pt": "Músculo Orbicular da Boca",
+      "en": "Orbicularis oris muscle",
+      "la": "Musculus orbicularis oris"
+    },
+    "regiao": "cabeca-pescoco",
+    "grupo": "Mímica Facial",
+    "camada": "superficial",
+    "origem": "Maxila e mandíbula próximas aos incisivos, e ângulo da boca (modíolo)",
+    "insercao": "Mucosa e pele dos lábios superior e inferior",
+    "inervacao": "Ramos bucal e marginal da mandíbula do nervo facial (NC VII)",
+    "acao": "Fechamento dos lábios, compressão e protusão (assobiar e beijar)",
+    "descricao": "Esfíncter muscular complexo que circunda a rima labial.",
+    "malhas": ["Orbicularis oris.001"],
+    "origem3D": [0, 1.3, 0.1],
+    "insercao3D": [0, 1.28, 0.11]
+  },
+  {
+    "id": "bucinador",
+    "nome": {
+      "pt": "Músculo Bucinador",
+      "en": "Buccinator muscle",
+      "la": "Musculus buccinator"
+    },
+    "regiao": "cabeca-pescoco",
+    "grupo": "Mímica Facial",
+    "camada": "profunda",
+    "origem": "Processos alveolares da maxila e mandíbula, e rafe pterigomandibular",
+    "insercao": "Ângulo da boca (modíolo), entrelaçando-se com o orbicular da boca",
+    "inervacao": "Ramo bucal do nervo facial (NC VII)",
+    "acao": "Comprime as bochechas contra os dentes molares (soprar e mastigar sem morder as bochechas)",
+    "descricao": "Principal músculo da bochecha, perfurado pelo ducto parotídeo.",
+    "malhas": ["Buccinator.r.001", "Buccinator.l.001"],
+    "origem3D": [0.05, 1.3, 0.04],
+    "insercao3D": [0.03, 1.28, 0.08]
+  },
+  {
+    "id": "esternocleidomastoideo",
+    "nome": {
+      "pt": "Músculo Esternocleidomastoideo (ECOM)",
+      "en": "Sternocleidomastoid muscle",
+      "la": "Musculus sternocleidomastoideus"
+    },
+    "regiao": "cabeca-pescoco",
+    "grupo": "Pescoço Anterior e Lateral",
+    "camada": "superficial",
+    "origem": "Cabeça esternal: manúbrio do esterno. Cabeça clavicular: terço medial da clavícula",
+    "insercao": "Processo mastoide do osso temporal e linha nucal superior do occipital",
+    "inervacao": "Nervo acessório (NC XI) e ramos anteriores dos nervos espinhais C2-C3",
+    "acao": "Unilateral: inclinação homolateral e rotação contralateral da cabeça. Bilateral: flexão da coluna cervical",
+    "descricao": "Músculo robusto oblíquo que divide o pescoço em trígonos anterior e posterior.",
+    "malhas": ["Sternocleidomastoid.r.001", "Sternocleidomastoid.l.001"],
+    "origem3D": [0.04, 1.05, 0.06],
+    "insercao3D": [0.08, 1.34, -0.05]
+  },
+  {
+    "id": "trapezio",
+    "nome": {
+      "pt": "Músculo Trapézio",
+      "en": "Trapezius muscle",
+      "la": "Musculus trapezius"
+    },
+    "regiao": "tronco",
+    "grupo": "Músculos Posteriores do Tronco",
+    "camada": "superficial",
+    "origem": "Linha nucal superior, protuberância occipital externa, ligamento nucal e processos espinhosos de C7 a T12",
+    "insercao": "Terço lateral da clavícula, acrômio e espinha da escápula",
+    "inervacao": "Nervo acessório (NC XI) e ramos sensitivos de C3-C4",
+    "acao": "Elevação, retração e rotação superior da escápula; extensão e inclinação do pescoço",
+    "descricao": "Músculo triangular largo e superficial que une o tronco posterior à cintura escapular.",
+    "malhas": ["Trapezius.r.001", "Trapezius.l.001"],
+    "origem3D": [0, 1.3, -0.08],
+    "insercao3D": [0.18, 1.14, -0.04]
+  },
+  {
+    "id": "latissimo-dorso",
+    "nome": {
+      "pt": "Músculo Latíssimo do Dorso",
+      "en": "Latissimus dorsi muscle",
+      "la": "Musculus latissimus dorsi"
+    },
+    "regiao": "tronco",
+    "grupo": "Músculos Posteriores do Tronco",
+    "camada": "superficial",
+    "origem": "Processos espinhosos de T7-T12, fáscia toracolombar, crista ilíaca e 3 últimas costelas",
+    "insercao": "Assoalho do sulco intertubercular do úmero",
+    "inervacao": "Nervo toracodorsal (C6, C7, C8 do plexo braquial)",
+    "acao": "Extensão, adução e rotação medial do braço; abaixa a escápula",
+    "descricao": "Maior músculo em área superficial do corpo humano, essencial para puxar e escalar.",
+    "malhas": ["Latissimus dorsi.r.001", "Latissimus dorsi.l.001"],
+    "origem3D": [0, 0.7, -0.06],
+    "insercao3D": [0.15, 0.98, 0.02]
+  },
+  {
+    "id": "peitoral-maior",
+    "nome": {
+      "pt": "Músculo Peitoral Maior",
+      "en": "Pectoralis major muscle",
+      "la": "Musculus pectoralis major"
+    },
+    "regiao": "tronco",
+    "grupo": "Músculos Anteriores do Tórax",
+    "camada": "superficial",
+    "origem": "Parte clavicular: metade medial da clavícula. Parte esternocostal: esterno e cartilagens costais 1 a 6",
+    "insercao": "Crista do tubérculo maior do úmero (lábio lateral do sulco intertubercular)",
+    "inervacao": "Nervos peitorais medial e lateral (C5 a T1 do plexo braquial)",
+    "acao": "Adução e rotação medial do braço; flexão da articulação do ombro",
+    "descricao": "Músculo espesso em leque cobrindo a região ântero-superior do tórax.",
+    "malhas": ["Pectoralis major.r.001", "Pectoralis major.l.001"],
+    "origem3D": [0.04, 0.95, 0.08],
+    "insercao3D": [0.18, 1.05, 0.02]
+  },
+  {
+    "id": "peitoral-menor",
+    "nome": {
+      "pt": "Músculo Peitoral Menor",
+      "en": "Pectoralis minor muscle",
+      "la": "Musculus pectoralis minor"
+    },
+    "regiao": "tronco",
+    "grupo": "Músculos Anteriores do Tórax",
+    "camada": "profunda",
+    "origem": "Margem superior das faces externas das costelas 3, 4 e 5",
+    "insercao": "Processo coracoide da escápula",
+    "inervacao": "Nervo peitoral medial (C8-T1)",
+    "acao": "Estabiliza a escápula, puxando-a anterior e inferiormente contra a parede torácica",
+    "descricao": "Músculo triangular situado profundamente ao peitoral maior.",
+    "malhas": ["Pectoralis minor.r.001", "Pectoralis minor.l.001"],
+    "origem3D": [0.1, 0.88, 0.08],
+    "insercao3D": [0.16, 1.08, 0.02]
+  },
+  {
+    "id": "reto-abdominal",
+    "nome": {
+      "pt": "Músculo Reto Abdominal",
+      "en": "Rectus abdominis muscle",
+      "la": "Musculus rectus abdominis"
+    },
+    "regiao": "tronco",
+    "grupo": "Parede Abdominal",
+    "camada": "superficial",
+    "origem": "Sínfise púbica e crista púbica",
+    "insercao": "Processo xifoide do esterno e cartilagens costais das costelas 5 a 7",
+    "inervacao": "Nervos toracoabdominais (ramos anteriores de T7 a T11 e nervo subcostal T12)",
+    "acao": "Flexão do tronco (coluna lombar), compressão das vísceras abdominais e expiração forçada",
+    "descricao": "Músculo poligástrico par dividido por interseções tendíneas, contido na bainha do reto.",
+    "malhas": ["Rectus abdominis.r.001", "Rectus abdominis.l.001"],
+    "origem3D": [0.03, 0.32, 0.06],
+    "insercao3D": [0.04, 0.78, 0.08]
+  },
+  {
+    "id": "obliquo-externo",
+    "nome": {
+      "pt": "Músculo Oblíquo Externo do Abdome",
+      "en": "External oblique muscle",
+      "la": "Musculus obliquus externus abdominis"
+    },
+    "regiao": "tronco",
+    "grupo": "Parede Abdominal",
+    "camada": "superficial",
+    "origem": "Superfícies externas das costelas 5 a 12",
+    "insercao": "Linha alba, tubérculo púbico e metade anterior da crista ilíaca",
+    "inervacao": "Nervos toracoabdominais (T7 a T11) e nervo subcostal (T12)",
+    "acao": "Comprime e suporta vísceras; flete e roda lateralmente o tronco para o lado oposto",
+    "descricao": "Músculo amplo mais superficial da parede anterolateral do abdome com fibras diagonais.",
+    "malhas": ["External oblique.r.001", "External oblique.l.001"],
+    "origem3D": [0.14, 0.7, 0.04],
+    "insercao3D": [0.08, 0.38, 0.06]
+  },
+  {
+    "id": "diafragma",
+    "nome": {
+      "pt": "Músculo Diafragma",
+      "en": "Thoracic diaphragm",
+      "la": "Diaphragma"
+    },
+    "regiao": "tronco",
+    "grupo": "Músculo Respiratório",
+    "camada": "profunda",
+    "origem": "Processo xifoide, 6 cartilagens costais inferiores e vértebras lombares L1-L3 (pilares)",
+    "insercao": "Centro tendíneo do diafragma",
+    "inervacao": "Nervo frênico (ramos de C3, C4, C5)",
+    "acao": "Principal músculo da inspiração; seu rebaixamento expande a cavidade torácica",
+    "descricao": "Músculo em cúpula musculotendínea separando as cavidades torácica e abdominal.",
+    "malhas": ["Diaphragm.001"],
+    "origem3D": [0, 0.74, 0.02],
+    "insercao3D": [0, 0.76, 0.01]
+  },
+  {
+    "id": "deltoide",
+    "nome": {
+      "pt": "Músculo Deltoide",
+      "en": "Deltoid muscle",
+      "la": "Musculus deltoideus"
+    },
+    "regiao": "membro-superior",
+    "grupo": "Cíngulo Escapular / Ombro",
+    "camada": "superficial",
+    "origem": "Terço lateral da clavícula, acrômio e espinha da escápula",
+    "insercao": "Tuberosidade deltóidea do úmero",
+    "inervacao": "Nervo axilar (C5, C6 do fascículo posterior do plexo braquial)",
+    "acao": "Abdução do braço (fibras médias); flexão e rotação medial (anteriores); extensão e rotação lateral (posteriores)",
+    "descricao": "Músculo volumoso em formato triangular que molda a convexidade do ombro.",
+    "malhas": ["Deltoid.r.001", "Deltoid.l.001"],
+    "origem3D": [0.22, 1.14, -0.02],
+    "insercao3D": [0.26, 0.95, 0]
+  },
+  {
+    "id": "biceps-braquial",
+    "nome": {
+      "pt": "Músculo Bíceps Braquial",
+      "en": "Biceps brachii muscle",
+      "la": "Musculus biceps brachii"
+    },
+    "regiao": "membro-superior",
+    "grupo": "Braço Anterior",
+    "camada": "superficial",
+    "origem": "Cabeça curta: processo coracoide da escápula. Cabeça longa: tubérculo supraglenoidal da escápula",
+    "insercao": "Tuberosidade do rádio e aponeurose bicipital na fáscia do antebraço",
+    "inervacao": "Nervo musculocutâneo (C5, C6, C7)",
+    "acao": "Flexão do antebraço e potente supinador do antebraço; flexor acessório do braço",
+    "descricao": "Músculo de duas cabeças na face anterior do braço com tendão distal facilmente palpável.",
+    "malhas": ["Biceps brachii.r.001", "Biceps brachii.l.001"],
+    "origem3D": [0.18, 1.08, 0.01],
+    "insercao3D": [0.28, 0.68, 0.02]
+  },
+  {
+    "id": "braquial",
+    "nome": {
+      "pt": "Músculo Braquial",
+      "en": "Brachialis muscle",
+      "la": "Musculus brachialis"
+    },
+    "regiao": "membro-superior",
+    "grupo": "Braço Anterior",
+    "camada": "profunda",
+    "origem": "Metade distal da face anterior do úmero",
+    "insercao": "Processo coronoide e tuberosidade da ulna",
+    "inervacao": "Nervo musculocutâneo (C5, C6) e ramo pequeno do nervo radial",
+    "acao": "Principal flexor do antebraço em todas as posições (pronação ou supinação)",
+    "descricao": "Músculo potente situado sob o bíceps braquial, o verdadeiro cavalo de força da flexão do cotovelo.",
+    "malhas": ["Brachialis.r.001", "Brachialis.l.001"],
+    "origem3D": [0.24, 0.85, 0.02],
+    "insercao3D": [0.27, 0.66, 0.01]
+  },
+  {
+    "id": "triceps-braquial",
+    "nome": {
+      "pt": "Músculo Tríceps Braquial",
+      "en": "Triceps brachii muscle",
+      "la": "Musculus triceps brachii"
+    },
+    "regiao": "membro-superior",
+    "grupo": "Braço Posterior",
+    "camada": "superficial",
+    "origem": "Cabeça longa: tubérculo infraglenoidal da escápula. Cabeça lateral: face posterior do úmero. Cabeça medial: face posterior distal do úmero",
+    "insercao": "Face posterior do olécrano da ulna",
+    "inervacao": "Nervo radial (C6, C7, C8)",
+    "acao": "Principal extensor do antebraço na articulação do cotovelo; adução do braço (cabeça longa)",
+    "descricao": "Grande músculo com três ventres ocupando todo o compartimento posterior do braço.",
+    "malhas": ["Triceps brachii.r.001", "Triceps brachii.l.001"],
+    "origem3D": [0.2, 1.04, -0.04],
+    "insercao3D": [0.31, 0.68, -0.07]
+  },
+  {
+    "id": "braquiorradial",
+    "nome": {
+      "pt": "Músculo Braquiorradial",
+      "en": "Brachioradialis muscle",
+      "la": "Musculus brachioradialis"
+    },
+    "regiao": "membro-superior",
+    "grupo": "Antebraço Lateral",
+    "camada": "superficial",
+    "origem": "Dois terços proximais da crista supracondilar lateral do úmero",
+    "insercao": "Face lateral da base do processo estiloide do rádio",
+    "inervacao": "Nervo radial (C5, C6)",
+    "acao": "Flexão do antebraço quando em semipronação (posição neutra do polegar para cima)",
+    "descricao": "Músculo superficial saliente ao longo da margem lateral do antebraço.",
+    "malhas": ["Brachioradialis.r.001", "Brachioradialis.l.001"],
+    "origem3D": [0.28, 0.72, 0.01],
+    "insercao3D": [0.34, 0.42, 0.02]
+  },
+  {
+    "id": "gluteo-maximo",
+    "nome": {
+      "pt": "Músculo Glúteo Máximo",
+      "en": "Gluteus maximus muscle",
+      "la": "Musculus gluteus maximus"
+    },
+    "regiao": "membro-inferior",
+    "grupo": "Região Glútea",
+    "camada": "superficial",
+    "origem": "Face posterior do ílio atrás da linha glútea posterior, sacro, cóccix e ligamento sacrotuberal",
+    "insercao": "Trato iliotibial da fáscia lata e tuberosidade glútea do fêmur",
+    "inervacao": "Nervo glúteo inferior (L5, S1, S2)",
+    "acao": "Potente extensor e rotador lateral da coxa; estabilização da pelve na marcha e subida de escadas",
+    "descricao": "Músculo mais pesado e volumoso do corpo humano, essencial para a postura bípede ereta.",
+    "malhas": ["Gluteus maximus.r.001", "Gluteus maximus.l.001"],
+    "origem3D": [0.12, 0.36, -0.06],
+    "insercao3D": [0.18, 0.18, -0.02]
+  },
+  {
+    "id": "gluteo-medio",
+    "nome": {
+      "pt": "Músculo Glúteo Médio",
+      "en": "Gluteus medius muscle",
+      "la": "Musculus gluteus medius"
+    },
+    "regiao": "membro-inferior",
+    "grupo": "Região Glútea",
+    "camada": "intermediaria",
+    "origem": "Face externa do ílio entre as linhas glúteas anterior e posterior",
+    "insercao": "Face lateral do trocânter maior do fêmur",
+    "inervacao": "Nervo glúteo superior (L4, L5, S1)",
+    "acao": "Principal abdutor da coxa; estabiliza a pelve impedindo a queda no apoio unipodal (Sinal de Trendelenburg)",
+    "descricao": "Músculo em leque situado profundamente ao glúteo máximo e lateralmente no quadril.",
+    "malhas": ["Gluteus medius.r.001", "Gluteus medius.l.001"],
+    "origem3D": [0.15, 0.38, -0.02],
+    "insercao3D": [0.18, 0.22, 0]
+  },
+  {
+    "id": "reto-femoral",
+    "nome": {
+      "pt": "Músculo Reto Femoral (Quadríceps)",
+      "en": "Rectus femoris muscle",
+      "la": "Musculus rectus femoris"
+    },
+    "regiao": "membro-inferior",
+    "grupo": "Coxa Anterior / Quadríceps",
+    "camada": "superficial",
+    "origem": "Espinha ilíaca ântero-inferior (EIAI) e sulco acima do acetábulo",
+    "insercao": "Base da patela e através do ligamento patelar na tuberosidade da tíbia",
+    "inervacao": "Nervo femoral (L2, L3, L4)",
+    "acao": "Extensão da perna na articulação do joelho e flexão da coxa na articulação do quadril",
+    "descricao": "O único componente biarticular do quadríceps femoral, estendendo-se no centro da coxa anterior.",
+    "malhas": ["Rectus femoris.r.001", "Rectus femoris.l.001"],
+    "origem3D": [0.14, 0.34, 0.06],
+    "insercao3D": [0.12, -0.32, 0.08]
+  },
+  {
+    "id": "biceps-femoral",
+    "nome": {
+      "pt": "Músculo Bíceps Femoral (Isquiotibiais)",
+      "en": "Biceps femoris muscle",
+      "la": "Musculus biceps femoris"
+    },
+    "regiao": "membro-inferior",
+    "grupo": "Coxa Posterior",
+    "camada": "superficial",
+    "origem": "Cabeça longa: tuberosidade isquiática. Cabeça curta: lábio lateral da linha áspera do fêmur",
+    "insercao": "Face lateral da cabeça da fíbula",
+    "inervacao": "Cabeça longa: divisão tibial do nervo isquiático (L5-S2). Cabeça curta: divisão fibular comum",
+    "acao": "Flexão e rotação lateral da perna no joelho; extensão da coxa no quadril (cabeça longa)",
+    "descricao": "Músculo posterior lateral da coxa, parte do complexo dos isquiotibiais.",
+    "malhas": ["Biceps femoris.r.001", "Biceps femoris.l.001"],
+    "origem3D": [0.11, 0.26, -0.06],
+    "insercao3D": [0.15, -0.36, -0.02]
+  },
+  {
+    "id": "gastrocnemio",
+    "nome": {
+      "pt": "Músculo Gastrocnêmio (Tríceps Sural)",
+      "en": "Gastrocnemius muscle",
+      "la": "Musculus gastrocnemius"
+    },
+    "regiao": "membro-inferior",
+    "grupo": "Perna Posterior / Panturrilha",
+    "camada": "superficial",
+    "origem": "Cabeça lateral: côndilo lateral do fêmur. Cabeça medial: face poplítea do fêmur acima do côndilo medial",
+    "insercao": "Face posterior do calcâneo através do tendão do calcâneo (tendão de Aquiles)",
+    "inervacao": "Nervo tibial (S1, S2)",
+    "acao": "Flexão plantar do pé na articulação do tornozelo e flexão acessória da perna no joelho",
+    "descricao": "Músculo biarticular proeminente com duas cabeças volumosas que dão forma à panturrilha.",
+    "malhas": ["Gastrocnemius.r.001", "Gastrocnemius.l.001"],
+    "origem3D": [0.12, -0.36, -0.04],
+    "insercao3D": [0.12, -0.92, -0.06]
+  },
+  {
+    "id": "tibial-anterior",
+    "nome": {
+      "pt": "Músculo Tibial Anterior",
+      "en": "Tibialis anterior muscle",
+      "la": "Musculus tibialis anterior"
+    },
+    "regiao": "membro-inferior",
+    "grupo": "Perna Anterior",
+    "camada": "superficial",
+    "origem": "Côndilo lateral e metade proximal da face lateral da tíbia e membrana interóssea",
+    "insercao": "Faces medial e inferior do cuneiforme medial e base do 1º metatarsal",
+    "inervacao": "Nervo fibular profundo (L4, L5)",
+    "acao": "Dorsiflexão e inversão do pé; sustentação dinâmica do arco longitudinal medial do pé",
+    "descricao": "Músculo espesso e superficial ao longo da face lateral da canela (tíbia).",
+    "malhas": ["Tibialis anterior.r.001", "Tibialis anterior.l.001"],
+    "origem3D": [0.13, -0.42, 0.05],
+    "insercao3D": [0.08, -0.92, 0.06]
+  }
+]

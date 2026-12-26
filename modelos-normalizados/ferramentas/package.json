@@ -1,0 +1,16 @@
+{
+  "name": "ferramentas-modelos",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "draco3dgltf": "^1.5.9",
+    "meshoptimizer": "^1.3.0"
+  },
+  "scripts": {
+    "converter": "node --max-old-space-size=8192 converter.mjs <corpo-humano.glb> <pulmoes.glb> <atlas.json> <pasta-de-saida>",
+    "verificar": "node verificar.mjs <pasta-de-saida>"
+  }
+}

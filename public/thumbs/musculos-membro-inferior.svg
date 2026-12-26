@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="muscle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="16" fill="url(#bg)"/>
+  <!-- Glúteos no quadril -->
+  <ellipse cx="120" cy="55" rx="22" ry="16" fill="url(#muscle)"/>
+  <!-- Reto Femoral e Vastos (Quadríceps) -->
+  <polygon points="106,68 134,68 126,135 114,135" fill="url(#muscle)"/>
+  <ellipse cx="102" cy="105" rx="7" ry="24" fill="#991b1b"/>
+  <ellipse cx="138" cy="105" rx="7" ry="24" fill="#991b1b"/>
+  <!-- Tendão Patelar -->
+  <rect x="116" y="136" width="8" height="12" rx="2" fill="#e2e8f0"/>
+  <!-- Gastrocnêmio (Panturrilha) -->
+  <ellipse cx="112" cy="165" rx="11" ry="20" fill="url(#muscle)"/>
+  <ellipse cx="128" cy="165" rx="11" ry="20" fill="url(#muscle)"/>
+  <!-- Tendão de Aquiles -->
+  <rect x="117" y="186" width="6" height="25" fill="#e2e8f0"/>
+</svg>

@@ -1,0 +1,9 @@
+Ferramentas que geraram os modelos deste pacote.
+
+Requer Node.js 20 ou mais novo.
+1) npm install
+2) node --max-old-space-size=8192 converter.mjs corpo-humano.glb pulmoes.glb atlas.json saida
+   (atlas.json = manifesto do projeto aberto ashemag/human-atlas, em public/models/atlas.json, com os nomes das peças FJ####)
+3) node verificar.mjs saida   -> reabre todos os .glb e confere contagem, nomes, orientação e posição dos pulmões
+
+O converter remove a rotação de 90 graus, converte mm para m, separa por sistema, limpa os nomes e comprime com Draco.

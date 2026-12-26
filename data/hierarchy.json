@@ -1,0 +1,1135 @@
+{
+  "id": "corpo",
+  "nome": {
+    "pt": "Corpo Humano",
+    "en": "Human Body",
+    "la": "Corpus humanum"
+  },
+  "malhas": [],
+  "filhos": [
+    {
+      "id": "esqueletico",
+      "nome": {
+        "pt": "Sistema Esquelético",
+        "en": "Skeletal System",
+        "la": "Systema skeletale"
+      },
+      "malhas": [
+        "Skeletal system.g.001"
+      ],
+      "filhos": [
+        {
+          "id": "axial",
+          "nome": {
+            "pt": "Esqueleto Axial",
+            "en": "Axial Skeleton",
+            "la": "Skeleton axiale"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "cranio",
+              "nome": {
+                "pt": "Crânio",
+                "en": "Cranium / Skull",
+                "la": "Cranium"
+              },
+              "malhas": [],
+              "filhos": [
+                {
+                  "id": "neurocranio",
+                  "nome": {
+                    "pt": "Neurocrânio",
+                    "en": "Neurocranium",
+                    "la": "Neurocranium"
+                  },
+                  "malhas": [],
+                  "filhos": [
+                    {
+                      "id": "osso-frontal",
+                      "nome": {
+                        "pt": "Osso Frontal",
+                        "en": "Frontal bone",
+                        "la": "Os frontale"
+                      },
+                      "malhas": [
+                        "Frontal bone.001",
+                        "Sinus of frontal bone.001"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "ossos-parietais",
+                      "nome": {
+                        "pt": "Ossos Parietais",
+                        "en": "Parietal bones",
+                        "la": "Ossa parietalia"
+                      },
+                      "malhas": [
+                        "Parietal bone.r.001",
+                        "Parietal bone.l.001"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "ossos-temporais",
+                      "nome": {
+                        "pt": "Ossos Temporais",
+                        "en": "Temporal bones",
+                        "la": "Ossa temporalia"
+                      },
+                      "malhas": [
+                        "Temporal bone.001",
+                        "Temporal bone.002"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "osso-occipital",
+                      "nome": {
+                        "pt": "Osso Occipital",
+                        "en": "Occipital bone",
+                        "la": "Os occipitale"
+                      },
+                      "malhas": [
+                        "Occipital bone.001"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "osso-esfenoide",
+                      "nome": {
+                        "pt": "Osso Esfenoide",
+                        "en": "Sphenoid bone",
+                        "la": "Os sphenoidale"
+                      },
+                      "malhas": [
+                        "Sphenoid bone.l.001",
+                        "Sinus of sphenoid bone.001"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "osso-etmoide",
+                      "nome": {
+                        "pt": "Osso Etmoide",
+                        "en": "Ethmoid bone",
+                        "la": "Os ethmoidale"
+                      },
+                      "malhas": [
+                        "Ethmoid bone.001",
+                        "Posterior cells of ethmoid bone.001",
+                        "Posterior cells of ethmoid bone.002",
+                        "Middle cells of ethmoid bone.001",
+                        "Middle cells of ethmoid bone.002",
+                        "Anterior cells of ethmoid bone.001",
+                        "Anterior cells of ethmoid bone.002"
+                      ],
+                      "filhos": []
+                    }
+                  ]
+                },
+                {
+                  "id": "viscerocranio",
+                  "nome": {
+                    "pt": "Viscerocrânio (Face)",
+                    "en": "Viscerocranium / Facial Skeleton",
+                    "la": "Viscerocranium"
+                  },
+                  "malhas": [],
+                  "filhos": [
+                    {
+                      "id": "maxilas",
+                      "nome": {
+                        "pt": "Maxilas e Arcada Superior",
+                        "en": "Maxillae & Upper Dental Arch",
+                        "la": "Maxillae et Arcus dentalis superior"
+                      },
+                      "malhas": [
+                        "Maxilla.001",
+                        "Maxilla.002"
+                      ],
+                      "filhos": [
+                        {
+                          "id": "arcada-dentaria-superior",
+                          "nome": {
+                            "pt": "Arcada Dentária Superior",
+                            "en": "Upper Dental Arch",
+                            "la": "Arcus dentalis superior"
+                          },
+                          "malhas": [
+                            "Upper medial incisor.001",
+                            "Upper medial incisor.002",
+                            "Upper lateral incisor.001",
+                            "Upper lateral incisor.002",
+                            "Upper canine.001",
+                            "Upper canine.002",
+                            "Upper first premolar.001",
+                            "Upper first premolar.002",
+                            "Upper second premolar.001",
+                            "Upper second premolar.002",
+                            "Upper first molar tooth.001",
+                            "Upper first molar tooth.002",
+                            "Upper second molar tooth.001",
+                            "Upper second molar tooth.002"
+                          ],
+                          "filhos": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "mandibula",
+                      "nome": {
+                        "pt": "Mandíbula e Arcada Inferior",
+                        "en": "Mandible & Lower Dental Arch",
+                        "la": "Mandibula et Arcus dentalis inferior"
+                      },
+                      "malhas": [
+                        "Mandible.001"
+                      ],
+                      "filhos": [
+                        {
+                          "id": "corpo-mandibula",
+                          "nome": {
+                            "pt": "Osso Mandibular",
+                            "en": "Mandible Bone",
+                            "la": "Mandibula"
+                          },
+                          "malhas": [
+                            "Mandible.001"
+                          ],
+                          "filhos": []
+                        },
+                        {
+                          "id": "arcada-dentaria-inferior",
+                          "nome": {
+                            "pt": "Arcada Dentária Inferior",
+                            "en": "Lower Dental Arch",
+                            "la": "Arcus dentalis inferior"
+                          },
+                          "malhas": [
+                            "Lower medial incisor.001",
+                            "Lower medial incisor.002",
+                            "Lower lateral incisor.001",
+                            "Lower lateral incisor.002",
+                            "Lower canine.001",
+                            "Lower canine.002",
+                            "Lower first premolar.001",
+                            "Lower first premolar.002",
+                            "Lower second premolar.001",
+                            "Lower second premolar.002",
+                            "Lower first molar tooth.001",
+                            "Lower first molar tooth.002",
+                            "Lower second molar tooth.001",
+                            "Lower second molar tooth.002"
+                          ],
+                          "filhos": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "ossos-zigomaticos",
+                      "nome": {
+                        "pt": "Ossos Zigomáticos",
+                        "en": "Zygomatic bones",
+                        "la": "Ossa zygomatica"
+                      },
+                      "malhas": [
+                        "Zygomatic bone.001",
+                        "Zygomatic bone.002"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "ossos-nasais",
+                      "nome": {
+                        "pt": "Ossos Nasais",
+                        "en": "Nasal bones",
+                        "la": "Ossa nasalia"
+                      },
+                      "malhas": [
+                        "Nasal bone.001",
+                        "Nasal bone.002"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "ossos-lacrimais",
+                      "nome": {
+                        "pt": "Ossos Lacrimais",
+                        "en": "Lacrimal bones",
+                        "la": "Ossa lacrimalia"
+                      },
+                      "malhas": [
+                        "Lacrimal bone.001",
+                        "Lacrimal bone.002"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "ossos-palatinos",
+                      "nome": {
+                        "pt": "Ossos Palatinos",
+                        "en": "Palatine bones",
+                        "la": "Ossa palatina"
+                      },
+                      "malhas": [
+                        "Palatine bone.001",
+                        "Palatine bone.002"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "conchas-nasais-inferiores",
+                      "nome": {
+                        "pt": "Conchas Nasais Inferiores",
+                        "en": "Inferior nasal conchae",
+                        "la": "Conchae nasales inferiores"
+                      },
+                      "malhas": [
+                        "Inferior nasal concha bone.001",
+                        "Inferior nasal concha bone.002"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "vomer",
+                      "nome": {
+                        "pt": "Vômer",
+                        "en": "Vomer",
+                        "la": "Vomer"
+                      },
+                      "malhas": [
+                        "Vomer.001"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "osso-hioide",
+                      "nome": {
+                        "pt": "Osso Hioide",
+                        "en": "Hyoid bone",
+                        "la": "Os hyoideum"
+                      },
+                      "malhas": [
+                        "Hyoid bone.001"
+                      ],
+                      "filhos": []
+                    },
+                    {
+                      "id": "ossiculos-audicao",
+                      "nome": {
+                        "pt": "Ossículos da Audição",
+                        "en": "Auditory ossicles",
+                        "la": "Ossicula auditus"
+                      },
+                      "malhas": [
+                        "Malleus.001",
+                        "Malleus.002",
+                        "Incus.001",
+                        "Incus.002",
+                        "Stapes.001",
+                        "Stapes.002"
+                      ],
+                      "filhos": []
+                    }
+                  ]
+                },
+                {
+                  "id": "cartilagens-cabeca",
+                  "nome": {
+                    "pt": "Cartilagens Nasais e Laríngeas",
+                    "en": "Nasal and Laryngeal Cartilages",
+                    "la": "Cartilagines"
+                  },
+                  "malhas": [
+                    "Major alar cartilage.001",
+                    "Major alar cartilage.002",
+                    "Lateral process of nasal septal cartilage.001",
+                    "Lateral process of nasal septal cartilage.002",
+                    "Nasal septal cartilage.001",
+                    "Thyroid cartilage.001",
+                    "Cricoid cartilage.001",
+                    "Arytenoid cartilage.001",
+                    "Arytenoid cartilage.002",
+                    "Corniculate cartilage.r.001",
+                    "Corniculate cartilage.r.002"
+                  ],
+                  "filhos": []
+                }
+              ]
+            },
+            {
+              "id": "coluna-vertebral",
+              "nome": {
+                "pt": "Coluna Vertebral",
+                "en": "Vertebral Column",
+                "la": "Columna vertebralis"
+              },
+              "malhas": [],
+              "filhos": [
+                {
+                  "id": "vertebras-cervicais",
+                  "nome": {
+                    "pt": "Vértebras Cervicais (C1-C7)",
+                    "en": "Cervical vertebrae (C1-C7)",
+                    "la": "Vertebrae cervicales"
+                  },
+                  "malhas": [
+                    "Atlas (C1).001",
+                    "Axis (C2).001",
+                    "Vertebra C3.001",
+                    "Vertebra C4.001",
+                    "Vertebra C5.001",
+                    "Vertebra C6.001",
+                    "Vertebra C7.001"
+                  ],
+                  "filhos": []
+                },
+                {
+                  "id": "vertebras-toracicas",
+                  "nome": {
+                    "pt": "Vértebras Torácicas (T1-T12)",
+                    "en": "Thoracic vertebrae (T1-T12)",
+                    "la": "Vertebrae thoracicae"
+                  },
+                  "malhas": [
+                    "Vertebra T1.001",
+                    "Vertebra T2.001",
+                    "Vertebra T3.001",
+                    "Vertebra T4.001",
+                    "Vertebra T5.001",
+                    "Vertebra T6.001",
+                    "Vertebra T7.001",
+                    "Vertebra T8.001",
+                    "Vertebra T9.001",
+                    "Vertebra T10.001",
+                    "Vertebra T11.001",
+                    "Vertebra T12.001"
+                  ],
+                  "filhos": []
+                },
+                {
+                  "id": "vertebras-lombares",
+                  "nome": {
+                    "pt": "Vértebras Lombares (L1-L5)",
+                    "en": "Lumbar vertebrae (L1-L5)",
+                    "la": "Vertebrae lumbales"
+                  },
+                  "malhas": [
+                    "Vertebra L1.001",
+                    "Vertebra L2.001",
+                    "Vertebra L3.001",
+                    "Vertebra L4.001",
+                    "Vertebra L5.001"
+                  ],
+                  "filhos": []
+                },
+                {
+                  "id": "sacro-coccix",
+                  "nome": {
+                    "pt": "Sacro e Cóccix",
+                    "en": "Sacrum and Coccyx",
+                    "la": "Os sacrum et os coccygis"
+                  },
+                  "malhas": [
+                    "Sacrum.001",
+                    "Coccyx.001"
+                  ],
+                  "filhos": []
+                }
+              ]
+            },
+            {
+              "id": "torax-osseo",
+              "nome": {
+                "pt": "Tórax Ósseo",
+                "en": "Thoracic Cage",
+                "la": "Cavea thoracis"
+              },
+              "malhas": [],
+              "filhos": [
+                {
+                  "id": "esterno",
+                  "nome": {
+                    "pt": "Esterno",
+                    "en": "Sternum",
+                    "la": "Sternum"
+                  },
+                  "malhas": [
+                    "Manubrium of sternum.001",
+                    "Body of sternum.001",
+                    "Xiphoid process.001"
+                  ],
+                  "filhos": []
+                },
+                {
+                  "id": "costelas",
+                  "nome": {
+                    "pt": "Costelas e Cartilagens Costais",
+                    "en": "Ribs and Costal Cartilages",
+                    "la": "Costae"
+                  },
+                  "malhas": [
+                    "First rib.001",
+                    "First rib.002",
+                    "Second rib.001",
+                    "Second rib.002",
+                    "Third rib.001",
+                    "Third rib.002",
+                    "Fourth rib.001",
+                    "Fourth rib.002",
+                    "Fifth rib.001",
+                    "Fifth rib.002",
+                    "Sixth rib.001",
+                    "Sixth rib.002",
+                    "Seventh rib.001",
+                    "Seventh rib.002",
+                    "Eighth rib.001",
+                    "Eighth rib.002",
+                    "Ninth rib.001",
+                    "Ninth rib.002",
+                    "Tenth rib.001",
+                    "Tenth rib.002",
+                    "Eleventh rib.001",
+                    "Eleventh rib.002",
+                    "Twelfth rib.001",
+                    "Twelfth rib.002",
+                    "Costal cartilage of first rib.001",
+                    "Costal cartilage of second rib.001",
+                    "Costal cartilage of third rib.001",
+                    "Costal cartilage of fourth rib.001",
+                    "Costal cartilage of fifth rib.001",
+                    "Costal cartilage of sixth rib.001",
+                    "Costal cartilage of seventh rib.001",
+                    "Costal cartilage of eighth rib.001",
+                    "Costal cartilage of tenth rib.001",
+                    "Costal cartilage of ninth rib.001",
+                    "Costal cartilage of first rib.002",
+                    "Costal cartilage of second rib.002",
+                    "Costal cartilage of third rib.002",
+                    "Costal cartilage of fourth rib.002",
+                    "Costal cartilage of fifth rib.002",
+                    "Costal cartilage of sixth rib.002",
+                    "Costal cartilage of seventh rib.002",
+                    "Costal cartilage of eighth rib.002",
+                    "Costal cartilage of tenth rib.002",
+                    "Costal cartilage of ninth rib.002"
+                  ],
+                  "filhos": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "apendicular",
+          "nome": {
+            "pt": "Esqueleto Apendicular",
+            "en": "Appendicular Skeleton",
+            "la": "Skeleton appendiculare"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "membros-superiores",
+              "nome": {
+                "pt": "Membro Superior",
+                "en": "Upper Limb",
+                "la": "Membrum superius"
+              },
+              "malhas": [],
+              "filhos": [
+                {
+                  "id": "cingulo-superior",
+                  "nome": {
+                    "pt": "Cíngulo do Membro Superior (Ombro)",
+                    "en": "Pectoral girdle",
+                    "la": "Cingulum pectorale"
+                  },
+                  "malhas": [
+                    "Clavicle.001",
+                    "Clavicle.002",
+                    "Scapula.001",
+                    "Scapula.002"
+                  ],
+                  "filhos": []
+                },
+                {
+                  "id": "braco-antebraco",
+                  "nome": {
+                    "pt": "Braço e Antebraço",
+                    "en": "Arm and Forearm",
+                    "la": "Brachium et antebrachium"
+                  },
+                  "malhas": [
+                    "Humerus.001",
+                    "Humerus.002",
+                    "Radius.001",
+                    "Radius.002",
+                    "Ulna.001",
+                    "Ulna.002"
+                  ],
+                  "filhos": []
+                },
+                {
+                  "id": "mao",
+                  "nome": {
+                    "pt": "Mão (Carpo, Metacarpo e Falanges)",
+                    "en": "Hand",
+                    "la": "Manus"
+                  },
+                  "malhas": [
+                    "Scaphoid bone.001",
+                    "Scaphoid bone.002",
+                    "Lunate bone.001",
+                    "Lunate bone.002",
+                    "Triquetrum bone.001",
+                    "Triquetrum bone.002",
+                    "Pisiform bone.001",
+                    "Pisiform bone.002",
+                    "Trapezium bone.001",
+                    "Trapezium bone.002",
+                    "Trapezoid bone.001",
+                    "Trapezoid bone.002",
+                    "Capitate bone.001",
+                    "Capitate bone.002",
+                    "Hamate bone.001",
+                    "Hamate bone.002",
+                    "First metacarpal bone.001",
+                    "First metacarpal bone.002",
+                    "Second metacarpal bone.001",
+                    "Second metacarpal bone.002",
+                    "Third metacarpal bone.001",
+                    "Third metacarpal bone.002",
+                    "Fourth metacarpal bone.001",
+                    "Fourth metacarpal bone.002",
+                    "Fifth metacarpal bone.001",
+                    "Fifth metacarpal bone.002",
+                    "Proximal phalanx of first finger of hand.001",
+                    "Proximal phalanx of first finger of hand.002",
+                    "Proximal phalanx of second finger of hand.001",
+                    "Proximal phalanx of second finger of hand.002",
+                    "Proximal phalanx of third finger of hand.001",
+                    "Proximal phalanx of third finger of hand.002",
+                    "Proximal phalanx of fourth finger of hand.001",
+                    "Proximal phalanx of fourth finger of hand.002",
+                    "Proximal phalanx of fifth finger of hand.001",
+                    "Proximal phalanx of fifth finger of hand.002",
+                    "Middle phalanx of second finger of hand.001",
+                    "Middle phalanx of second finger of hand.002",
+                    "Middle phalanx of third finger of hand.001",
+                    "Middle phalanx of third finger of hand.002",
+                    "Middle phalanx of fourth finger of hand.001",
+                    "Middle phalanx of fourth finger of hand.002",
+                    "Middle phalanx of fifth finger of hand.001",
+                    "Middle phalanx of fifth finger of hand.002",
+                    "Distal phalanx of first finger of hand.001",
+                    "Distal phalanx of first finger of hand.002",
+                    "Distal phalanx of second finger of hand.001",
+                    "Distal phalanx of second finger of hand.002",
+                    "Distal phalanx of third finger of hand.001",
+                    "Distal phalanx of third finger of hand.002",
+                    "Distal phalanx of fourth finger of hand.001",
+                    "Distal phalanx of fourth finger of hand.002",
+                    "Distal phalanx of fifth finger of hand.r.001",
+                    "Distal phalanx of fifth finger of hand.r.002"
+                  ],
+                  "filhos": []
+                }
+              ]
+            },
+            {
+              "id": "membros-inferiores",
+              "nome": {
+                "pt": "Membro Inferior",
+                "en": "Lower Limb",
+                "la": "Membrum inferius"
+              },
+              "malhas": [],
+              "filhos": [
+                {
+                  "id": "cingulo-pelvico",
+                  "nome": {
+                    "pt": "Cíngulo Pélvico (Quadril)",
+                    "en": "Pelvic girdle / Hip",
+                    "la": "Cingulum pelvicum"
+                  },
+                  "malhas": [
+                    "Hip bone.001",
+                    "Hip bone.002"
+                  ],
+                  "filhos": []
+                },
+                {
+                  "id": "coxa-joelho-perna",
+                  "nome": {
+                    "pt": "Coxa, Joelho e Perna",
+                    "en": "Thigh and Leg",
+                    "la": "Femur et crus"
+                  },
+                  "malhas": [
+                    "Femur.001",
+                    "Femur.002",
+                    "Patella.001",
+                    "Patella.002",
+                    "Tibia.001",
+                    "Tibia.002",
+                    "Fibula.001",
+                    "Fibula.002"
+                  ],
+                  "filhos": []
+                },
+                {
+                  "id": "pe",
+                  "nome": {
+                    "pt": "Pé (Tarso, Metatarso e Falanges)",
+                    "en": "Foot",
+                    "la": "Pes"
+                  },
+                  "malhas": [
+                    "Talus.r.001",
+                    "Talus.r.002",
+                    "Calcaneus.r.001",
+                    "Calcaneus.r.002",
+                    "Navicular bone.001",
+                    "Navicular bone.002",
+                    "Cuboid bone.001",
+                    "Cuboid bone.002",
+                    "Medial cuneiform bone.r.001",
+                    "Medial cuneiform bone.r.002",
+                    "Intermediate cuneiform bone.r.001",
+                    "Intermediate cuneiform bone.r.002",
+                    "Lateral cuneiform bone.r.001",
+                    "Lateral cuneiform bone.r.002",
+                    "First metatarsal bone.001",
+                    "First metatarsal bone.002",
+                    "Second metatarsal bone.001",
+                    "Second metatarsal bone.002",
+                    "Third metatarsal bone.001",
+                    "Third metatarsal bone.002",
+                    "Fourth metatarsal bone.001",
+                    "Fourth metatarsal bone.002",
+                    "Fifth metatarsal bone.001",
+                    "Fifth metatarsal bone.002",
+                    "Proximal phalanx of first finger of foot.001",
+                    "Proximal phalanx of first finger of foot.002",
+                    "Proximal phalanx of second finger of foot.001",
+                    "Proximal phalanx of second finger of foot.002",
+                    "Proximal phalanx of third finger of foot.001",
+                    "Proximal phalanx of third finger of foot.002",
+                    "Proximal phalanx of fourth finger of foot.001",
+                    "Proximal phalanx of fourth finger of foot.002",
+                    "Proximal phalanx of fifth finger of foot.001",
+                    "Proximal phalanx of fifth finger of foot.002",
+                    "Middle phalanx of second finger of foot.001",
+                    "Middle phalanx of second finger of foot.002",
+                    "Middle phalanx of third finger of foot.001",
+                    "Middle phalanx of third finger of foot.002",
+                    "Middle phalanx of fourth finger of foot.001",
+                    "Middle phalanx of fourth finger of foot.002",
+                    "Middle phalanx of fifth finger of foot.001",
+                    "Middle phalanx of fifth finger of foot.002",
+                    "Distal phalanx of first finger of foot.001",
+                    "Distal phalanx of first finger of foot.002",
+                    "Distal phalanx of second finger of foot.001",
+                    "Distal phalanx of second finger of foot.002",
+                    "Distal phalanx of third finger of foot.001",
+                    "Distal phalanx of third finger of foot.002",
+                    "Distal phalanx of fourth finger of foot.001",
+                    "Distal phalanx of fourth finger of foot.002",
+                    "Distal phalanx of fifth finger of foot.001",
+                    "Distal phalanx of fifth finger of foot.002",
+                    "Sesamoid bones of foot.001",
+                    "Sesamoid bones of foot.002"
+                  ],
+                  "filhos": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "muscular",
+      "nome": {
+        "pt": "Sistema Muscular",
+        "en": "Muscular System",
+        "la": "Systema musculare"
+      },
+      "malhas": [],
+      "filhos": [
+        {
+          "id": "musculos-cabeca-pescoco",
+          "nome": {
+            "pt": "Músculos da Cabeça e Pescoço",
+            "en": "Muscles of Head and Neck",
+            "la": "Musculi capitis et colli"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "musculos-mastigacao",
+              "nome": {
+                "pt": "Músculos da Mastigação",
+                "en": "Masticatory Muscles",
+                "la": "Musculi masticatorii"
+              },
+              "malhas": [
+                "Masseter.r.001",
+                "Masseter.l.001",
+                "Temporalis.r.001",
+                "Temporalis.l.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "musculos-mimica",
+              "nome": {
+                "pt": "Músculos da Mímica Facial",
+                "en": "Facial Muscles",
+                "la": "Musculi faciei"
+              },
+              "malhas": [
+                "Orbicularis oculi.r.001",
+                "Orbicularis oculi.l.001",
+                "Orbicularis oris.001",
+                "Buccinator.r.001",
+                "Buccinator.l.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "musculos-pescoco",
+              "nome": {
+                "pt": "Músculos do Pescoço",
+                "en": "Muscles of Neck",
+                "la": "Musculi colli"
+              },
+              "malhas": [
+                "Sternocleidomastoid.r.001",
+                "Sternocleidomastoid.l.001"
+              ],
+              "filhos": []
+            }
+          ]
+        },
+        {
+          "id": "musculos-tronco",
+          "nome": {
+            "pt": "Músculos do Tronco",
+            "en": "Muscles of Trunk",
+            "la": "Musculi trunci"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "musculos-dorso",
+              "nome": {
+                "pt": "Músculos do Dorso",
+                "en": "Muscles of Back",
+                "la": "Musculi dorsi"
+              },
+              "malhas": [
+                "Trapezius.r.001",
+                "Trapezius.l.001",
+                "Latissimus dorsi.r.001",
+                "Latissimus dorsi.l.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "musculos-torax",
+              "nome": {
+                "pt": "Músculos do Tórax",
+                "en": "Muscles of Thorax",
+                "la": "Musculi thoracis"
+              },
+              "malhas": [
+                "Pectoralis major.r.001",
+                "Pectoralis major.l.001",
+                "Pectoralis minor.r.001",
+                "Pectoralis minor.l.001",
+                "Diaphragm.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "musculos-abdome",
+              "nome": {
+                "pt": "Músculos do Abdome",
+                "en": "Muscles of Abdomen",
+                "la": "Musculi abdominis"
+              },
+              "malhas": [
+                "Rectus abdominis.r.001",
+                "Rectus abdominis.l.001",
+                "External oblique.r.001",
+                "External oblique.l.001"
+              ],
+              "filhos": []
+            }
+          ]
+        },
+        {
+          "id": "musculos-membro-superior",
+          "nome": {
+            "pt": "Músculos do Membro Superior",
+            "en": "Muscles of Upper Limb",
+            "la": "Musculi membri superioris"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "musculos-ombro",
+              "nome": {
+                "pt": "Cíngulo Escapular / Ombro",
+                "en": "Shoulder Muscles",
+                "la": "Musculi scapulae"
+              },
+              "malhas": [
+                "Deltoid.r.001",
+                "Deltoid.l.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "musculos-braco",
+              "nome": {
+                "pt": "Músculos do Braço",
+                "en": "Muscles of Arm",
+                "la": "Musculi brachii"
+              },
+              "malhas": [
+                "Biceps brachii.r.001",
+                "Biceps brachii.l.001",
+                "Brachialis.r.001",
+                "Brachialis.l.001",
+                "Triceps brachii.r.001",
+                "Triceps brachii.l.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "musculos-antebraco",
+              "nome": {
+                "pt": "Músculos do Antebraço",
+                "en": "Muscles of Forearm",
+                "la": "Musculi antebrachii"
+              },
+              "malhas": [
+                "Brachioradialis.r.001",
+                "Brachioradialis.l.001"
+              ],
+              "filhos": []
+            }
+          ]
+        },
+        {
+          "id": "musculos-membro-inferior",
+          "nome": {
+            "pt": "Músculos do Membro Inferior",
+            "en": "Muscles of Lower Limb",
+            "la": "Musculi membri inferioris"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "musculos-quadril-gluteos",
+              "nome": {
+                "pt": "Músculos do Quadril e Glúteos",
+                "en": "Gluteal Muscles",
+                "la": "Musculi glutei"
+              },
+              "malhas": [
+                "Gluteus maximus.r.001",
+                "Gluteus maximus.l.001",
+                "Gluteus medius.r.001",
+                "Gluteus medius.l.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "musculos-coxa",
+              "nome": {
+                "pt": "Músculos da Coxa",
+                "en": "Muscles of Thigh",
+                "la": "Musculi femoris"
+              },
+              "malhas": [
+                "Rectus femoris.r.001",
+                "Rectus femoris.l.001",
+                "Biceps femoris.r.001",
+                "Biceps femoris.l.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "musculos-perna",
+              "nome": {
+                "pt": "Músculos da Perna",
+                "en": "Muscles of Leg",
+                "la": "Musculi cruris"
+              },
+              "malhas": [
+                "Gastrocnemius.r.001",
+                "Gastrocnemius.l.001",
+                "Tibialis anterior.r.001",
+                "Tibialis anterior.l.001"
+              ],
+              "filhos": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cardiovascular",
+      "nome": {
+        "pt": "Sistema Cardiovascular",
+        "en": "Cardiovascular System",
+        "la": "Systema cardiovasculare"
+      },
+      "malhas": [],
+      "filhos": [
+        {
+          "id": "coracao",
+          "nome": {
+            "pt": "Coração e Grandes Vasos",
+            "en": "Heart and Great Vessels",
+            "la": "Cor et Vasa maiora"
+          },
+          "malhas": [],
+          "filhos": [
+            {
+              "id": "ventriculo-esquerdo",
+              "nome": {
+                "pt": "Ventrículo Esquerdo",
+                "en": "Left ventricle",
+                "la": "Ventriculus sinister cordis"
+              },
+              "malhas": ["Left ventricle.001"],
+              "filhos": []
+            },
+            {
+              "id": "ventriculo-direito",
+              "nome": {
+                "pt": "Ventrículo Direito",
+                "en": "Right ventricle",
+                "la": "Ventriculus dexter cordis"
+              },
+              "malhas": ["Right ventricle.001"],
+              "filhos": []
+            },
+            {
+              "id": "atrio-direito",
+              "nome": {
+                "pt": "Átrio Direito",
+                "en": "Right atrium",
+                "la": "Atrium dextrum"
+              },
+              "malhas": ["Right atrium.001"],
+              "filhos": []
+            },
+            {
+              "id": "atrio-esquerdo",
+              "nome": {
+                "pt": "Átrio Esquerdo",
+                "en": "Left atrium",
+                "la": "Atrium sinistrum"
+              },
+              "malhas": ["Left atrium.001"],
+              "filhos": []
+            },
+            {
+              "id": "aorta",
+              "nome": {
+                "pt": "Aorta e Ramos do Arco Aórtico",
+                "en": "Aorta & Aortic Arch Branches",
+                "la": "Aorta"
+              },
+              "malhas": [
+                "Aorta.001",
+                "Brachiocephalic trunk.001",
+                "Left common carotid artery.001",
+                "Left subclavian artery.001"
+              ],
+              "filhos": []
+            },
+            {
+              "id": "tronco-pulmonar",
+              "nome": {
+                "pt": "Tronco Pulmonar",
+                "en": "Pulmonary trunk",
+                "la": "Truncus pulmonalis"
+              },
+              "malhas": ["Pulmonary trunk.001"],
+              "filhos": []
+            },
+            {
+              "id": "arteria-pulmonar-direita",
+              "nome": {
+                "pt": "Artéria pulmonar (direita)",
+                "en": "Pulmonary artery (Right)",
+                "la": "Arteria pulmonalis dextra"
+              },
+              "malhas": ["Pulmonary artery (Right)"],
+              "filhos": []
+            },
+            {
+              "id": "arteria-pulmonar-esquerda",
+              "nome": {
+                "pt": "Artéria pulmonar (esquerda)",
+                "en": "Pulmonary artery (Left)",
+                "la": "Arteria pulmonalis sinistra"
+              },
+              "malhas": ["Pulmonary artery (Left)"],
+              "filhos": []
+            },
+            {
+              "id": "veia-cava-superior",
+              "nome": {
+                "pt": "Veia Cava Superior",
+                "en": "Superior vena cava",
+                "la": "Vena cava superior"
+              },
+              "malhas": ["Superior vena cava.001"],
+              "filhos": []
+            },
+            {
+              "id": "veia-cava-inferior",
+              "nome": {
+                "pt": "Veia Cava Inferior",
+                "en": "Inferior vena cava",
+                "la": "Vena cava inferior"
+              },
+              "malhas": ["Inferior vena cava.001"],
+              "filhos": []
+            },
+            {
+              "id": "arteria-coronaria-esquerda",
+              "nome": {
+                "pt": "Artéria Coronária Esquerda (LAD)",
+                "en": "Left anterior descending artery",
+                "la": "Arteria coronaria sinistra"
+              },
+              "malhas": ["Anterior interventricular artery.001"],
+              "filhos": []
+            },
+            {
+              "id": "veia-cardiaca-magna",
+              "nome": {
+                "pt": "Veia Cardíaca Magna",
+                "en": "Great cardiac vein",
+                "la": "Vena cordis magna"
+              },
+              "malhas": ["Great cardiac vein.001"],
+              "filhos": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

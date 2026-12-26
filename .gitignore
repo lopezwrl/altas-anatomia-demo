@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Production Build
+dist/
+
+# Temporary / Cache Files
+backup_models/
+data/cache_*.txt
+*.log
+src/**/*.js
+
+# Media & Video
+*.mp4
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+__pycache__/
+*.pyc

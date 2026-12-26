@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#071522">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' blob: data:;" />
+  <meta name="description" content="Atlas Demo - Atlas de anatomia humana 3D interativo open source." />
+  <title>Atlas Demo 3D</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <!-- Emblema discreto do Atlas Demo no topo -->
+  <button type="button" id="btn-logo-app" class="btn-logo-app" aria-label="Atlas Demo" title="Atlas Demo">
+    <span class="logo-letra-n" aria-hidden="true">A</span>
+  </button>
+
+  <!-- Container da cena 3D (Three.js WebGL) -->
+  <div id="cena" aria-label="Visualizador Anatômico 3D"></div>
+
+  <!-- Cartão superior no centro: nome da estrutura selecionada -->
+  <header id="card-selecao" class="card-selecao oculta" role="region" aria-live="polite">
+    <div class="card-bloco-info">
+      <div class="card-linha-sistema">
+        <span id="card-badge-sistema" class="card-badge-sistema">Anatomia</span>
+      </div>
+      <h1 id="card-titulo" class="card-titulo">Estrutura Anatômica</h1>
+      <p id="card-subtitulo" class="card-subtitulo">Terminologia secundária</p>
+    </div>
+    <div class="card-botoes-acao">
+      <button type="button" id="btn-card-ficha" class="btn-card-ficha" title="Ver ficha anatômica completa">
+        <span>Ficha</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <button type="button" id="btn-card-fechar" class="btn-card-fechar" title="Fechar identificação" aria-label="Fechar identificação">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Dica de gestos mobile/desktop (desaparece sutilmente) -->
+  <div id="dica-gestos" class="dica-gestos">
+    <span>1 dedo gira • Pinça aproxima • Toque para selecionar</span>
+  </div>
+
+  <!-- Tela de carregamento inicial -->
+  <div id="tela-carregamento" class="tela-carregamento" role="status" aria-live="assertive">
+    <div class="loader-cena" aria-hidden="true">
+      <svg viewBox="0 0 520 820" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="loader-corpo-gradiente" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#67e8f9" stop-opacity=".85" />
+            <stop offset=".52" stop-color="#22d3ee" stop-opacity=".38" />
+            <stop offset="1" stop-color="#38bdf8" stop-opacity=".72" />
+          </linearGradient>
+          <radialGradient id="loader-brilho">
+            <stop stop-color="#22d3ee" stop-opacity=".22" />
+            <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+          </radialGradient>
+          <pattern id="loader-grade" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#67e8f9" fill-opacity=".18" />
+          </pattern>
+        </defs>
+        <rect width="520" height="820" fill="url(#loader-grade)" opacity=".55" />
+        <ellipse cx="260" cy="390" rx="206" ry="300" fill="url(#loader-brilho)" />
+        <g class="loader-diagrama" fill="none" stroke="url(#loader-corpo-gradiente)" stroke-linecap="round" stroke-linejoin="round">
+          <path class="loader-eixo" d="M260 105v607" stroke-width="1" stroke-dasharray="3 8" />
+          <path class="loader-contorno" stroke-width="1.7" d="M239 92c-16 8-24 26-21 45 2 17 10 29 22 36l-2 22c-24 5-44 17-57 34-13 18-21 45-27 79l-22 115c-3 15 4 25 14 26 9 1 16-6 19-19l32-121 13-38-14 112c-3 25-2 47 5 69l17 53-18 134c-2 17 5 28 16 28 10 0 15-8 17-22l25-129 25 129c2 14 8 22 18 22 11 0 18-11 16-28l-18-134 17-53c7-22 8-44 5-69l-14-112 13 38 32 121c3 13 10 20 19 19 10-1 17-11 14-26l-22-115c-6-34-14-61-27-79-13-17-33-29-57-34l-2-22c12-7 20-19 22-36 3-19-5-37-21-45-16-9-33-9-49 0Z" />
+          <path class="loader-traco-anatomico" stroke-width="1.1" d="M238 173c7 12 14 17 22 17s15-5 22-17M216 205c12 12 27 18 44 18s32-6 44-18M191 239c20 17 43 25 69 25s49-8 69-25M181 271c22 17 49 26 79 26s57-9 79-26M176 306c23 16 51 24 84 24s61-8 84-24M173 341c25 15 54 22 87 22s62-7 87-22M174 377c25 13 54 20 86 20s61-7 86-20M186 415c19 11 43 17 74 17s55-6 74-17M205 456c15 8 33 12 55 12s40-4 55-12M221 498c10 6 23 9 39 9s29-3 39-9M224 549l-18 45m90-45 18 45M216 602l-9 71m97-71 9 71" />
+          <path class="loader-marcas" stroke-width="1" stroke-dasharray="2 7" d="M96 239h74M350 239h74M103 378h56M361 378h56M139 547h67M314 547h67M181 673h29M310 673h29" />
+          <path class="loader-varredura" stroke="#a5f3fc" stroke-width="1.5" d="M86 0h348" />
+        </g>
+        <g class="loader-pontos">
+          <circle cx="260" cy="208" r="4" />
+          <circle cx="179" cy="307" r="4" />
+          <circle cx="341" cy="307" r="4" />
+          <circle cx="260" cy="389" r="5" />
+          <circle cx="205" cy="548" r="4" />
+          <circle cx="315" cy="548" r="4" />
+          <circle cx="207" cy="673" r="3" />
+          <circle cx="313" cy="673" r="3" />
+        </g>
+        <g class="loader-legendas" fill="#a5f3fc" font-family="Inter, sans-serif" font-size="9" letter-spacing="2">
+          <text x="74" y="231">01 / AXIS</text>
+          <text x="365" y="371">02 / FORM</text>
+          <text x="78" y="541">03 / LAYER</text>
+          <text x="355" y="666">3D / ATLAS</text>
+        </g>
+      </svg>
+    </div>
+    <div class="loader-caixa">
+      <div class="loader-identidade">
+        <img class="loader-marca" src="./assets/icons/icon-192.png" alt="" />
+        <span class="loader-nome-marca">Natlas <strong>3D</strong></span>
+        <span class="loader-identificador">/ Atlas anatômico</span>
+      </div>
+
+      <div class="loader-cabecalho">
+        <span class="loader-editoria">Visualizador interativo</span>
+        <h1 class="loader-titulo">Atlas de anatomia</h1>
+        <p class="loader-subtitulo">Preparando o modelo tridimensional.</p>
+      </div>
+
+      <!-- Barra de Progresso Linear Sóbria -->
+      <div class="loader-progresso-bloco">
+        <div class="loader-linha-progresso">
+          <div id="barra-progresso-indicador" class="loader-preenchimento"></div>
+        </div>
+        <div class="loader-metricas">
+          <span id="carregamento-status-texto" class="loader-status">Iniciando sistema esquelético...</span>
+          <span id="progresso-texto" class="loader-porcentagem">0%</span>
+        </div>
+      </div>
+
+      <!-- Contador de camadas baixadas -->
+      <div class="loader-contador-camadas">
+        <span id="loader-contador-texto">Camadas essenciais: 0 de 2</span>
+      </div>
+
+      <div class="loader-rodape">
+        <span>ANATOMIA HUMANA</span>
+        <span>VISUALIZAÇÃO 3D</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script principal do Vite -->
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

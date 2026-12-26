@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="16" fill="url(#bg)"/>
+  <!-- Calvária / Neurocrânio -->
+  <path d="M70,110 C65,65 175,65 170,110 C170,135 155,148 150,172 L90,172 C85,148 70,135 70,110 Z" fill="none" stroke="url(#bone)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Órbitas oculares -->
+  <circle cx="95" cy="115" r="14" fill="none" stroke="#64748b" stroke-width="3"/>
+  <circle cx="145" cy="115" r="14" fill="none" stroke="#64748b" stroke-width="3"/>
+  <!-- Abertura piriforme (nariz) -->
+  <polygon points="120,132 113,148 127,148" fill="none" stroke="#64748b" stroke-width="2.5"/>
+  <!-- Sutura coronal e sagital -->
+  <path d="M120,68 L120,95 M95,78 C110,88 130,88 145,78" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <!-- Dentes superiores -->
+  <line x1="98" y1="172" x2="142" y2="172" stroke="url(#bone)" stroke-width="3"/>
+  <path d="M104,172 L104,178 M112,172 L112,178 M120,172 L120,178 M128,172 L128,178 M136,172 L136,178" stroke="url(#bone)" stroke-width="2"/>
+</svg>
