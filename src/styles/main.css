@@ -10141,3 +10141,219 @@ body,
   font-weight: 600;
   cursor: pointer;
 }
+
+/* HUD Quiz Anatômico 3D (Compacto no topo para não cobrir o modelo 3D) */
+.hud-quiz-3d {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 420px);
+  z-index: 120;
+  background: rgba(11, 18, 28, 0.95);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 14px;
+  padding: 10px 12px;
+  color: #f8fafc;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hud-quiz-3d.oculta,
+.modal-caderno-estudos.oculta {
+  display: none !important;
+}
+
+.quiz-3d-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quiz-3d-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.14);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.quiz-3d-placar {
+  font-size: 12px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.quiz-3d-btn-fechar {
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.quiz-3d-pergunta-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quiz-3d-rotulo {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.quiz-3d-alvo {
+  font-size: 15px;
+  color: #f8fafc;
+}
+
+.quiz-3d-feedback {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.quiz-fb-acerto {
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.quiz-fb-erro {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.quiz-fb-dica {
+  background: rgba(34, 211, 238, 0.14);
+  color: #bae6fd;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.quiz-3d-acoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.quiz-3d-btn {
+  min-height: 38px !important;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Modal Caderno de Estudos (Favoritos 3D) */
+.modal-caderno-estudos {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.caderno-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.68);
+}
+
+.caderno-sheet {
+  position: relative;
+  z-index: 2;
+  width: min(100vw, 480px);
+  max-height: 75dvh;
+  background: #0b121c;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #f8fafc;
+}
+
+.caderno-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.caderno-topo h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.caderno-topo p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #b8c7da;
+}
+
+.caderno-lista {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.caderno-vazio {
+  font-size: 13px;
+  color: #b8c7da;
+  line-height: 1.5;
+  padding: 16px 8px;
+  text-align: center;
+}
+
+.caderno-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #111b2a;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.caderno-item-abrir {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left !important;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.caderno-item-abrir span {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.caderno-item-remover {
+  min-width: 38px !important;
+  min-height: 38px !important;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.7);
+  color: #cbd5e1;
+  cursor: pointer;
+}

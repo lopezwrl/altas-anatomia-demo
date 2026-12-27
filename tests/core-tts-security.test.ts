@@ -12,6 +12,8 @@ import manifestoNervos from '../data/manifesto-nervos.json';
 import manifestoLinfatico from '../data/manifesto-linfatico-orelha.json';
 import { gerarDossieClinico } from '../src/anatomy/clinical-profile';
 import { GavetaLateralAnatomica } from '../src/ui/drawer';
+import { QuizAnatomico3D } from '../src/ui/quiz-3d';
+import { CadernoEstudos } from '../src/ui/study-bookmarks';
 import { BarraBusca } from '../src/ui/search-bar';
 import {
   carregarConfiguracoesSalvas,
@@ -439,5 +441,70 @@ describe('Segurança, Busca, Histórico e Ergonomia Mobile', () => {
     corte.desativar();
     expect(fakeRenderer.clippingPlanes).toHaveLength(0);
     expect(onMudanca).toHaveBeenCalled();
+  });
+
+  it('QuizAnatomico3D sorteia estrutura, contabiliza acertos/erros/sequencia e encerra limpo', () => {
+    const m1 = new THREE.Mesh();
+    m1.name = 'FJ_FRONTAL';
+    m1.visible = true;
+    m1.userData = { nome_pt: 'Osso frontal' };
+
+    const m2 = new THREE.Mesh();
+    m2.name = 'FJ_FEMUR';
+    m2.visible = true;
+    m2.userData = { nome_pt: 'Fêmur direito' };
+
+    const onFocarDica = vi.fn();
+    const quiz = new QuizAnatomico3D(document.body, {
+      obterCandidatos: () => [m1, m2],
+      onFocarDica,
+    });
+
+    expect(quiz.iniciar()).toBe(true);
+    expect(quiz.estaAtivo()).toBe(true);
+
+    const alvo = quiz.obterEstado().alvo!;
+    const errado = alvo === m1 ? m2 : m1;
+
+    const rErro = quiz.avaliarToque(errado);
+    expect(rErro.acertou).toBe(false);
+    expect(quiz.obterEstado().erros).toBe(1);
+    expect(quiz.obterEstado().sequencia).toBe(0);
+
+    const rAcerto = quiz.avaliarToque(alvo);
+    expect(rAcerto.acertou).toBe(true);
+    expect(quiz.obterEstado().acertos).toBe(1);
+    expect(quiz.obterEstado().sequencia).toBe(1);
+
+    document.getElementById('btn-quiz-dica')?.click();
+    expect(onFocarDica).toHaveBeenCalledWith(alvo);
+
+    quiz.encerrar();
+    expect(quiz.estaAtivo()).toBe(false);
+  });
+
+  it('CadernoEstudos persiste favoritos com camera no localStorage e abre/remove com seguranca', () => {
+    const onAbrirFavorito = vi.fn();
+    const caderno = new CadernoEstudos(document.body, { onAbrirFavorito });
+
+    const salvo = caderno.alternarFavorito({
+      id: 'FJ1252',
+      nomePt: 'Gengiva da maxila',
+      sistema: 'Sistema digestório',
+      cameraPos: [0, 1.5, 0.4],
+      cameraTarget: [0, 1.5, 0],
+    });
+    expect(salvo).toBe(true);
+    expect(caderno.ehFavorito('FJ1252')).toBe(true);
+
+    caderno.abrir();
+    expect(caderno.estaAberto()).toBe(true);
+    document.querySelector<HTMLButtonElement>('.caderno-item-abrir')?.click();
+    expect(onAbrirFavorito).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'FJ1252', cameraPos: [0, 1.5, 0.4] })
+    );
+
+    caderno.remover('FJ1252');
+    expect(caderno.listar()).toHaveLength(0);
   });
 });

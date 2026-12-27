@@ -34,6 +34,8 @@ import { ControladorBiomecanica } from './anatomy/biomechanics';
 import { gerarDossieClinico } from './anatomy/clinical-profile';
 import { BarraMobileThumb } from './ui/mobile-bar';
 import { GerenciadorBotaoVoltar } from './core/back-button';
+import { QuizAnatomico3D } from './ui/quiz-3d';
+import { CadernoEstudos } from './ui/study-bookmarks';
 import {
   PainelConfiguracoes,
   carregarConfiguracoesSalvas,
@@ -254,6 +256,8 @@ async function iniciarAtlas(): Promise<void> {
   const corteAnatomico = new GerenciadorCorteAnatomico(cena.renderizador, () => {
     cena.solicitarRender(25);
   });
+  let quiz3D: QuizAnatomico3D;
+  let cadernoEstudos: CadernoEstudos;
 
   const camera = new GerenciadorCamera({
     largura: window.innerWidth,
@@ -680,6 +684,16 @@ async function iniciarAtlas(): Promise<void> {
         cena.solicitarRender(25);
       }
     },
+    onAlternarFavorito: (dados) => {
+      return cadernoEstudos.alternarFavorito({
+        id: dados.id,
+        nomePt: dados.nomePt,
+        sistema: dados.sistema,
+        cameraPos: [camera.camera.position.x, camera.camera.position.y, camera.camera.position.z],
+        cameraTarget: [camera.controles.target.x, camera.controles.target.y, camera.controles.target.z],
+      });
+    },
+    ehFavorito: (id) => cadernoEstudos?.ehFavorito(id) || false,
     onMudarOpacidadePeca: (id: string, opacidade: number) => {
       modelos.transparencia([id], opacidade);
       cena.solicitarRender(15);
@@ -1670,6 +1684,12 @@ async function iniciarAtlas(): Promise<void> {
 
       if (principal) {
         tocarSomToque();
+        if (quiz3D?.estaAtivo()) {
+          const resQuiz = quiz3D.avaliarToque(principal);
+          vibrarToqueSutil(resQuiz.acertou ? 28 : 12);
+          cena.solicitarRender(35);
+          return;
+        }
         const info = modelos.obterInfoPeca(principal.name);
         painelInfo.exibir(
           info.nome_pt,
@@ -1905,10 +1925,62 @@ async function iniciarAtlas(): Promise<void> {
     onInverterCorte: () => {
       corteAnatomico.alternarInversao();
     },
+    onAbrirQuiz3D: () => {
+      painelInfo.ocultar();
+      gavetaLateral.fechar();
+      quiz3D.iniciar();
+    },
+    onAbrirCaderno: () => {
+      cadernoEstudos.abrir();
+    },
+  });
+
+  // 14.5B. Quiz Anatômico 3D Real e Caderno de Estudos Offline
+  quiz3D = new QuizAnatomico3D(document.body, {
+    obterCandidatos: () => modelos.obterTodasMalhas(),
+    onFocarDica: (malha) => {
+      camera.focarMalha(malha, 0.55);
+      cena.solicitarRender(45);
+    },
+    onPronunciar: (nomePt) => {
+      narrarEstrutura(nomePt, '');
+    },
+    onEncerrar: () => {
+      cena.solicitarRender(20);
+    },
+  });
+
+  cadernoEstudos = new CadernoEstudos(document.body, {
+    onAbrirFavorito: (fav) => {
+      void modelos.garantirPecaCarregada(fav.id).then((malha) => {
+        if (!malha) return;
+        visibilidade.mostrar([malha]);
+        picking.reindexarSemLimpar();
+        picking.selecionarMalha(malha);
+        if (fav.cameraPos && fav.cameraTarget) {
+          camera.camera.position.set(fav.cameraPos[0], fav.cameraPos[1], fav.cameraPos[2]);
+          camera.controles.target.set(fav.cameraTarget[0], fav.cameraTarget[1], fav.cameraTarget[2]);
+          camera.controles.update();
+        } else {
+          camera.focarMalha(malha, 0.55);
+        }
+        cena.solicitarRender(45);
+      });
+    },
   });
 
   // 14.6. Gerenciador do Botão Voltar do Android (Capacitor & Browser)
   const botaoVoltar = new GerenciadorBotaoVoltar();
+  botaoVoltar.registrar({
+    estaAberto: () => cadernoEstudos?.estaAberto() || false,
+    fechar: () => cadernoEstudos.fechar(),
+    prioridade: 115,
+  });
+  botaoVoltar.registrar({
+    estaAberto: () => quiz3D?.estaAtivo() || false,
+    fechar: () => quiz3D.encerrar(),
+    prioridade: 112,
+  });
   botaoVoltar.registrar({
     estaAberto: () => tutorialOnboarding?.estaAberto() || false,
     fechar: () => tutorialOnboarding.fechar(),

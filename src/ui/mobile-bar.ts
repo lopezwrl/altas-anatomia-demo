@@ -32,6 +32,8 @@ export interface MobileBarCallbacks {
   onMudarPlanoCorte?: (plano: PlanoCorteAnatomico) => void;
   onMudarPosicaoCorte?: (porcentagem: number) => void;
   onInverterCorte?: () => void;
+  onAbrirQuiz3D?: () => void;
+  onAbrirCaderno?: () => void;
 }
 
 export class BarraMobileThumb {
@@ -321,6 +323,28 @@ export class BarraMobileThumb {
           <div class="sheet-bloco-secao">
             <span class="sheet-secao-rotulo">Módulos Interativos</span>
             <div class="sheet-grade-modulos">
+              <button type="button" class="btn-sheet-modulo" id="btn-sheet-quiz3d">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <div class="modulo-textos">
+                  <strong>Quiz Anatômico 3D</strong>
+                  <span>Teste ativo tocando no modelo</span>
+                </div>
+              </button>
+
+              <button type="button" class="btn-sheet-modulo" id="btn-sheet-caderno">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2.2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <div class="modulo-textos">
+                  <strong>Caderno de Estudos</strong>
+                  <span>Peças e ângulos 3D salvos</span>
+                </div>
+              </button>
+
               <button type="button" class="btn-sheet-modulo" id="btn-sheet-biomecanica">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2">
                   <circle cx="6" cy="18" r="3"></circle><circle cx="12" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle>
@@ -459,6 +483,16 @@ export class BarraMobileThumb {
     });
 
     // Módulos
+    this.containerSheet.querySelector('#btn-sheet-quiz3d')?.addEventListener('click', () => {
+      this.fecharMais();
+      this.callbacks.onAbrirQuiz3D?.();
+    });
+
+    this.containerSheet.querySelector('#btn-sheet-caderno')?.addEventListener('click', () => {
+      this.fecharMais();
+      this.callbacks.onAbrirCaderno?.();
+    });
+
     this.containerSheet.querySelector('#btn-sheet-biomecanica')?.addEventListener('click', () => {
       this.fecharMais();
       this.callbacks.onAbrirBiomecanica();

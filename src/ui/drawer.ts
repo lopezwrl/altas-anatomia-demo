@@ -34,6 +34,8 @@ export interface GavetaLateralConfig {
   onAlternarRotulos?: () => void;
   onOcultar: () => void;
   onDescascar?: () => void;
+  onAlternarFavorito?: (dados: DadosGavetaAnatomica) => boolean;
+  ehFavorito?: (id: string) => boolean;
   onMudarOpacidadePeca?: (id: string, opacidade: number) => void;
   onAbrirSegmentosFigado?: () => void;
   onAlternarBatimento?: (ativo: boolean) => void;
@@ -164,6 +166,13 @@ export class GavetaLateralAnatomica {
               <polyline points="2 17 12 22 22 17"></polyline>
             </svg>
             <span>Descascar</span>
+          </button>
+
+          <button type="button" class="btn-acao-rapida" id="btn-acao-favorito" title="Salvar no Caderno de Estudos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span id="rotulo-acao-favorito">Salvar</span>
           </button>
 
           <button type="button" class="btn-acao-rapida btn-ajuste-fonte-acao" id="btn-fonte-menos" title="Diminuir tamanho da fonte da ficha" aria-label="Fonte Menor">
@@ -324,6 +333,13 @@ export class GavetaLateralAnatomica {
       }
     });
 
+    this.container.querySelector('#btn-acao-favorito')?.addEventListener('click', () => {
+      if (this.dadosAtuais && this.config.onAlternarFavorito) {
+        const salvo = this.config.onAlternarFavorito(this.dadosAtuais);
+        this.atualizarEstadoFavorito(salvo);
+      }
+    });
+
     const sliderOp = this.container.querySelector('#gaveta-slider-opacidade') as HTMLInputElement;
     const valorOp = this.container.querySelector('#gaveta-opacidade-valor') as HTMLElement;
     sliderOp?.addEventListener('input', () => {
@@ -441,9 +457,17 @@ export class GavetaLateralAnatomica {
   /**
    * Exibe e atualiza a gaveta com os metadados da peça clicada.
    */
+  public atualizarEstadoFavorito(salvo: boolean): void {
+    const btn = this.container.querySelector('#btn-acao-favorito');
+    const rot = this.container.querySelector('#rotulo-acao-favorito');
+    btn?.classList.toggle('ativo', salvo);
+    if (rot) rot.textContent = salvo ? 'Salvo ★' : 'Salvar';
+  }
+
   public exibir(dados: DadosGavetaAnatomica, modoInicial?: AlturaGaveta): void {
     this.interromperFala();
     this.dadosAtuais = dados;
+    this.atualizarEstadoFavorito(Boolean(this.config.ehFavorito?.(dados.id)));
 
     const elBadgeFma = this.container.querySelector('#gaveta-badge-fma');
     const elBadgeSistema = this.container.querySelector('#gaveta-badge-sistema');
