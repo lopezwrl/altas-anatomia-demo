@@ -255,6 +255,10 @@ async function iniciarAtlas(): Promise<void> {
     altura: window.innerHeight,
     elementoDom: elementoCena,
     onSolicitarRender: (frames) => cena.solicitarRender(frames),
+    onEstadoInteracao: (interagindo) => {
+      cena.definirInteracaoAtiva(interagindo);
+      picking?.definirCameraEmMovimento(interagindo);
+    },
   });
 
   // 3. Gerenciador de Modelos Normalizados

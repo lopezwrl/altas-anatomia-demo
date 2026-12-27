@@ -55,22 +55,69 @@ export const SEGMENTOS_FIGADO_LISTA: { id: string; nomePt: string; grupo: string
   { id: 'FJ2817', nomePt: 'Vesícula biliar', grupo: 'Biliar' },
 ];
 
+export interface DiagnosticoAparelho {
+  tier: 'entrada' | 'intermediario' | 'avancado';
+  presetRecomendado: PresetQualidade;
+  rotuloTier: string;
+  descricao: string;
+  fpsAlvo: number;
+  escalaAlvo: number;
+}
+
 /**
- * Detecta o preset recomendado com base no hardware (concurrency, memória, tela).
+ * Calibrador Automático Universal de Aparelho (Android, iOS e Desktop).
+ * Avalia núcleos de CPU, RAM disponível e viewport sem hardcode de modelos específicos.
  */
-export function detectarPresetRecomendado(): PresetQualidade {
-  if (typeof window === 'undefined') return 'equilibrado';
+export function diagnosticarHardwareAparelho(): DiagnosticoAparelho {
+  if (typeof window === 'undefined') {
+    return {
+      tier: 'intermediario',
+      presetRecomendado: 'equilibrado',
+      rotuloTier: 'Calibração Automática (Equilibrado)',
+      descricao: 'Mantém 100% da anatomia e texturas clínicas com fluidez estável para estudo diário.',
+      fpsAlvo: 45,
+      escalaAlvo: 1.0,
+    };
+  }
   const cores = navigator.hardwareConcurrency || 4;
   const memoria = (navigator as any).deviceMemory || 4;
   const ehMobile = ehDispositivoMovelLocal;
 
-  if (cores <= 4 || memoria <= 3 || (ehMobile && cores <= 6)) {
-    return 'leve';
+  if (cores <= 4 || memoria <= 3 || (ehMobile && cores <= 6 && memoria <= 4)) {
+    return {
+      tier: 'entrada',
+      presetRecomendado: 'leve',
+      rotuloTier: 'Celular Econômico (30 FPS)',
+      descricao: 'Prioriza zero travamentos, menor uso de memória RAM e economia de bateria em qualquer celular.',
+      fpsAlvo: 30,
+      escalaAlvo: ehMobile ? 0.8 : 1.0,
+    };
   }
   if (cores >= 8 && memoria >= 8 && !ehMobile) {
-    return 'alto';
+    return {
+      tier: 'avancado',
+      presetRecomendado: 'alto',
+      rotuloTier: 'Alto Desempenho (60 FPS)',
+      descricao: 'Nitidez máxima, shaders completos e animações fisiológicas fluidas.',
+      fpsAlvo: 60,
+      escalaAlvo: 1.25,
+    };
   }
-  return 'equilibrado';
+  return {
+    tier: 'intermediario',
+    presetRecomendado: 'equilibrado',
+    rotuloTier: ehMobile ? 'Mobile Fluido (45 FPS)' : 'Equilibrado (60 FPS)',
+    descricao: 'Mantém 100% dos ossos, músculos e texturas clínicas com fluidez térmica estável sem travamentos.',
+    fpsAlvo: ehMobile ? 45 : 60,
+    escalaAlvo: 1.0,
+  };
+}
+
+/**
+ * Detecta o preset recomendado com base no hardware (concurrency, memória, tela).
+ */
+export function detectarPresetRecomendado(): PresetQualidade {
+  return diagnosticarHardwareAparelho().presetRecomendado;
 }
 
 export function gerarConfiguracaoPadrao(preset?: PresetQualidade): ConfiguracoesAppV2 {
@@ -364,16 +411,16 @@ export class PainelConfiguracoes {
             <h3>Perfil gráfico</h3>
             <span class="config-tag-info" id="tag-preset-atual">Equilibrado</span>
           </div>
-          <div class="card-recomendacao-dispositivo" id="card-recomendacao-redmi">
+          <div class="card-recomendacao-dispositivo" id="card-recomendacao-aparelho">
             <div class="card-recomendacao-cabecalho">
-              <span class="card-recomendacao-badge">Perfil Sugerido</span>
-              <span class="card-recomendacao-modelo" id="card-recomendacao-modelo-texto">Galaxy A14 / Redmi Note</span>
+              <span class="card-recomendacao-badge">Calibração Universal</span>
+              <span class="card-recomendacao-modelo" id="card-recomendacao-modelo-texto">Ajuste Automático Mobile</span>
             </div>
             <p class="card-recomendacao-texto" id="card-recomendacao-descricao-texto">
-              Detectamos tela móvel fluida. Para ver <strong>100% dos detalhes anatômicos e texturas clínicas</strong> com fluidez total e sem atrasos (delays), ative o perfil calibrado a 45 FPS nativo (otimizado para toda a linha Galaxy A14 e celulares intermediários).
+              Calibra resolução, FPS e efeitos automaticamente para o hardware do seu aparelho, mantendo fluidez sem aquecimento.
             </p>
-            <button type="button" class="btn-aplicar-recomendado" id="btn-aplicar-perfil-redmi">
-              <span>Aplicar Perfil Otimizado (Detalhes Máximos + Fluidez)</span>
+            <button type="button" class="btn-aplicar-recomendado" id="btn-aplicar-perfil-universal">
+              <span>Calibrar Automaticamente para Este Aparelho</span>
             </button>
           </div>
 
@@ -696,7 +743,7 @@ export class PainelConfiguracoes {
           </div>
           <div class="config-sobre-conteudo">
             <div class="config-sobre-idealizacao">
-              <div>Desenvolvido por <strong>Loreny</strong></div>
+              <div>Desenvolvido por <strong>Loreny Lopes</strong></div>
             </div>
             <div class="config-sobre-creditos">
               <span class="config-creditos-titulo">Créditos de Dados e Licenças</span>
@@ -913,45 +960,32 @@ export class PainelConfiguracoes {
       this.callbacks.onAplicarPreset(padrao.preset, padrao);
     });
 
-    // Detecção dinâmica de dispositivo (Linha Galaxy A14 e Redmi Note)
-    const uaDispositivo = typeof navigator !== 'undefined' ? (navigator.userAgent || '').toLowerCase() : '';
-    const ehLinhaA14 = uaDispositivo.includes('sm-a14') || uaDispositivo.includes('a145') || uaDispositivo.includes('a146') || (uaDispositivo.includes('samsung') && uaDispositivo.includes('a14'));
-    const ehLinhaRedmi = uaDispositivo.includes('redmi') || uaDispositivo.includes('23021raaeg') || uaDispositivo.includes('23027rad4i') || uaDispositivo.includes('23028ra60l');
-
+    // Calibrador Automático Universal de Aparelho (funciona em qualquer celular ou desktop)
+    const diag = diagnosticarHardwareAparelho();
     const elModeloCard = this.painel.querySelector('#card-recomendacao-modelo-texto');
     const elDescCard = this.painel.querySelector('#card-recomendacao-descricao-texto');
+    if (elModeloCard) elModeloCard.textContent = diag.rotuloTier;
+    if (elDescCard) elDescCard.textContent = diag.descricao;
 
-    if (ehLinhaA14) {
-      if (elModeloCard) elModeloCard.textContent = 'Samsung Galaxy A14 Detectado';
-      if (elDescCard) elDescCard.innerHTML = 'Seu <strong>Samsung Galaxy A14 (Mali GPU)</strong> foi identificado. Perfil calibrado a <strong>45 FPS com resolução nativa</strong>: mantém 100% dos ossos, músculos e texturas anatômicas com fluidez perfeita na tela de 90Hz/60Hz sem sobreaquecimento ou travamentos.';
-    } else if (ehLinhaRedmi) {
-      if (elModeloCard) elModeloCard.textContent = 'Redmi Note 12 Detectado';
-      if (elDescCard) elDescCard.innerHTML = 'Seu <strong>Redmi Note 12 (120Hz)</strong> foi identificado. Perfil calibrado a <strong>45 FPS com resolução nativa</strong>: elimina delays térmicos mantendo 100% dos detalhes e texturas clínicas.';
-    }
-
-    const btnPerfilRedmi = this.painel.querySelector<HTMLButtonElement>('#btn-aplicar-perfil-redmi');
-    btnPerfilRedmi?.addEventListener('click', () => {
-      this.config.preset = 'equilibrado';
-      this.config.qualidadeGeometria = 'completa';
-      this.config.qualidadeShaders = 'detalhada';
-      this.config.escalaResolucao = 1.0;
-      this.config.limiteFps = 45;
-      this.config.antialiasing = false;
-      this.config.batimentoCardiaco = false;
-      this.config.fluxoSanguineo = false;
-      this.config.respiracaoPulmoes = false;
-      this.config.ghostingOclusao = false;
-      this.config.narracaoVoz = false;
+    const btnCalibrar = this.painel.querySelector<HTMLButtonElement>('#btn-aplicar-perfil-universal');
+    btnCalibrar?.addEventListener('click', () => {
+      const novoPreset = diag.presetRecomendado;
+      const base = gerarConfiguracaoPadrao(novoPreset);
+      base.limiteFps = diag.fpsAlvo;
+      base.escalaResolucao = diag.escalaAlvo;
+      base.modoReprodutorFeminino = this.config.modoReprodutorFeminino;
+      base.modoCanhoto = this.config.modoCanhoto;
+      base.velocidadeVoz = this.config.velocidadeVoz;
+      base.tamanhoFonteFicha = this.config.tamanhoFonteFicha;
+      this.config = base;
       salvarConfiguracoes(this.config);
       this.atualizarCamposInterface();
-      this.callbacks.onAplicarPreset('equilibrado', this.config);
+      this.callbacks.onAplicarPreset(novoPreset, this.config);
 
-      btnPerfilRedmi.innerHTML = '<span>Perfil Otimizado Ativo ✓ (45 FPS Estáveis)</span>';
-      btnPerfilRedmi.style.background = '#10b981';
+      btnCalibrar.textContent = `Calibrado (${diag.fpsAlvo} FPS Estáveis) ✓`;
       setTimeout(() => {
-        btnPerfilRedmi.innerHTML = '<span>Aplicar Perfil Otimizado (Detalhes Máximos + Fluidez)</span>';
-        btnPerfilRedmi.style.background = '';
-      }, 2500);
+        btnCalibrar.textContent = 'Calibrar Automaticamente para Este Aparelho';
+      }, 2200);
     });
   }
 

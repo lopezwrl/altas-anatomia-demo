@@ -15,6 +15,7 @@ export interface CameraConfig {
   altura: number;
   elementoDom: HTMLElement;
   onSolicitarRender?: (frames: number) => void;
+  onEstadoInteracao?: (interagindo: boolean) => void;
 }
 
 interface AnimacaoCamera {
@@ -32,6 +33,7 @@ export class GerenciadorCamera {
   private animacaoAtiva: AnimacaoCamera | null = null;
   private vistaAtiva: TipoVistaAnatomica | null = null;
   private onSolicitarRender?: (frames: number) => void;
+  private onEstadoInteracao?: (interagindo: boolean) => void;
 
   // Centro anatômico real do modelo unificado BodyParts3D (altura ~1.73m, centro ~0.785m)
   public static readonly CENTRO_CORPO = new THREE.Vector3(0, 0.785, 0.08);
@@ -47,6 +49,7 @@ export class GerenciadorCamera {
     this.camera.position.copy(GerenciadorCamera.POSICAO_CORPO_INTEIRO);
 
     this.onSolicitarRender = config.onSolicitarRender;
+    this.onEstadoInteracao = config.onEstadoInteracao;
     this.controles = new OrbitControls(this.camera, config.elementoDom);
     this.controles.target.copy(GerenciadorCamera.CENTRO_CORPO);
 
@@ -88,6 +91,10 @@ export class GerenciadorCamera {
 
     this.controles.addEventListener('start', () => {
       this.vistaAtiva = null;
+      this.onEstadoInteracao?.(true);
+    });
+    this.controles.addEventListener('end', () => {
+      this.onEstadoInteracao?.(false);
     });
     this.controles.addEventListener('change', () => {
       this.onSolicitarRender?.(6);

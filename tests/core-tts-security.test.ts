@@ -15,6 +15,7 @@ import { BarraBusca } from '../src/ui/search-bar';
 import {
   carregarConfiguracoesSalvas,
   CHAVE_STORAGE_CONFIG,
+  diagnosticarHardwareAparelho,
   PainelConfiguracoes,
   sanitizarConfiguracoes,
 } from '../src/ui/settings-panel';
@@ -370,5 +371,45 @@ describe('Segurança, Busca, Histórico e Ergonomia Mobile', () => {
       return !pt || pt.includes('_') || proibidos.test(pt);
     });
     expect(invalidas).toEqual([]);
+  });
+
+  it('Calibrador Universal de Aparelho remove strings de Redmi/A14 e retorna perfil valido', () => {
+    const diag = diagnosticarHardwareAparelho();
+    expect(['entrada', 'intermediario', 'avancado']).toContain(diag.tier);
+    expect(diag.fpsAlvo).toBeGreaterThanOrEqual(30);
+    expect(diag.escalaAlvo).toBeGreaterThanOrEqual(0.5);
+
+    const painel = new PainelConfiguracoes(document.body, {
+      onAplicarPreset: vi.fn(),
+      onMudarConfiguracao: vi.fn(),
+      onRestaurarPadrao: vi.fn(),
+    });
+    painel.abrir();
+    const html = document.body.innerHTML;
+    expect(html).not.toMatch(/Redmi|Galaxy A14/i);
+    expect(document.getElementById('btn-aplicar-perfil-universal')).not.toBeNull();
+  });
+
+  it('compartilha no maximo 12 materiais hemodinamicos entre centenas de vasos', () => {
+    const modelos = new GerenciadorModelosNormalizados();
+    for (let i = 0; i < 60; i++) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1), new THREE.MeshStandardMaterial());
+      mesh.position.set(0, (i % 10) * 0.2, 0);
+      mesh.geometry.computeBoundingSphere();
+      const sistema = i % 2 === 0 ? 'arterial' : 'venous';
+      (modelos as any).aplicarAparenciaClinicaPBR(mesh, `VASO_${i}`, {
+        id: `VASO_${i}`,
+        nome_pt: sistema === 'arterial' ? 'Artéria teste' : 'Veia teste',
+        nome_en: sistema === 'arterial' ? 'Test artery' : 'Test vein',
+        sistema,
+        sistema_pt: sistema,
+        regiao: 'tronco',
+        regiao_pt: 'Tronco',
+        temTraducaoPt: true,
+      });
+    }
+    const totalMateriaisFluxo = (modelos as any).cacheMateriaisFluxo.size;
+    expect(totalMateriaisFluxo).toBeGreaterThan(0);
+    expect(totalMateriaisFluxo).toBeLessThanOrEqual(12);
   });
 });

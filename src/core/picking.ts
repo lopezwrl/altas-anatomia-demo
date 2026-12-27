@@ -47,8 +47,26 @@ export class GerenciadorSelecao {
     { original: THREE.Material; ghost: THREE.Material }
   >();
 
-  // Cache de todas as malhas para raycasting rápido
+  // Cache de todas as malhas + buffer reutilizável de visíveis (zero alocação em hover/toque)
   private todasMalhas: THREE.Mesh[] = [];
+  private bufferMalhasVisiveis: THREE.Mesh[] = [];
+  private cameraEmMovimento = false;
+
+  public definirCameraEmMovimento(emMovimento: boolean): void {
+    this.cameraEmMovimento = emMovimento;
+    if (emMovimento) {
+      this.tooltipHover.classList.add('oculta');
+    }
+  }
+
+  private obterMalhasVisiveisReutilizavel(): THREE.Mesh[] {
+    this.bufferMalhasVisiveis.length = 0;
+    for (let i = 0; i < this.todasMalhas.length; i++) {
+      const m = this.todasMalhas[i];
+      if (m.visible) this.bufferMalhasVisiveis.push(m);
+    }
+    return this.bufferMalhasVisiveis;
+  }
 
   // Tooltip flutuante ao passar o mouse (Hover PT-BR)
   private tooltipHover: HTMLElement;
@@ -157,7 +175,7 @@ export class GerenciadorSelecao {
   }
 
   private onPointerMove(evento: PointerEvent): void {
-    if (this.pontoInicioX >= 0 || evento.pointerType === 'touch') {
+    if (this.pontoInicioX >= 0 || evento.pointerType === 'touch' || this.cameraEmMovimento) {
       this.tooltipHover.classList.add('oculta');
       return;
     }
@@ -183,7 +201,7 @@ export class GerenciadorSelecao {
     this.coordenadasMouse.y = -((evento.clientY - retangulo.top) / retangulo.height) * 2 + 1;
 
     this.raycaster.setFromCamera(this.coordenadasMouse, this.camera);
-    const malhasVisiveis = this.todasMalhas.filter((m) => m.visible);
+    const malhasVisiveis = this.obterMalhasVisiveisReutilizavel();
     const intersecoes = this.raycaster.intersectObjects(malhasVisiveis, false);
 
     if (intersecoes.length > 0) {
@@ -262,7 +280,7 @@ export class GerenciadorSelecao {
   private executarRaycast(clientX?: number, clientY?: number): void {
     this.raycaster.setFromCamera(this.coordenadasMouse, this.camera);
 
-    const malhasVisiveis = this.todasMalhas.filter((m) => m.visible);
+    const malhasVisiveis = this.obterMalhasVisiveisReutilizavel();
     let intersecoes = this.raycaster.intersectObjects(malhasVisiveis, false);
 
     // Se o clique direto não acertar, aplica amostragem multi-probe com tolerância expandida para nervos, vasos finos e músculos

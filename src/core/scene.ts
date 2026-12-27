@@ -49,6 +49,8 @@ export class GerenciadorCena {
   private escalaResolucao: number = ehDispositivoMovel ? 1.25 : 1.25;
   // Reduz a escala efetiva sem alterar a preferência persistida do usuário.
   private fatorResolucaoAdaptativa = 1;
+  private fatorResolucaoInteracao = 1;
+  private timerRestaurarDrs: ReturnType<typeof setTimeout> | null = null;
   private avisouReducaoResolucao = false;
   private quadrosFps = 0;
   private tempoAcumuladoFps = 0;
@@ -407,12 +409,38 @@ export class GerenciadorCena {
     return this.escalaResolucao;
   }
 
+  /**
+   * Resolução Dinâmica no Arrasto (DRS): reduz suavemente o DPR durante rotação/zoom no mobile
+   * para manter 60 FPS lisos e restaura nitidez total 120ms após soltar o dedo.
+   */
+  public definirInteracaoAtiva(ativa: boolean): void {
+    if (!ehDispositivoMovel) return;
+    if (this.timerRestaurarDrs !== null) {
+      clearTimeout(this.timerRestaurarDrs);
+      this.timerRestaurarDrs = null;
+    }
+    if (ativa) {
+      if (this.fatorResolucaoInteracao !== 0.82) {
+        this.fatorResolucaoInteracao = 0.82;
+        this.aplicarDprResolucao();
+      }
+    } else {
+      this.timerRestaurarDrs = setTimeout(() => {
+        this.timerRestaurarDrs = null;
+        this.fatorResolucaoInteracao = 1;
+        this.aplicarDprResolucao();
+        this.solicitarRender(8);
+      }, 120);
+    }
+  }
+
   private aplicarDprResolucao(): void {
     const limiteMaximo = ehDispositivoMovel ? 1.4 : 1.75;
     const dprEfetivo = Math.min(
       Math.max(1, window.devicePixelRatio) *
         this.escalaResolucao *
-        this.fatorResolucaoAdaptativa,
+        this.fatorResolucaoAdaptativa *
+        this.fatorResolucaoInteracao,
       limiteMaximo
     );
     this.renderizador.setPixelRatio(Math.max(0.5, dprEfetivo));
@@ -446,7 +474,7 @@ export class GerenciadorCena {
       this.luzPrincipal.castShadow = false;
       (this.cena as any).environmentIntensity = 0.12;
     } else {
-      // No mobile (Galaxy A14 / Redmi Note), escala 1.0 nativa e 45 FPS garantem nitidez perfeita sem sobreaquecer GPU Mali/Adreno
+      // No mobile, escala 1.0 nativa e 45 FPS garantem nitidez clínica sem sobreaquecer GPUs móveis
       this.escalaResolucao = ehDispositivoMovel ? 1.0 : 1.5;
       this.limiteFps = ehDispositivoMovel ? 45 : 60;
       this.aplicarDprResolucao();
