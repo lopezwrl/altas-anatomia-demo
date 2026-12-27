@@ -59,6 +59,25 @@ export class GerenciadorSelecao {
     }
   }
 
+  // Última coordenada normalizada tocada (usada para Descascar / Peel-Through)
+  private ultimaCoordenadaToque = new THREE.Vector2(0, 0);
+  private temUltimaCoordenadaToque = false;
+
+  /**
+   * Descascar camada (Peel-Through): dado que a peça superficial acabou de ser ocultada,
+   * dispara um raycast na mesma linha de visão do último toque e retorna a próxima peça logo atrás.
+   */
+  public encontrarPecaAtras(): THREE.Mesh | null {
+    if (!this.temUltimaCoordenadaToque) return null;
+    this.raycaster.setFromCamera(this.ultimaCoordenadaToque, this.camera);
+    const malhasVisiveis = this.obterMalhasVisiveisReutilizavel();
+    const hits = this.raycaster.intersectObjects(malhasVisiveis, false);
+    if (hits.length > 0) {
+      return hits[0].object as THREE.Mesh;
+    }
+    return null;
+  }
+
   private obterMalhasVisiveisReutilizavel(): THREE.Mesh[] {
     this.bufferMalhasVisiveis.length = 0;
     for (let i = 0; i < this.todasMalhas.length; i++) {
@@ -278,6 +297,8 @@ export class GerenciadorSelecao {
   }
 
   private executarRaycast(clientX?: number, clientY?: number): void {
+    this.ultimaCoordenadaToque.copy(this.coordenadasMouse);
+    this.temUltimaCoordenadaToque = true;
     this.raycaster.setFromCamera(this.coordenadasMouse, this.camera);
 
     const malhasVisiveis = this.obterMalhasVisiveisReutilizavel();

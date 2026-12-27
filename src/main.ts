@@ -15,6 +15,7 @@ inicializarBannerErros();
 
 import * as THREE from 'three';
 import { GerenciadorCena } from './core/scene';
+import { GerenciadorCorteAnatomico } from './core/clipping';
 import { GerenciadorCamera, TipoVistaAnatomica } from './core/camera';
 import { GerenciadorModelosNormalizados, IDS_FIGADO_BODYPARTS3D } from './core/modelos';
 import { GerenciadorSelecao } from './core/picking';
@@ -250,6 +251,10 @@ async function iniciarAtlas(): Promise<void> {
   });
 
   // 2. Inicializar Câmera Perspectiva com zoom para o cursor e rotação 360° livre
+  const corteAnatomico = new GerenciadorCorteAnatomico(cena.renderizador, () => {
+    cena.solicitarRender(25);
+  });
+
   const camera = new GerenciadorCamera({
     largura: window.innerWidth,
     altura: window.innerHeight,
@@ -663,6 +668,18 @@ async function iniciarAtlas(): Promise<void> {
         cena.solicitarRender(15);
       }
     },
+    onDescascar: () => {
+      if (malhaAtiva) {
+        historico.registrarOcultar([malhaAtiva], visibilidade);
+        visibilidade.ocultar([malhaAtiva]);
+        picking.limparSelecao();
+        const proxima = picking.encontrarPecaAtras();
+        if (proxima) {
+          picking.selecionarMalha(proxima);
+        }
+        cena.solicitarRender(25);
+      }
+    },
     onMudarOpacidadePeca: (id: string, opacidade: number) => {
       modelos.transparencia([id], opacidade);
       cena.solicitarRender(15);
@@ -774,6 +791,7 @@ async function iniciarAtlas(): Promise<void> {
     onRedefinir: () => {
       const todas = modelos.obterTodasMalhas();
       visibilidade.redefinirTudo(todas);
+      corteAnatomico.desativar();
       picking.limparSelecao();
       picking.definirModoGhosting(false);
       toolbar.desativarTodosModos();
@@ -1853,6 +1871,7 @@ async function iniciarAtlas(): Promise<void> {
     onRedefinir: () => {
       const todas = modelos.obterTodasMalhas();
       visibilidade.redefinirTudo(todas);
+      corteAnatomico.desativar();
       picking.limparSelecao();
       picking.definirModoGhosting(false);
       toolbar?.desativarTodosModos();
@@ -1876,6 +1895,15 @@ async function iniciarAtlas(): Promise<void> {
     },
     onAlternarModoAudiencia: (modo) => {
       console.log('[Atlas 3D] Modo de audiência alternado:', modo);
+    },
+    onMudarPlanoCorte: (plano) => {
+      corteAnatomico.definirPlano(plano);
+    },
+    onMudarPosicaoCorte: (pct) => {
+      corteAnatomico.definirPorcentagem(pct);
+    },
+    onInverterCorte: () => {
+      corteAnatomico.alternarInversao();
     },
   });
 

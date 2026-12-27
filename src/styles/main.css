@@ -10105,3 +10105,39 @@ body,
     min-height: 42px !important;
   }
 }
+
+/* Plano de Corte Transversal 3D (Dissecação Mobile-First) */
+.sheet-grade-corte {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.btn-sheet-corte {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.75);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-sheet-corte.ativo {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: #22d3ee;
+  color: #f8fafc;
+}
+
+.btn-inverter-corte {
+  min-height: 32px !important;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.14);
+  color: #e0f2fe;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}

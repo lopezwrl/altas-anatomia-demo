@@ -6,6 +6,7 @@
 // ============================================================================
 
 import { TipoVistaAnatomica } from '../core/camera';
+import { PlanoCorteAnatomico } from '../core/clipping';
 
 export interface MobileBarCallbacks {
   onAbrirCamadas: () => void;
@@ -28,6 +29,9 @@ export interface MobileBarCallbacks {
   onAlternarBatimento: (ativo: boolean) => void;
   onAlternarFluxo: (ativo: boolean) => void;
   onAlternarModoAudiencia?: (modo: 'clinico' | 'kids') => void;
+  onMudarPlanoCorte?: (plano: PlanoCorteAnatomico) => void;
+  onMudarPosicaoCorte?: (porcentagem: number) => void;
+  onInverterCorte?: () => void;
 }
 
 export class BarraMobileThumb {
@@ -292,6 +296,27 @@ export class BarraMobileThumb {
             </div>
           </div>
 
+          <!-- 3B. Plano de Corte Transversal 3D (Dissecação) -->
+          <div class="sheet-bloco-secao">
+            <span class="sheet-secao-rotulo">Plano de Corte 3D (Dissecação)</span>
+            <div class="sheet-grade-corte" role="group" aria-label="Plano de corte anatômico">
+              <button type="button" class="btn-sheet-corte ativo" data-plano-corte="nenhum">Off</button>
+              <button type="button" class="btn-sheet-corte" data-plano-corte="axial">Axial</button>
+              <button type="button" class="btn-sheet-corte" data-plano-corte="sagital">Sagital</button>
+              <button type="button" class="btn-sheet-corte" data-plano-corte="coronal">Coronal</button>
+            </div>
+            <div class="sheet-slider-box oculta" id="sheet-slider-corte">
+              <div class="sheet-slider-topo">
+                <span>Posição do Corte</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <strong id="sheet-valor-corte">50%</strong>
+                  <button type="button" class="btn-inverter-corte" id="btn-sheet-inverter-corte">Inverter</button>
+                </div>
+              </div>
+              <input type="range" id="sheet-input-corte" min="0" max="100" value="50" step="1" class="slider-clinico" aria-label="Posição do plano de corte" />
+            </div>
+          </div>
+
           <!-- 4. Módulos Anatômicos e Fisiologia -->
           <div class="sheet-bloco-secao">
             <span class="sheet-secao-rotulo">Módulos Interativos</span>
@@ -463,6 +488,31 @@ export class BarraMobileThumb {
 
     this.btnAudienciaKids?.addEventListener('click', () => {
       this.definirModoAudiencia('kids');
+    });
+
+    // Plano de Corte Transversal 3D (Axial / Sagital / Coronal)
+    const botoesCorte = this.containerSheet.querySelectorAll<HTMLButtonElement>('.btn-sheet-corte');
+    const boxSliderCorte = this.containerSheet.querySelector<HTMLElement>('#sheet-slider-corte');
+    const inputCorte = this.containerSheet.querySelector<HTMLInputElement>('#sheet-input-corte');
+    const valorCorte = this.containerSheet.querySelector<HTMLElement>('#sheet-valor-corte');
+
+    botoesCorte.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const plano = (btn.getAttribute('data-plano-corte') || 'nenhum') as PlanoCorteAnatomico;
+        botoesCorte.forEach((b) => b.classList.toggle('ativo', b === btn));
+        boxSliderCorte?.classList.toggle('oculta', plano === 'nenhum');
+        this.callbacks.onMudarPlanoCorte?.(plano);
+      });
+    });
+
+    inputCorte?.addEventListener('input', () => {
+      const pct = parseInt(inputCorte.value, 10) || 50;
+      if (valorCorte) valorCorte.textContent = `${pct}%`;
+      this.callbacks.onMudarPosicaoCorte?.(pct);
+    });
+
+    this.containerSheet.querySelector('#btn-sheet-inverter-corte')?.addEventListener('click', () => {
+      this.callbacks.onInverterCorte?.();
     });
 
     // Suporte a gesto de arrastar para fechar (swipe down)

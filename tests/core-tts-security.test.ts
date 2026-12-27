@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 import { GerenciadorModelosNormalizados, IDS_FIGADO_BODYPARTS3D } from '../src/core/modelos';
+import { GerenciadorCorteAnatomico } from '../src/core/clipping';
 import { GerenciadorBotaoVoltar } from '../src/core/back-button';
 import { GerenciadorHistorico } from '../src/core/history';
 import { ehErroBenignoIgnoravel } from '../src/core/error-banner';
@@ -411,5 +412,32 @@ describe('Segurança, Busca, Histórico e Ergonomia Mobile', () => {
     const totalMateriaisFluxo = (modelos as any).cacheMateriaisFluxo.size;
     expect(totalMateriaisFluxo).toBeGreaterThan(0);
     expect(totalMateriaisFluxo).toBeLessThanOrEqual(12);
+  });
+
+  it('GerenciadorCorteAnatomico aplica planos Axial/Sagital/Coronal, inverte e desativa corretamente', () => {
+    const fakeRenderer = {
+      localClippingEnabled: false,
+      clippingPlanes: [] as THREE.Plane[],
+    } as unknown as THREE.WebGLRenderer;
+    const onMudanca = vi.fn();
+    const corte = new GerenciadorCorteAnatomico(fakeRenderer, onMudanca);
+
+    expect(fakeRenderer.localClippingEnabled).toBe(true);
+    expect(fakeRenderer.clippingPlanes).toHaveLength(0);
+
+    corte.definirPlano('axial');
+    expect(fakeRenderer.clippingPlanes).toHaveLength(1);
+    expect(fakeRenderer.clippingPlanes[0].normal.y).toBe(-1);
+
+    corte.alternarInversao();
+    expect(fakeRenderer.clippingPlanes[0].normal.y).toBe(1);
+
+    corte.definirPlano('sagital');
+    corte.definirPorcentagem(25);
+    expect(fakeRenderer.clippingPlanes[0].normal.x).toBe(1);
+
+    corte.desativar();
+    expect(fakeRenderer.clippingPlanes).toHaveLength(0);
+    expect(onMudanca).toHaveBeenCalled();
   });
 });
