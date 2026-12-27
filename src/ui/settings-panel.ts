@@ -412,9 +412,15 @@ export class PainelConfiguracoes {
         </button>
       </div>
 
+      <nav class="config-abas-nav" role="tablist" aria-label="Categorias de configurações">
+        <button type="button" class="btn-config-aba ativo" role="tab" aria-selected="true" data-config-aba="graficos">Gráficos</button>
+        <button type="button" class="btn-config-aba" role="tab" aria-selected="false" data-config-aba="fisiologia">Fisiologia</button>
+        <button type="button" class="btn-config-aba" role="tab" aria-selected="false" data-config-aba="app">Voz &amp; App</button>
+      </nav>
+
       <div class="config-corpo-rolavel">
         <!-- SEÇÃO 1: PERFIS GRÁFICOS -->
-        <div class="config-secao">
+        <div class="config-secao" data-aba-grupo="graficos">
           <div class="config-secao-cabecalho">
             <h3>Perfil gráfico</h3>
             <span class="config-tag-info" id="tag-preset-atual">Equilibrado</span>
@@ -452,7 +458,7 @@ export class PainelConfiguracoes {
         </div>
 
         <!-- SEÇÃO 2: QUALIDADE DE ESTUDO -->
-        <div class="config-secao">
+        <div class="config-secao" data-aba-grupo="graficos">
           <div class="config-secao-cabecalho">
             <h3>Detalhe e nitidez</h3>
           </div>
@@ -552,7 +558,7 @@ export class PainelConfiguracoes {
         </div>
 
         <!-- SEÇÃO 3: RECURSOS, FISIOLOGIA E MÓDULOS (ETAPAS 3 & 4) -->
-        <div class="config-secao">
+        <div class="config-secao aba-oculta" data-aba-grupo="fisiologia">
           <div class="config-secao-cabecalho">
             <h3>Recursos Anatômicos e Fisiologia</h3>
             <span class="config-tag-contador">Personalizável</span>
@@ -740,7 +746,7 @@ export class PainelConfiguracoes {
         </div>
 
         <!-- RODAPÉ COM REVER GUIA E RESTAURAR PADRÃO -->
-        <div class="config-rodape">
+        <div class="config-rodape" data-aba-grupo="app">
           <button type="button" class="btn-rever-tutorial" id="btn-rever-tutorial">
             ${iconeSvg('book-open', 16)}
             <span>Rever Passo a Passo do App</span>
@@ -756,7 +762,7 @@ export class PainelConfiguracoes {
         </div>
 
         <!-- SEÇÃO PÚBLICA: SOBRE / CRÉDITOS -->
-        <div class="config-secao config-secao-sobre">
+        <div class="config-secao config-secao-sobre aba-oculta" data-aba-grupo="app">
           <div class="config-secao-cabecalho">
             <h3>Sobre o Atlas Demo</h3>
           </div>
@@ -796,6 +802,24 @@ export class PainelConfiguracoes {
   }
 
   private vincularEventos(): void {
+    // Navegação limpa em 3 abas (Gráficos | Fisiologia | Voz & App)
+    const botoesAba = this.painel.querySelectorAll<HTMLButtonElement>('.btn-config-aba');
+    const secoesAba = this.painel.querySelectorAll<HTMLElement>('[data-aba-grupo]');
+    botoesAba.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const alvo = btn.getAttribute('data-config-aba') || 'graficos';
+        botoesAba.forEach((b) => {
+          const ativa = b === btn;
+          b.classList.toggle('ativo', ativa);
+          b.setAttribute('aria-selected', String(ativa));
+        });
+        secoesAba.forEach((sec) => {
+          const grupo = sec.getAttribute('data-aba-grupo');
+          sec.classList.toggle('aba-oculta', grupo !== alvo);
+        });
+      });
+    });
+
     const handle = this.painel.querySelector('.config-drag-handle') as HTMLElement | null;
     if (handle) {
       let inicioY = 0;

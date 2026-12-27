@@ -564,6 +564,9 @@ export class GavetaLateralAnatomica {
     this.container.classList.remove('oculta');
     this.container.classList.toggle('gaveta-parcial', altura === 'parcial');
     this.container.classList.toggle('gaveta-cheio', altura === 'cheio');
+    if (typeof document !== 'undefined') {
+      document.body.classList.add('gaveta-mobile-aberta');
+    }
 
     requestAnimationFrame(() => {
       if (this.alturaAtual !== 'fechado') {
@@ -645,6 +648,9 @@ export class GavetaLateralAnatomica {
     this.alturaAtual = 'fechado';
     this.container.classList.remove('gaveta-aberta', 'gaveta-parcial', 'gaveta-cheio');
     this.container.classList.add('oculta');
+    if (typeof document !== 'undefined') {
+      document.body.classList.remove('gaveta-mobile-aberta');
+    }
     this.config.onMudancaAltura?.('fechado');
   }
 

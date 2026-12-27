@@ -1,0 +1,262 @@
+/* ==========================================================================
+   src/styles/studio-v4.css
+   Redesign Studio v4.0 — 90% Anatomia, 10% Interface (Mobile-First APK + Desktop)
+   Paleta Editorial Ônix (#0d0f13 / #15181e) + Marfim (#f4f2ee) + Terracota (#d97757)
+   Motion GPU-only (transform + opacity) com respeito a prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+  --studio-bg: #0d0f13;
+  --studio-surface: rgba(21, 24, 30, 0.90);
+  --studio-surface-solid: #15181e;
+  --studio-surface-elevated: #1c2028;
+  --studio-border: rgba(244, 242, 238, 0.10);
+  --studio-border-strong: rgba(244, 242, 238, 0.18);
+  --studio-accent: #d97757;
+  --studio-accent-soft: rgba(217, 119, 87, 0.16);
+  --studio-text: #f4f2ee;
+  --studio-muted: #a6a29a;
+  --studio-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --studio-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* --- 1. MICRO-INTERAÇÕES TÁTEIS E TABULAR NUMS --- */
+button,
+[role="button"] {
+  transition:
+    transform 120ms var(--studio-ease-out),
+    background-color 180ms var(--studio-ease-out),
+    border-color 180ms var(--studio-ease-out),
+    color 180ms var(--studio-ease-out),
+    opacity 180ms var(--studio-ease-out) !important;
+}
+
+button:active:not(:disabled),
+[role="button"]:active {
+  transform: scale(0.96);
+}
+
+.config-valor-slider,
+.config-versao-numero,
+.quiz-3d-placar,
+.contador-fps-flutuante,
+#sheet-valor-corte,
+#sheet-valor-opacidade,
+#gaveta-opacidade-valor {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- 2. DESKTOP STUDIO: DOCK FLUTUANTE ELEGANTE (FIM DA BARRA GIGANTE DE 130PX) --- */
+@media (min-width: 769px) {
+  .barra-ferramentas {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 16px !important;
+    transform: translateX(-50%) !important;
+    width: auto !important;
+    max-width: min(92vw, 760px) !important;
+    height: auto !important;
+    min-height: 62px !important;
+    padding: 8px 10px !important;
+    border-radius: 18px !important;
+    background: var(--studio-surface) !important;
+    backdrop-filter: blur(18px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+    border: 1px solid var(--studio-border) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52) !important;
+    gap: 8px !important;
+  }
+
+  .barra-ferramentas.oculta {
+    transform: translate(-50%, 140%) !important;
+    opacity: 0 !important;
+  }
+
+  .coluna-lateral-toolbar {
+    width: 68px !important;
+  }
+
+  .coluna-lateral-toolbar .btn-alto,
+  .btn-ferramenta {
+    background: rgba(244, 242, 238, 0.04) !important;
+    border: 1px solid rgba(244, 242, 238, 0.08) !important;
+    border-radius: 11px !important;
+    min-height: 44px !important;
+  }
+
+  .coluna-lateral-toolbar .btn-alto:hover,
+  .btn-ferramenta:not(:disabled):hover {
+    background: rgba(244, 242, 238, 0.09) !important;
+    border-color: var(--studio-border-strong) !important;
+  }
+
+  .btn-ferramenta.ativo,
+  .coluna-lateral-toolbar .btn-alto.ativo {
+    background: var(--studio-accent-soft) !important;
+    border-color: var(--studio-accent) !important;
+    color: var(--studio-text) !important;
+  }
+
+  /* Barra de visões à direita em pílula vertical translúcida */
+  .barra-visoes {
+    background: var(--studio-surface) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--studio-border) !important;
+    border-radius: 16px !important;
+    padding: 6px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44) !important;
+  }
+
+  .btn-vista {
+    border-radius: 10px !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--studio-muted) !important;
+  }
+
+  .btn-vista:hover {
+    background: rgba(244, 242, 238, 0.08) !important;
+    color: var(--studio-text) !important;
+  }
+
+  .btn-vista.ativo {
+    background: var(--studio-accent-soft) !important;
+    border-color: var(--studio-accent) !important;
+    color: var(--studio-text) !important;
+  }
+}
+
+/* --- 3. MOBILE-FIRST APK: DOCK FLUTUANTE POLEGAR + ZERO DUPLICAÇÃO NO TOPO --- */
+@media (max-width: 768px) {
+  /* Elimina duplicação: no mobile a ficha parcial embaixo já exibe o nome + sistema + áudio */
+  body.gaveta-mobile-aberta #card-selecao {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(-10px) !important;
+  }
+
+  .barra-mobile-thumb {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    height: 62px !important;
+    padding: 4px 6px !important;
+    border-radius: 20px !important;
+    background: var(--studio-surface) !important;
+    backdrop-filter: blur(18px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+    border: 1px solid var(--studio-border) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  .btn-thumb-acao {
+    border-radius: 14px !important;
+    color: var(--studio-muted) !important;
+  }
+
+  .btn-thumb-acao.ativo {
+    color: var(--studio-text) !important;
+  }
+
+  .btn-thumb-acao.ativo .thumb-icone-wrap {
+    background: var(--studio-accent-soft) !important;
+    color: #e8956f !important;
+    border-radius: 10px !important;
+  }
+
+  /* Gaveta parcial flutua como cartão elegante acima do dock polegar */
+  .gaveta-lateral.gaveta-parcial {
+    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 70px) !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    border-radius: 18px !important;
+    border: 1px solid var(--studio-border) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58) !important;
+  }
+
+  .gaveta-lateral.gaveta-parcial .gaveta-conteudo {
+    border-radius: 18px !important;
+  }
+}
+
+/* --- 4. CONFIGURAÇÕES EM 3 ABAS LIMPAS (GRÁFICOS | FISIOLOGIA | VOZ & APP) --- */
+.config-abas-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 16px;
+  background: #14171d;
+  border-bottom: 1px solid var(--studio-border);
+  flex-shrink: 0;
+}
+
+.btn-config-aba {
+  min-height: 40px !important;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(244, 242, 238, 0.04);
+  color: var(--studio-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-config-aba.ativo {
+  background: var(--studio-accent-soft);
+  border-color: var(--studio-accent);
+  color: var(--studio-text);
+}
+
+.config-painel-sheet .config-secao.aba-oculta {
+  display: none !important;
+}
+
+/* --- 5. COREOGRAFIA MOTION 60 FPS (SHEETS, MODAIS E LISTAS) --- */
+@keyframes studioSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes studioFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.config-modal-overlay:not(.oculta) .config-painel-sheet,
+.modal-caderno-estudos:not(.oculta) .caderno-sheet,
+.modal-busca:not(.oculta) .busca-painel,
+.hud-quiz-3d:not(.oculta) {
+  animation: studioSheetIn 260ms var(--studio-ease-out) both;
+}
+
+.config-modal-overlay:not(.oculta) .config-backdrop,
+.modal-caderno-estudos:not(.oculta) .caderno-backdrop {
+  animation: studioFadeIn 200ms ease-out both;
+}
+
+.card-selecao:not(.oculta) {
+  animation: studioSheetIn 220ms var(--studio-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .config-painel-sheet,
+  .caderno-sheet,
+  .busca-painel,
+  .hud-quiz-3d,
+  .card-selecao {
+    animation: none !important;
+  }
+}

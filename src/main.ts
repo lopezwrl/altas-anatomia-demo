@@ -2190,7 +2190,9 @@ async function iniciarAtlas(): Promise<void> {
     });
 
     cena.solicitarRender(15);
-    camera.focarCorpoInteiro(0.1);
+    // Reveal cinematográfico suave na entrada (afasta levemente e aproxima com easing orgânico)
+    camera.camera.position.set(0, 0.82, 3.05);
+    camera.focarCorpoInteiro(0.75);
     filtroSistemas.sincronizar(obterEstadoCamadas());
 
   } catch (erroCarregamento) {
