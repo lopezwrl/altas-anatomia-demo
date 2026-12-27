@@ -10370,6 +10370,30 @@ body,
     height: 44px !important;
   }
 
+  .btn-conteudo-3d {
+    top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    left: 68px !important;
+    height: 44px !important;
+    min-width: 112px !important;
+    max-width: 124px !important;
+    width: auto !important;
+  }
+
+  .card-selecao {
+    top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    left: 204px !important;
+    right: 96px !important;
+    width: auto !important;
+    max-width: 520px !important;
+    transform: none !important;
+  }
+
+  .contador-fps-flutuante {
+    top: calc(env(safe-area-inset-top, 0px) + 14px) !important;
+    right: 84px !important;
+    left: auto !important;
+  }
+
   .btn-busca {
     top: calc(env(safe-area-inset-top, 0px) + 68px) !important;
     left: 12px !important;
@@ -10409,6 +10433,16 @@ body,
   .modo-canhoto .btn-articulacao-topo {
     left: auto !important;
     right: 12px !important;
+  }
+
+  .modo-canhoto .btn-conteudo-3d {
+    left: auto !important;
+    right: 68px !important;
+  }
+
+  .modo-canhoto .card-selecao {
+    left: 96px !important;
+    right: 204px !important;
   }
 }
 
@@ -10551,4 +10585,212 @@ body,
 
 .loader-minimal-contador {
   display: none;
+}
+
+/* ==========================================================================
+   IDENTIDADE EDITORIAL ANATÔMICA (ANTI-AI CLEANUP)
+   Ônix fosco (#0e1014 / #15181e) + Marfim (#f4f2ee) + Terracota (#d97757)
+   Zero neon ciano, zero glow artificial, serifa clássica nos títulos.
+   ========================================================================== */
+
+:root {
+  --cor-fundo-app: #0e1014;
+  --cor-texto-claro: #f4f2ee;
+  --cor-laranja-destaque: #d97757;
+  --cor-laranja-ativo-barra: #b85d40;
+  --cor-peca-selecionada: #e8956f;
+  --cor-superficie-elevada: #15181e;
+  --cor-superficie-controle: #1c2028;
+  --cor-borda-interface: rgba(244, 242, 238, 0.11);
+  --cor-borda-destaque-suave: rgba(217, 119, 87, 0.36);
+  --cor-destaque-suave: rgba(217, 119, 87, 0.14);
+}
+
+html, body {
+  background: #0e1014 !important;
+  color: #f4f2ee;
+}
+
+.tela-carregamento-minimal {
+  background: #0e1014 !important;
+}
+
+.loader-minimal-card {
+  width: min(88vw, 360px) !important;
+  gap: 24px !important;
+  padding: 28px 24px;
+  border: 1px solid rgba(244, 242, 238, 0.10);
+  border-radius: 16px;
+  background: #14171d;
+}
+
+.loader-editorial-selo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loader-editorial-monograma {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(217, 119, 87, 0.45);
+  background: rgba(217, 119, 87, 0.12);
+  color: #f4f2ee;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-editorial-edicao {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #a6a29a;
+}
+
+.loader-minimal-nome {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #f4f2ee !important;
+  line-height: 1.1;
+}
+
+.loader-minimal-sub {
+  margin: 6px 0 0;
+  font-size: 13px !important;
+  color: #a6a29a !important;
+  line-height: 1.45;
+}
+
+.loader-minimal-trilho {
+  height: 2px !important;
+  background: rgba(244, 242, 238, 0.12) !important;
+}
+
+.loader-minimal-barra {
+  background: #d97757 !important;
+}
+
+.btn-logo-app {
+  background: #15181e !important;
+  border: 1px solid rgba(244, 242, 238, 0.14) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+.logo-letra-n {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  color: #f4f2ee !important;
+  text-shadow: none !important;
+}
+
+.btn-conteudo-3d {
+  background: #15181e !important;
+  border: 1px solid rgba(244, 242, 238, 0.18) !important;
+  color: #f4f2ee !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.btn-conteudo-3d:hover {
+  border-color: rgba(217, 119, 87, 0.55) !important;
+  background: #1c2028 !important;
+}
+
+.btn-controle-flutuante {
+  background: #15181e !important;
+  border: 1px solid rgba(244, 242, 238, 0.13) !important;
+  color: #e6e3dc !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+.btn-controle-flutuante.ativo {
+  background: #d97757 !important;
+  border-color: #d97757 !important;
+  color: #14100e !important;
+  box-shadow: none !important;
+}
+
+.card-selecao {
+  background: #15181e !important;
+  border: 1px solid rgba(244, 242, 238, 0.12) !important;
+  border-left: 3px solid #d97757 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42) !important;
+}
+
+.card-titulo,
+.gaveta-nome-pt {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  color: #f4f2ee !important;
+  letter-spacing: -0.01em !important;
+}
+
+.card-badge-sistema {
+  background: rgba(217, 119, 87, 0.14) !important;
+  color: #e8956f !important;
+  border: 1px solid rgba(217, 119, 87, 0.32) !important;
+}
+
+.btn-card-ficha {
+  background: rgba(244, 242, 238, 0.07) !important;
+  border: 1px solid rgba(244, 242, 238, 0.16) !important;
+  color: #f4f2ee !important;
+}
+
+.config-painel-sheet,
+.caderno-sheet,
+.gaveta-conteudo,
+.barra-ferramentas,
+.barra-mobile-thumb {
+  background: #12151b !important;
+  border-color: rgba(244, 242, 238, 0.11) !important;
+}
+
+.config-header {
+  background: #161a21 !important;
+  border-bottom-color: rgba(244, 242, 238, 0.10) !important;
+}
+
+.config-secao {
+  background: #181c24 !important;
+  border-color: rgba(244, 242, 238, 0.10) !important;
+}
+
+.config-tag-info,
+.config-tag-contador,
+.quiz-3d-tag {
+  background: rgba(217, 119, 87, 0.14) !important;
+  color: #e8956f !important;
+  border-color: rgba(217, 119, 87, 0.32) !important;
+}
+
+.pill-preset.ativo,
+.btn-opcao-voz.ativo,
+.btn-sheet-corte.ativo,
+.btn-aplicar-recomendado {
+  background: rgba(217, 119, 87, 0.18) !important;
+  border-color: #d97757 !important;
+  color: #f4f2ee !important;
+  box-shadow: none !important;
+}
+
+.switch-toggle input:checked + .switch-slider {
+  background-color: #d97757 !important;
+  border-color: #d97757 !important;
+}
+
+.config-slider-bpm {
+  accent-color: #d97757 !important;
+}
+
+.hud-quiz-3d {
+  background: #15181e !important;
+  border-color: rgba(217, 119, 87, 0.38) !important;
 }

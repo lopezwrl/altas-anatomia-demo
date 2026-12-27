@@ -94,9 +94,9 @@ export class GerenciadorCena {
     this.onFpsMedido = config.onFpsMedido;
     this.relogio = new THREE.Clock();
 
-    // 1. Criar cena 3D com fundo escuro em degradê cirúrgico
+    // 1. Criar cena 3D com fundo grafite ônix de museu anatômico (destaca ossos marfim e tecidos)
     this.cena = new THREE.Scene();
-    this.cena.background = new THREE.Color(0x071522);
+    this.cena.background = new THREE.Color(0x0e1014);
 
     // 2. Criar e configurar o renderizador WebGL
     this.renderizador = new THREE.WebGLRenderer({
@@ -105,7 +105,7 @@ export class GerenciadorCena {
       preserveDrawingBuffer: false,
       alpha: false,
     });
-    this.renderizador.setClearColor(0x071522, 1);
+    this.renderizador.setClearColor(0x0e1014, 1);
 
     const dprMax = ehDispositivoMovel ? 1.35 : 1.5;
     this.renderizador.setPixelRatio(Math.min(window.devicePixelRatio, dprMax));

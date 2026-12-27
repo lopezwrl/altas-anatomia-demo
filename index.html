@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="theme-color" content="#071522">
+  <meta name="theme-color" content="#0e1014">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' blob: data:;" />
   <meta name="description" content="Atlas Demo - Atlas de anatomia humana 3D interativo open source." />
   <title>Atlas Demo 3D</title>
@@ -47,15 +47,17 @@
     <span>1 dedo gira • Pinça aproxima • Toque para selecionar</span>
   </div>
 
-  <!-- Tela de carregamento inicial minimalista (padrão clínico, sem elementos genéricos) -->
+  <!-- Tela de entrada editorial anatômica (ônix + marfim + terracota, sem clichês neon) -->
   <div id="tela-carregamento" class="tela-carregamento tela-carregamento-minimal" role="status" aria-live="polite">
     <div class="loader-minimal-card">
-      <div class="loader-minimal-marca">
-        <img class="loader-marca" src="./assets/icons/icon-192.png" alt="" width="40" height="40" />
-        <div class="loader-minimal-titulos">
-          <h1 class="loader-minimal-nome">Atlas Demo</h1>
-          <span class="loader-minimal-sub">Atlas Anatômico 3D</span>
-        </div>
+      <div class="loader-editorial-selo">
+        <span class="loader-editorial-monograma" aria-hidden="true">A</span>
+        <span class="loader-editorial-edicao">ATLAS DE ANATOMIA HUMANA • 3D</span>
+      </div>
+
+      <div class="loader-minimal-titulos">
+        <h1 class="loader-minimal-nome">Atlas Demo</h1>
+        <p class="loader-minimal-sub">Nomenclatura oficial SBA / FMA em modelos anatômicos reais.</p>
       </div>
 
       <div class="loader-minimal-progresso">
@@ -63,7 +65,7 @@
           <div id="barra-progresso-indicador" class="loader-minimal-barra"></div>
         </div>
         <div class="loader-minimal-meta">
-          <span id="carregamento-status-texto" class="loader-status">Carregando estrutura 3D...</span>
+          <span id="carregamento-status-texto" class="loader-status">Preparando estrutura 3D...</span>
           <span id="progresso-texto" class="loader-porcentagem">0%</span>
         </div>
         <span id="loader-contador-texto" class="loader-minimal-contador">0 de 2</span>

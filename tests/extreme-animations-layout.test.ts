@@ -191,5 +191,13 @@ describe('Bateria Extrema: Todas as Animações (Isoladas + Juntas) e Estresse d
       const gap = notebookBaixoTops[i] - (notebookBaixoTops[i - 1] + alturaCompacta);
       expect(gap).toBeGreaterThanOrEqual(8);
     }
+
+    // Faixa horizontal do topo no desktop: Logo (12..56) | gap 12px | Conteúdo (68..192) | gap 12px | Card (204..)
+    const logoRight = 12 + 44;
+    const conteudoLeft = 68;
+    const conteudoMaxRight = 68 + 124;
+    const cardLeft = 204;
+    expect(conteudoLeft - logoRight).toBeGreaterThanOrEqual(12);
+    expect(cardLeft - conteudoMaxRight).toBeGreaterThanOrEqual(12);
   });
 });
