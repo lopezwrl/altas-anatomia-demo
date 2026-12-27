@@ -47,10 +47,29 @@ export class GerenciadorCena {
   private quadrosRestantesParaDescanso: number = 15;
   private emSegundoPlano: boolean = false;
   private escalaResolucao: number = ehDispositivoMovel ? 1.25 : 1.25;
-  // Reduz a escala efetiva sem alterar a preferência persistida do usuário.
+  // Reduz a escala efetiva apenas se o usuário ativar o ajuste automático opcional (desligado por padrão para preservar nitidez)
+  private ajusteAutomaticoResolucao = false;
   private fatorResolucaoAdaptativa = 1;
   private fatorResolucaoInteracao = 1;
   private timerRestaurarDrs: ReturnType<typeof setTimeout> | null = null;
+
+  public definirAjusteAutomaticoResolucao(ativo: boolean): void {
+    this.ajusteAutomaticoResolucao = Boolean(ativo);
+    if (!this.ajusteAutomaticoResolucao) {
+      this.fatorResolucaoAdaptativa = 1;
+      this.fatorResolucaoInteracao = 1;
+      if (this.timerRestaurarDrs !== null) {
+        clearTimeout(this.timerRestaurarDrs);
+        this.timerRestaurarDrs = null;
+      }
+      this.aplicarDprResolucao();
+      this.solicitarRender(10);
+    }
+  }
+
+  public estaAjusteAutomaticoResolucaoAtivo(): boolean {
+    return this.ajusteAutomaticoResolucao;
+  }
   private avisouReducaoResolucao = false;
   private quadrosFps = 0;
   private tempoAcumuladoFps = 0;
@@ -307,36 +326,38 @@ export class GerenciadorCena {
     const dentroDaJanelaInicial = performance.now() - this.inicioMonitoramentoMs < 3500;
 
     if (janelaCompleta) {
-      const fatorMinimo = Math.min(1, 0.5 / this.escalaResolucao);
-      if (
-        fps < 28 &&
-        (this.qualidadeAtual !== 'baixa' || this.fatorResolucaoAdaptativa > fatorMinimo)
-      ) {
-        this.janelasAbaixo30++;
-        if (this.janelasAbaixo30 >= 2) {
-          if (this.fatorResolucaoAdaptativa > fatorMinimo) {
-            this.fatorResolucaoAdaptativa = Math.max(
-              fatorMinimo,
-              Math.round(this.fatorResolucaoAdaptativa * 750) / 1000
-            );
-            this.aplicarDprResolucao();
-            this.solicitarRender(15);
-            if (!this.avisouReducaoResolucao) {
-              this.avisouReducaoResolucao = true;
-              this.onResolucaoAutoAjustada?.(
-                this.escalaResolucao * this.fatorResolucaoAdaptativa,
-                fps
+      if (this.ajusteAutomaticoResolucao) {
+        const fatorMinimo = Math.min(1, 0.5 / this.escalaResolucao);
+        if (
+          fps < 28 &&
+          (this.qualidadeAtual !== 'baixa' || this.fatorResolucaoAdaptativa > fatorMinimo)
+        ) {
+          this.janelasAbaixo30++;
+          if (this.janelasAbaixo30 >= 2) {
+            if (this.fatorResolucaoAdaptativa > fatorMinimo) {
+              this.fatorResolucaoAdaptativa = Math.max(
+                fatorMinimo,
+                Math.round(this.fatorResolucaoAdaptativa * 750) / 1000
               );
+              this.aplicarDprResolucao();
+              this.solicitarRender(15);
+              if (!this.avisouReducaoResolucao) {
+                this.avisouReducaoResolucao = true;
+                this.onResolucaoAutoAjustada?.(
+                  this.escalaResolucao * this.fatorResolucaoAdaptativa,
+                  fps
+                );
+              }
+            } else if (this.qualidadeAtual !== 'baixa') {
+              const nova: NivelQualidadeRender = this.qualidadeAtual === 'alta' ? 'media' : 'baixa';
+              this.definirQualidade(nova, true);
+              this.onQualidadeAutoAjustada?.(nova, fps);
             }
-          } else if (this.qualidadeAtual !== 'baixa') {
-            const nova: NivelQualidadeRender = this.qualidadeAtual === 'alta' ? 'media' : 'baixa';
-            this.definirQualidade(nova, true);
-            this.onQualidadeAutoAjustada?.(nova, fps);
+            this.janelasAbaixo30 = 0;
           }
+        } else {
           this.janelasAbaixo30 = 0;
         }
-      } else {
-        this.janelasAbaixo30 = 0;
       }
 
       if (!this.medicaoInicialConcluida && dentroDaJanelaInicial) {
@@ -414,7 +435,7 @@ export class GerenciadorCena {
    * para manter 60 FPS lisos e restaura nitidez total 120ms após soltar o dedo.
    */
   public definirInteracaoAtiva(ativa: boolean): void {
-    if (!ehDispositivoMovel) return;
+    if (!ehDispositivoMovel || !this.ajusteAutomaticoResolucao) return;
     if (this.timerRestaurarDrs !== null) {
       clearTimeout(this.timerRestaurarDrs);
       this.timerRestaurarDrs = null;

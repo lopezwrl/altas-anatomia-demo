@@ -18,6 +18,7 @@ export interface ConfiguracoesAppV2 {
   qualidadeShaders: 'simples' | 'detalhada';
   qualidadeGeometria: 'completa' | 'otimizada';
   mostrarContadorFps: boolean;
+  ajusteAutomaticoResolucao: boolean;
 
   // Recursos / Chaves Liga-Desliga com Impacto (Etapa 4)
   batimentoCardiaco: boolean;
@@ -133,6 +134,7 @@ export function gerarConfiguracaoPadrao(preset?: PresetQualidade): Configuracoes
       qualidadeShaders: 'simples',
       qualidadeGeometria: 'otimizada',
       mostrarContadorFps: false,
+      ajusteAutomaticoResolucao: false,
       batimentoCardiaco: false,
       frequenciaCardiacaBpm: 72,
       respiracaoPulmoes: false,
@@ -158,6 +160,7 @@ export function gerarConfiguracaoPadrao(preset?: PresetQualidade): Configuracoes
       qualidadeShaders: 'detalhada',
       qualidadeGeometria: 'completa',
       mostrarContadorFps: false,
+      ajusteAutomaticoResolucao: false,
       batimentoCardiaco: !ehMobile,
       frequenciaCardiacaBpm: 72,
       respiracaoPulmoes: !ehMobile,
@@ -183,6 +186,7 @@ export function gerarConfiguracaoPadrao(preset?: PresetQualidade): Configuracoes
     qualidadeShaders: 'detalhada',
     qualidadeGeometria: 'completa',
     mostrarContadorFps: false,
+    ajusteAutomaticoResolucao: false,
     batimentoCardiaco: false,
     frequenciaCardiacaBpm: 72,
     respiracaoPulmoes: false,
@@ -253,6 +257,10 @@ export function sanitizarConfiguracoes(raw: unknown): ConfiguracoesAppV2 {
       typeof parsed.mostrarContadorFps === 'boolean'
         ? parsed.mostrarContadorFps
         : base.mostrarContadorFps,
+    ajusteAutomaticoResolucao:
+      typeof parsed.ajusteAutomaticoResolucao === 'boolean'
+        ? parsed.ajusteAutomaticoResolucao
+        : false,
     batimentoCardiaco:
       typeof parsed.batimentoCardiaco === 'boolean'
         ? parsed.batimentoCardiaco
@@ -525,6 +533,17 @@ export class PainelConfiguracoes {
                 </div>
                 <label class="switch-toggle">
                   <input type="checkbox" id="check-mostrar-fps" />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+
+              <div class="config-linha-switch">
+                <div class="config-linha-texto">
+                  <span class="config-titulo-item">Ajuste Automático de Nitidez (Opcional)</span>
+                  <span class="config-subtitulo-item">Desligado por padrão para manter o 3D sempre nítido. Ative apenas se quiser redução automática em quedas de FPS.</span>
+                </div>
+                <label class="switch-toggle">
+                  <input type="checkbox" id="check-ajuste-auto-res" />
                   <span class="switch-slider"></span>
                 </label>
               </div>
@@ -900,6 +919,18 @@ export class PainelConfiguracoes {
       this.callbacks.onMudarConfiguracao('mostrarContadorFps', checkFps.checked, this.config);
     });
 
+    // Ajuste Automático de Nitidez (Opcional - desligado por padrão)
+    const checkAutoRes = this.painel.querySelector<HTMLInputElement>('#check-ajuste-auto-res');
+    checkAutoRes?.addEventListener('change', () => {
+      this.config.ajusteAutomaticoResolucao = checkAutoRes.checked;
+      salvarConfiguracoes(this.config);
+      this.callbacks.onMudarConfiguracao(
+        'ajusteAutomaticoResolucao',
+        checkAutoRes.checked,
+        this.config
+      );
+    });
+
     // Rever Tutorial Passo a Passo
     this.painel.querySelector('#btn-rever-tutorial')?.addEventListener('click', () => {
       this.fechar();
@@ -1116,9 +1147,11 @@ export class PainelConfiguracoes {
       b.classList.toggle('ativo', qualidade === this.config.qualidadeGeometria);
     });
 
-    // FPS Counter
+    // FPS Counter & Ajuste Automático de Nitidez
     const checkFps = this.painel.querySelector<HTMLInputElement>('#check-mostrar-fps');
     if (checkFps) checkFps.checked = this.config.mostrarContadorFps;
+    const checkAutoRes = this.painel.querySelector<HTMLInputElement>('#check-ajuste-auto-res');
+    if (checkAutoRes) checkAutoRes.checked = Boolean(this.config.ajusteAutomaticoResolucao);
 
     // BPM Slider (exibe apenas quando Batimento Cardíaco estiver ativo)
     const containerBpm = this.painel.querySelector<HTMLElement>('#container-config-bpm');

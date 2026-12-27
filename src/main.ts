@@ -492,6 +492,9 @@ async function iniciarAtlas(): Promise<void> {
           badgeFpsFlutuante.classList.add('oculta');
         }
         break;
+      case 'ajusteAutomaticoResolucao':
+        cena.definirAjusteAutomaticoResolucao(Boolean(valor));
+        break;
       case 'batimentoCardiaco':
         await alternarBatimentoGlobal(Boolean(valor));
         break;
@@ -551,6 +554,7 @@ async function iniciarAtlas(): Promise<void> {
 
     cena.definirLimiteFps(config.limiteFps);
     cena.definirEscalaResolucao(config.escalaResolucao);
+    cena.definirAjusteAutomaticoResolucao(Boolean(config.ajusteAutomaticoResolucao));
     await aplicarQualidadeVisual(config.qualidadeGeometria, config.qualidadeShaders === 'simples');
 
     document.body.classList.toggle('modo-canhoto', Boolean(config.modoCanhoto));
@@ -2130,24 +2134,22 @@ async function iniciarAtlas(): Promise<void> {
 
     definirProgresso(100, 'Atlas anatômico pronto.', 2, 2);
 
-    // Só agora esconde suavemente a tela de carregamento com o corpo 100% pronto!
-    setTimeout(() => {
-      if (telaCarregamento) {
-        telaCarregamento.style.transition = 'opacity 0.4s ease';
-        telaCarregamento.style.opacity = '0';
-        setTimeout(() => {
-          telaCarregamento.classList.add('oculta');
-          cena.solicitarRender(60);
+    // Fade rápido (220ms) assim que o corpo 3D está pronto na GPU
+    if (telaCarregamento) {
+      telaCarregamento.style.transition = 'opacity 0.22s ease';
+      telaCarregamento.style.opacity = '0';
+      setTimeout(() => {
+        telaCarregamento.classList.add('oculta');
+        cena.solicitarRender(60);
 
-          // Exibe Guia Passo a Passo no primeiro acesso do usuário
-          if (GuiaPassoAPasso.deveExibir()) {
-            setTimeout(() => {
-              tutorialOnboarding.abrir();
-            }, 450);
-          }
-        }, 450);
-      }
-    }, 250);
+        // Exibe Guia Passo a Passo no primeiro acesso do usuário
+        if (GuiaPassoAPasso.deveExibir()) {
+          setTimeout(() => {
+            tutorialOnboarding.abrir();
+          }, 300);
+        }
+      }, 220);
+    }
 
     const fecharDicaGestos = () => {
       if (dicaGestos && !dicaGestos.classList.contains('oculta')) {

@@ -10357,3 +10357,198 @@ body,
   color: #cbd5e1;
   cursor: pointer;
 }
+
+/* ==========================================================================
+   GARANTIA ZERO SOBREPOSIÇÃO DE BOTÕES FLUTUANTES (DESKTOP + MOBILE)
+   Cada botão tem 44px de altura + 12px de espaço livre (passo exato de 56px)
+   ========================================================================== */
+@media (min-width: 769px) {
+  .btn-logo-app {
+    top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    left: 12px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .btn-busca {
+    top: calc(env(safe-area-inset-top, 0px) + 68px) !important;
+    left: 12px !important;
+  }
+
+  .btn-filtro {
+    top: calc(env(safe-area-inset-top, 0px) + 124px) !important;
+    left: 12px !important;
+  }
+
+  .btn-previa-360 {
+    top: calc(env(safe-area-inset-top, 0px) + 180px) !important;
+    left: 12px !important;
+  }
+
+  .btn-batimento-cardiaco {
+    top: calc(env(safe-area-inset-top, 0px) + 236px) !important;
+    left: 12px !important;
+  }
+
+  .btn-fluxo-sanguineo {
+    top: calc(env(safe-area-inset-top, 0px) + 292px) !important;
+    left: 12px !important;
+  }
+
+  .btn-articulacao-topo {
+    top: calc(env(safe-area-inset-top, 0px) + 348px) !important;
+    left: 12px !important;
+  }
+
+  .modo-canhoto .btn-logo-app,
+  .modo-canhoto .btn-busca,
+  .modo-canhoto .btn-filtro,
+  .modo-canhoto .btn-previa-360,
+  .modo-canhoto .btn-batimento-cardiaco,
+  .modo-canhoto .btn-fluxo-sanguineo,
+  .modo-canhoto .btn-articulacao-topo {
+    left: auto !important;
+    right: 12px !important;
+  }
+}
+
+@media (min-width: 769px) and (max-height: 620px) {
+  .btn-logo-app,
+  .btn-busca,
+  .btn-filtro,
+  .btn-previa-360,
+  .btn-batimento-cardiaco,
+  .btn-fluxo-sanguineo,
+  .btn-articulacao-topo {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+
+  .btn-logo-app { top: calc(env(safe-area-inset-top, 0px) + 8px) !important; }
+  .btn-busca { top: calc(env(safe-area-inset-top, 0px) + 56px) !important; }
+  .btn-filtro { top: calc(env(safe-area-inset-top, 0px) + 104px) !important; }
+  .btn-previa-360 { top: calc(env(safe-area-inset-top, 0px) + 152px) !important; }
+  .btn-batimento-cardiaco { top: calc(env(safe-area-inset-top, 0px) + 200px) !important; }
+  .btn-fluxo-sanguineo { top: calc(env(safe-area-inset-top, 0px) + 248px) !important; }
+  .btn-articulacao-topo { top: calc(env(safe-area-inset-top, 0px) + 296px) !important; }
+}
+
+@media (max-width: 768px) {
+  .btn-logo-app {
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    left: max(env(safe-area-inset-left, 0px), 10px) !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+
+  .card-selecao {
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    left: 60px !important;
+    right: 10px !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .barra-visoes {
+    top: calc(env(safe-area-inset-top, 0px) + 74px) !important;
+    right: max(env(safe-area-inset-right, 0px), 10px) !important;
+    gap: 8px !important;
+  }
+
+  .popup-proximidade {
+    bottom: calc(var(--altura-thumb-bar, 68px) + env(safe-area-inset-bottom, 0px) + 162px) !important;
+    z-index: 98 !important;
+  }
+
+  .mobile-floating-undo {
+    bottom: calc(var(--altura-thumb-bar, 68px) + env(safe-area-inset-bottom, 0px) + 12px) !important;
+    z-index: 95 !important;
+  }
+}
+
+/* Splash Screen Minimalista Cirúrgica (zero clichês de IA, fade rápido) */
+.tela-carregamento-minimal {
+  background: #07111a !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+}
+
+.loader-minimal-card {
+  width: min(88vw, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loader-minimal-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.loader-minimal-marca .loader-marca {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.loader-minimal-titulos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.loader-minimal-nome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.loader-minimal-sub {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.loader-minimal-progresso {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loader-minimal-trilho {
+  width: 100%;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loader-minimal-barra {
+  width: 0%;
+  height: 100%;
+  background: #22d3ee;
+  border-radius: 999px;
+  transition: width 160ms ease-out;
+}
+
+.loader-minimal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.loader-minimal-contador {
+  display: none;
+}
