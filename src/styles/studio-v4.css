@@ -1366,24 +1366,47 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     text-align: left !important;
   }
 
-  /* Sheet "Mais" no mobile: adeus grade de 7 colunas esmagadas! */
+  /* Sheet "Mais" no mobile: adeus grade de 7 colunas esmagadas e textos desalinhados! */
+  .sheet-mais-cabecalho,
   .sheet-mais-header {
     display: grid !important;
-    grid-template-columns: 36px minmax(0, 1fr) 36px !important;
+    grid-template-columns: 42px minmax(0, 1fr) 42px !important;
     align-items: center !important;
     text-align: center !important;
-    padding: 12px 14px !important;
+    padding: 10px 14px 12px !important;
+    gap: 8px !important;
   }
 
-  .sheet-mais-header h3,
-  .sheet-mais-header .sheet-mais-titulo {
+  .sheet-mais-titulo-bloco {
     grid-column: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
     text-align: center !important;
-    font-size: 15px !important;
-    font-weight: 700 !important;
-    margin: 0 !important;
+    gap: 2px !important;
   }
 
+  .sheet-mais-titulo,
+  .sheet-mais-subtitulo,
+  .sheet-mais-header h3 {
+    text-align: center !important;
+    margin: 0 !important;
+    letter-spacing: normal !important;
+  }
+
+  .sheet-mais-titulo {
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+
+  .sheet-mais-subtitulo {
+    font-size: 12px !important;
+    color: var(--studio-muted) !important;
+    line-height: 1.25 !important;
+  }
+
+  .sheet-mais-cabecalho .btn-sheet-fechar,
   .sheet-mais-header .btn-sheet-fechar {
     grid-column: 3 !important;
     justify-self: end !important;
@@ -1416,26 +1439,92 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     justify-content: center !important;
   }
 
+  #btn-sheet-redefinir {
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    min-height: 44px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+  }
+
+  .sheet-slider-box {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding: 10px 12px !important;
+    margin-top: 8px !important;
+    border-radius: 12px !important;
+    background: rgba(244, 242, 238, 0.04) !important;
+    border: 1px solid var(--studio-border) !important;
+  }
+
+  .sheet-slider-box.oculta {
+    display: none !important;
+  }
+
+  .sheet-slider-topo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  .sheet-slider-box .slider-clinico {
+    width: 100% !important;
+    display: block !important;
+    margin: 0 !important;
+  }
+
   .sheet-grade-modulos {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
   }
 
   .btn-sheet-modulo {
-    padding: 10px !important;
+    display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 10px 11px !important;
     text-align: left !important;
   }
 
-  .btn-sheet-modulo strong {
-    font-size: 12.5px !important;
-    line-height: 1.25 !important;
+  .btn-sheet-modulo svg {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
   }
 
-  .btn-sheet-modulo small,
-  .btn-sheet-modulo span {
+  .btn-sheet-modulo .modulo-textos {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  .btn-sheet-modulo .modulo-textos strong {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.22 !important;
+    text-align: left !important;
+    width: 100% !important;
+  }
+
+  .btn-sheet-modulo .modulo-textos span {
     font-size: 11px !important;
     line-height: 1.25 !important;
+    color: var(--studio-muted) !important;
+    text-align: left !important;
+    width: 100% !important;
   }
 
   /* Barra inferior polegar: centralização perfeita dos 5 itens */
