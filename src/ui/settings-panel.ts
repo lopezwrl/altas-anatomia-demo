@@ -279,7 +279,10 @@ export function sanitizarConfiguracoes(raw: unknown): ConfiguracoesAppV2 {
       typeof parsed.modoReprodutorFeminino === 'boolean'
         ? parsed.modoReprodutorFeminino
         : base.modoReprodutorFeminino,
-    narracaoVoz: typeof parsed.narracaoVoz === 'boolean' ? parsed.narracaoVoz : base.narracaoVoz,
+    narracaoVoz:
+      parsed.narracaoVozOptInV4 === true && typeof parsed.narracaoVoz === 'boolean'
+        ? parsed.narracaoVoz
+        : false,
     velocidadeVoz,
     efeitosPele: typeof parsed.efeitosPele === 'boolean' ? parsed.efeitosPele : base.efeitosPele,
     sonsEfeitos: typeof parsed.sonsEfeitos === 'boolean' ? parsed.sonsEfeitos : base.sonsEfeitos,
@@ -316,7 +319,10 @@ export function carregarConfiguracoesSalvas(): ConfiguracoesAppV2 {
 
 export function salvarConfiguracoes(config: ConfiguracoesAppV2): void {
   try {
-    localStorage.setItem(CHAVE_STORAGE_CONFIG, JSON.stringify(config));
+    localStorage.setItem(
+      CHAVE_STORAGE_CONFIG,
+      JSON.stringify({ ...config, narracaoVozOptInV4: true }),
+    );
   } catch (err) {
     console.warn('[PainelConfiguracoes] Falha ao gravar localStorage:', err);
   }
