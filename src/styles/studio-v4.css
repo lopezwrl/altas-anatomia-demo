@@ -417,11 +417,13 @@ input[type="range"] {
   }
 
   .mobile-floating-undo {
-    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 74px) !important;
+    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 78px) !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
-    background: var(--studio-surface) !important;
-    border: 1px solid rgba(34, 211, 238, 0.45) !important;
+    padding: 4px !important;
+    gap: 6px !important;
+    background: rgba(17, 20, 26, 0.92) !important;
+    border: 1px solid rgba(244, 242, 238, 0.14) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
     border-radius: 999px !important;
@@ -429,8 +431,46 @@ input[type="range"] {
     transition: bottom 220ms var(--studio-ease-out), opacity 180ms ease !important;
   }
 
+  .mobile-floating-undo .btn-floating-undo,
+  .mobile-floating-undo .btn-floating-reset {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 13px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: normal !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .mobile-floating-undo .btn-floating-undo {
+    background: rgba(34, 211, 238, 0.16) !important;
+    border: 1px solid rgba(34, 211, 238, 0.45) !important;
+    color: #e0f7fa !important;
+  }
+
+  .mobile-floating-undo .btn-floating-undo:active {
+    background: rgba(34, 211, 238, 0.28) !important;
+  }
+
+  .mobile-floating-undo .btn-floating-reset {
+    background: rgba(244, 242, 238, 0.06) !important;
+    border: 1px solid rgba(244, 242, 238, 0.12) !important;
+    color: #f4f2ee !important;
+  }
+
+  .mobile-floating-undo .btn-floating-reset:active {
+    background: rgba(244, 242, 238, 0.14) !important;
+  }
+
   body.gaveta-mobile-aberta .mobile-floating-undo {
-    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 236px) !important;
+    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 242px) !important;
   }
 
   .sheet-mais-ferramentas .sheet-conteudo,
