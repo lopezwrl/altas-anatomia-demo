@@ -102,7 +102,7 @@ export class GerenciadorCena {
     this.renderizador = new THREE.WebGLRenderer({
       antialias: config.antialiasing ?? !ehDispositivoMovel,
       powerPreference: 'high-performance',
-      preserveDrawingBuffer: false,
+      preserveDrawingBuffer: true,
       alpha: false,
     });
     this.renderizador.setClearColor(0x0e1014, 1);

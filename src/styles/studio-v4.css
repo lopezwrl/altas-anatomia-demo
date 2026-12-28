@@ -1747,3 +1747,24 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     justify-content: center !important;
   }
 }
+
+/* --- 15. ZERO PISCADA ESCURA AO FECHAR MODAIS/SHEETS (REMOVE BLUR PESADO DE TELA INTEIRA) --- */
+.config-backdrop,
+.previa-backdrop,
+.sheet-mais-backdrop,
+.gaveta-backdrop,
+.caderno-backdrop,
+.busca-backdrop,
+.filtro-backdrop,
+.modal-busca,
+.modal-filtro {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.config-backdrop,
+.previa-backdrop,
+.sheet-mais-backdrop,
+.caderno-backdrop {
+  background: rgba(7, 10, 16, 0.72) !important;
+}
