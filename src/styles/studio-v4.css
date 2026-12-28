@@ -1,7 +1,7 @@
 /* ==========================================================================
    src/styles/studio-v4.css
    Redesign Studio v4.0 — 90% Anatomia, 10% Interface (Mobile-First APK + Desktop)
-   Paleta Editorial Ônix (#0d0f13 / #15181e) + Marfim (#f4f2ee) + Terracota (#d97757)
+   Paleta Editorial Ônix (#0d0f13 / #15181e) + Marfim (#f4f2ee) + Terracota (#06b6d4)
    Motion GPU-only (transform + opacity) com respeito a prefers-reduced-motion.
    ========================================================================== */
 
@@ -12,8 +12,8 @@
   --studio-surface-elevated: #1c2028;
   --studio-border: rgba(244, 242, 238, 0.10);
   --studio-border-strong: rgba(244, 242, 238, 0.18);
-  --studio-accent: #d97757;
-  --studio-accent-soft: rgba(217, 119, 87, 0.16);
+  --studio-accent: #06b6d4;
+  --studio-accent-soft: rgba(34, 211, 238, 0.16);
   --studio-text: #f4f2ee;
   --studio-muted: #a6a29a;
   --studio-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -162,7 +162,7 @@ button:active:not(:disabled),
 
   .btn-thumb-acao.ativo .thumb-icone-wrap {
     background: var(--studio-accent-soft) !important;
-    color: #e8956f !important;
+    color: #22d3ee !important;
     border-radius: 10px !important;
   }
 
@@ -261,7 +261,7 @@ button:active:not(:disabled),
   }
 }
 
-/* --- 6. NORMALIZAÇÃO TOTAL DE CORES ATIVAS (TERRACOTA STUDIO #d97757) --- */
+/* --- 6. NORMALIZAÇÃO TOTAL DE CORES ATIVAS (TERRACOTA STUDIO #06b6d4) --- */
 input[type="range"] {
   accent-color: var(--studio-accent) !important;
 }
@@ -287,15 +287,15 @@ input[type="range"] {
   background: var(--studio-accent-soft) !important;
   border-color: var(--studio-accent) !important;
   color: var(--studio-text) !important;
-  box-shadow: 0 0 0 1px rgba(217, 119, 87, 0.24) inset !important;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.24) inset !important;
 }
 
 .btn-controle-flutuante.ativo svg,
 .btn-acao-rapida.ativo svg,
 .sheet-btn-ferramenta.ativo svg,
 .btn-pronuncia-audio.tocando svg {
-  color: #e8956f !important;
-  stroke: #e8956f !important;
+  color: #22d3ee !important;
+  stroke: #22d3ee !important;
 }
 
 .switch-camada input:checked + .switch-trilho,
@@ -310,15 +310,15 @@ input[type="range"] {
 .badge-sistema,
 .thumb-badge-ativo {
   background: var(--studio-accent-soft) !important;
-  border-color: rgba(217, 119, 87, 0.42) !important;
-  color: #f0a888 !important;
+  border-color: rgba(34, 211, 238, 0.42) !important;
+  color: #38bdf8 !important;
 }
 
 .btn-conteudo-3d,
 .btn-mostrar-ui,
 .btn-card-ficha,
 .btn-salvar-visao-atual:hover {
-  border-color: rgba(217, 119, 87, 0.55) !important;
+  border-color: rgba(34, 211, 238, 0.55) !important;
 }
 
 .btn-conteudo-3d.ativo,
@@ -353,7 +353,7 @@ input[type="range"] {
     left: 50% !important;
     transform: translateX(-50%) !important;
     background: var(--studio-surface) !important;
-    border: 1px solid rgba(217, 119, 87, 0.45) !important;
+    border: 1px solid rgba(34, 211, 238, 0.45) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
     border-radius: 999px !important;
@@ -391,13 +391,13 @@ input[type="range"] {
 
 .tela-carregamento-portao .portao-esquerda {
   left: 0;
-  border-right: 1px solid rgba(217, 119, 87, 0.36);
+  border-right: 1px solid rgba(34, 211, 238, 0.36);
   box-shadow: inset -18px 0 38px rgba(0, 0, 0, 0.45);
 }
 
 .tela-carregamento-portao .portao-direita {
   right: 0;
-  border-left: 1px solid rgba(217, 119, 87, 0.36);
+  border-left: 1px solid rgba(34, 211, 238, 0.36);
   box-shadow: inset 18px 0 38px rgba(0, 0, 0, 0.45);
 }
 
@@ -409,9 +409,9 @@ input[type="range"] {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(217, 119, 87, 0.55) 30%,
+    rgba(34, 211, 238, 0.55) 30%,
     rgba(244, 242, 238, 0.45) 50%,
-    rgba(217, 119, 87, 0.55) 70%,
+    rgba(34, 211, 238, 0.55) 70%,
     transparent 100%
   );
   opacity: 0.75;
@@ -429,13 +429,13 @@ input[type="range"] {
   position: relative;
   z-index: 2;
   background: rgba(17, 20, 26, 0.92) !important;
-  border: 1px solid rgba(217, 119, 87, 0.28) !important;
+  border: 1px solid rgba(34, 211, 238, 0.28) !important;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
   transition: opacity 220ms ease, transform 240ms var(--studio-ease-out);
 }
 
 .tela-carregamento-portao .loader-minimal-barra {
-  background: linear-gradient(90deg, #c26243 0%, #d97757 65%, #e8956f 100%) !important;
+  background: linear-gradient(90deg, #0891b2 0%, #06b6d4 65%, #22d3ee 100%) !important;
 }
 
 /* Estado de abertura do portão */

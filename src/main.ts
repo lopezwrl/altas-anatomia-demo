@@ -367,18 +367,33 @@ async function iniciarAtlas(): Promise<void> {
   `;
   document.body.appendChild(btnBatimentoTopo);
 
+  let cardiacoAutoExibidoPeloBatimento = false;
   const alternarBatimentoGlobal = async (ativo?: boolean) => {
     batimentoGlobalAtivo = ativo !== undefined ? ativo : !batimentoGlobalAtivo;
     if (batimentoGlobalAtivo) {
+      const tinhaCardiacoVisivelAntes = modelos
+        .obterTodasMalhas()
+        .some((m) => m.userData.sistema === 'cardiac' && m.visible);
+      cardiacoAutoExibidoPeloBatimento = !tinhaCardiacoVisivelAntes;
       await modelos.carregarSistema('cardiac');
       const todas = modelos.obterTodasMalhas();
       for (const m of todas) {
         if (m.userData.sistema === 'cardiac') m.visible = true;
       }
       picking.reindexarSemLimpar();
+    } else if (cardiacoAutoExibidoPeloBatimento) {
+      // Restaura ocultação do coração se ele só foi exibido por causa do botão de batimento
+      const todas = modelos.obterTodasMalhas();
+      for (const m of todas) {
+        if (m.userData.sistema === 'cardiac') m.visible = false;
+      }
+      cardiacoAutoExibidoPeloBatimento = false;
+      picking.reindexarSemLimpar();
     }
     modelos.definirBatimentoCardiaco(batimentoGlobalAtivo);
     btnBatimentoTopo.classList.toggle('ativo', batimentoGlobalAtivo);
+    filtroSistemas?.sincronizar(obterEstadoCamadas());
+    catalogo?.sincronizar(obterEstadoCamadas());
     cena.solicitarRender(60);
   };
   btnBatimentoTopo.addEventListener('click', () => {
@@ -402,6 +417,8 @@ async function iniciarAtlas(): Promise<void> {
   document.body.appendChild(btnFluxoTopo);
 
   let opacidadeMuscularAntesFluxo = 1.0;
+  let arterialAutoExibidoPeloFluxo = false;
+  let venosoAutoExibidoPeloFluxo = false;
   const alternarFluxoSanguineoGlobal = async (ativo?: boolean) => {
     fluxoSanguineoAtivo = ativo !== undefined ? ativo : !fluxoSanguineoAtivo;
 
@@ -409,6 +426,10 @@ async function iniciarAtlas(): Promise<void> {
     mobileBar?.atualizarFluxoVisual(fluxoSanguineoAtivo);
 
     if (fluxoSanguineoAtivo) {
+      const malhasAntes = modelos.obterTodasMalhas();
+      arterialAutoExibidoPeloFluxo = !malhasAntes.some((m) => m.userData.sistema === 'arterial' && m.visible);
+      venosoAutoExibidoPeloFluxo = !malhasAntes.some((m) => m.userData.sistema === 'venous' && m.visible);
+
       await modelos.carregarSistema('arterial');
       await modelos.carregarSistema('venous');
       const todas = modelos.obterTodasMalhas();
@@ -428,6 +449,16 @@ async function iniciarAtlas(): Promise<void> {
     } else {
       if (opacidadeMuscularAntesFluxo > 0.45) {
         modelos.definirOpacidadeSistema('muscular', opacidadeMuscularAntesFluxo);
+      }
+      if (arterialAutoExibidoPeloFluxo || venosoAutoExibidoPeloFluxo) {
+        const todas = modelos.obterTodasMalhas();
+        for (const m of todas) {
+          if (arterialAutoExibidoPeloFluxo && m.userData.sistema === 'arterial') m.visible = false;
+          if (venosoAutoExibidoPeloFluxo && m.userData.sistema === 'venous') m.visible = false;
+        }
+        arterialAutoExibidoPeloFluxo = false;
+        venosoAutoExibidoPeloFluxo = false;
+        picking.reindexarSemLimpar();
       }
     }
 
@@ -542,11 +573,15 @@ async function iniciarAtlas(): Promise<void> {
   };
 
   const aplicarTodasConfiguracoes = async (config: ConfiguracoesAppV2) => {
-    // 1. Snapshot da sessao de estudo anatomico atual (visibilidade exata de cada malha)
+    // 1. Snapshot da sessao de estudo anatomico atual (visibilidade por malha e por sistema)
     const malhasVisiveisAntes = new Set<string>();
+    const todasMalhasAntes = new Set<string>();
+    const sistemasVisiveisAntes = new Set<string>();
     for (const m of modelos.obterTodasMalhas()) {
+      todasMalhasAntes.add(m.name);
       if (m.visible) {
         malhasVisiveisAntes.add(m.name);
+        if (m.userData?.sistema) sistemasVisiveisAntes.add(m.userData.sistema);
       }
     }
 
@@ -572,20 +607,25 @@ async function iniciarAtlas(): Promise<void> {
     gavetaLateral?.definirVelocidadeVoz(config.velocidadeVoz || 0.78);
 
     // 2. Fisiologia e Animacoes:
-    // Apenas configura as variaveis de animacao (batimento, frequencia, fluxo, respiracao).
-    // NAO forca carregamento nem visibilidade de orgaos que nao estao no estudo do usuario.
-    modelos.definirBatimentoCardiaco(config.batimentoCardiaco);
-    btnBatimentoTopo.classList.toggle('ativo', config.batimentoCardiaco);
+    // Apenas sincroniza flags atuais sem ligar/desligar nada sozinho e sem alterar camadas.
+    batimentoGlobalAtivo = Boolean(config.batimentoCardiaco);
+    fluxoSanguineoAtivo = Boolean(config.fluxoSanguineo);
+    modelos.definirBatimentoCardiaco(batimentoGlobalAtivo);
+    btnBatimentoTopo.classList.toggle('ativo', batimentoGlobalAtivo);
     modelos.definirBpm(config.frequenciaCardiacaBpm || 72);
-    modelos.definirFluxoSanguineo(config.fluxoSanguineo);
-    btnFluxoTopo.classList.toggle('ativo', config.fluxoSanguineo);
-    mobileBar?.atualizarFluxoVisual(config.fluxoSanguineo);
-    modelos.definirRespiracaoPulmoes(config.respiracaoPulmoes);
+    modelos.definirFluxoSanguineo(fluxoSanguineoAtivo);
+    btnFluxoTopo.classList.toggle('ativo', fluxoSanguineoAtivo);
+    mobileBar?.atualizarFluxoVisual(fluxoSanguineoAtivo);
+    modelos.definirRespiracaoPulmoes(Boolean(config.respiracaoPulmoes));
 
-    // 3. Restaura fielmente a visibilidade de cada malha que o estudante estava visualizando
-    if (malhasVisiveisAntes.size > 0) {
+    // 3. Restaura fielmente a visibilidade sem perder sistemas quando troca geometria leve/completa
+    if (malhasVisiveisAntes.size > 0 || sistemasVisiveisAntes.size > 0) {
       for (const m of modelos.obterTodasMalhas()) {
-        m.visible = malhasVisiveisAntes.has(m.name);
+        if (todasMalhasAntes.has(m.name)) {
+          m.visible = malhasVisiveisAntes.has(m.name);
+        } else if (m.userData?.sistema) {
+          m.visible = sistemasVisiveisAntes.has(m.userData.sistema);
+        }
       }
     }
 

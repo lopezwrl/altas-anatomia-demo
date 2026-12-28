@@ -13,10 +13,10 @@
   --cor-texto-esmaecido: #5c5953;
 
   /* 2. CORES DE DESTAQUE E MARCADORES (TERRACOTA STUDIO UNIFICADO) */
-  --cor-laranja-destaque: #d97757;       /* Botão Conteúdo, modo ativo, Mostrar interface */
-  --cor-laranja-ativo-barra: #c26243;    /* Fundo ativo dos botões da barra inferior */
-  --cor-amarelo-pins: #e8956f;           /* Pins ativos e botão PINS ligado */
-  --cor-peca-selecionada: #e8956f;       /* Destaque terracota da peça anatômica selecionada */
+  --cor-laranja-destaque: #06b6d4;       /* Botão Conteúdo, modo ativo, Mostrar interface */
+  --cor-laranja-ativo-barra: #0891b2;    /* Fundo ativo dos botões da barra inferior */
+  --cor-amarelo-pins: #22d3ee;           /* Pins ativos e botão PINS ligado */
+  --cor-peca-selecionada: #22d3ee;       /* Destaque terracota da peça anatômica selecionada */
 
   /* 3. CARTÃO DE IDENTIFICAÇÃO SUPERIOR */
   --cor-fundo-cartao: #f7f7f7;
@@ -28,8 +28,8 @@
   /* 4. BOTÃO CONTEÚDO (TOPO ESQUERDO) */
   --altura-btn-conteudo: 37px;
   --largura-btn-conteudo: 74px;
-  --cor-borda-btn-conteudo: #d97757;
-  --cor-fundo-btn-conteudo: #1c1513;
+  --cor-borda-btn-conteudo: #06b6d4;
+  --cor-fundo-btn-conteudo: #071a26;
 
   /* 5. BOTÕES CIRCULARES LATERAIS (BUSCA, FILTRO, CONFIG, FAV, AJUDA) */
   --tamanho-btn-circular: 32px;
@@ -58,8 +58,8 @@
   --cor-superficie-elevada: rgba(21, 24, 30, 0.94);
   --cor-superficie-controle: #15181e;
   --cor-borda-interface: rgba(244, 242, 238, 0.12);
-  --cor-borda-destaque-suave: rgba(217, 119, 87, 0.34);
-  --cor-destaque-suave: rgba(217, 119, 87, 0.16);
+  --cor-borda-destaque-suave: rgba(34, 211, 238, 0.34);
+  --cor-destaque-suave: rgba(34, 211, 238, 0.16);
   --sombra-interface: 0 16px 40px rgba(0, 0, 0, 0.48);
 
   /* 9. TRANSIÇÕES E ANIMAÇÕES */

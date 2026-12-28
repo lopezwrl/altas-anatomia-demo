@@ -193,12 +193,12 @@ describe('Bateria de Estresse Excessivo — Tudo Ligado, Tudo Desligado, 1 por V
       const alvo = todasMalhas[i % todasMalhas.length];
       const vizinho = todasMalhas[(i + 7) % todasMalhas.length];
 
-      // Seleciona e valida destaque terracota unificado
+      // Seleciona e valida destaque azul ciano unificado
       selecao.selecionarMalha(alvo);
       expect(selecao.temSelecao()).toBe(true);
       const matDestaque = alvo.material as THREE.MeshStandardMaterial;
-      expect(matDestaque.color.getHex()).toBe(0xe8956f);
-      expect(matDestaque.emissive.getHex()).toBe(0xd97757);
+      expect(matDestaque.color.getHex()).toBe(0x38bdf8);
+      expect(matDestaque.emissive.getHex()).toBe(0x00d2ff);
 
       // Isola o órgão
       vis.isolar([alvo], todasMalhas);

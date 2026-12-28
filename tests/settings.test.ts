@@ -18,14 +18,16 @@ describe('qualidade visual das configuracoes', () => {
     expect(config.ghostingOclusao).toBe(false);
   });
 
-  it('mantem geometrias e materiais completos no perfil avancado', () => {
+  it('mantem geometrias e materiais completos no perfil avancado sem ligar animacoes sozinho', () => {
     const config = gerarConfiguracaoPadrao('alto');
 
     expect(config.qualidadeGeometria).toBe('completa');
     expect(config.qualidadeShaders).toBe('detalhada');
     expect(config.ghostingOclusao).toBe(false);
     expect(config.limiteFps).toBe(0);
-    expect(config.fluxoSanguineo).toBe(true);
+    expect(config.batimentoCardiaco).toBe(false);
+    expect(config.fluxoSanguineo).toBe(false);
+    expect(config.respiracaoPulmoes).toBe(false);
   });
 
   it('equilibra nitidez e desempenho sem reduzir o detalhe de estudo', () => {

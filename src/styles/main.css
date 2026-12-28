@@ -17,8 +17,8 @@
   --cor-fundo-cartao: #f4f2ee;
   --cor-texto-primario: #111111;
   --cor-texto-secundario: #555555;
-  --cor-destaque: #d97757;       /* Terracota unificado para todos os estados ativos */
-  --cor-destaque-ativo: #c26243; /* Fundo dos botões ativos da barra */
+  --cor-destaque: #06b6d4;       /* Terracota unificado para todos os estados ativos */
+  --cor-destaque-ativo: #0891b2; /* Fundo dos botões ativos da barra */
   --cor-fundo-toolbar: #15181e;
   --cor-fundo-sheet: rgba(21, 24, 30, 0.96);
   --cor-fundo-modal: rgba(21, 24, 30, 0.96);
@@ -10589,21 +10589,21 @@ body,
 
 /* ==========================================================================
    IDENTIDADE EDITORIAL ANATÔMICA (ANTI-AI CLEANUP)
-   Ônix fosco (#0e1014 / #15181e) + Marfim (#f4f2ee) + Terracota (#d97757)
+   Ônix fosco (#0e1014 / #15181e) + Marfim (#f4f2ee) + Terracota (#06b6d4)
    Zero neon ciano, zero glow artificial, serifa clássica nos títulos.
    ========================================================================== */
 
 :root {
   --cor-fundo-app: #0e1014;
   --cor-texto-claro: #f4f2ee;
-  --cor-laranja-destaque: #d97757;
+  --cor-laranja-destaque: #06b6d4;
   --cor-laranja-ativo-barra: #b85d40;
-  --cor-peca-selecionada: #e8956f;
+  --cor-peca-selecionada: #22d3ee;
   --cor-superficie-elevada: #15181e;
   --cor-superficie-controle: #1c2028;
   --cor-borda-interface: rgba(244, 242, 238, 0.11);
-  --cor-borda-destaque-suave: rgba(217, 119, 87, 0.36);
-  --cor-destaque-suave: rgba(217, 119, 87, 0.14);
+  --cor-borda-destaque-suave: rgba(34, 211, 238, 0.36);
+  --cor-destaque-suave: rgba(34, 211, 238, 0.14);
 }
 
 html, body {
@@ -10634,8 +10634,8 @@ html, body {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  border: 1px solid rgba(217, 119, 87, 0.45);
-  background: rgba(217, 119, 87, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.12);
   color: #f4f2ee;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 18px;
@@ -10674,7 +10674,7 @@ html, body {
 }
 
 .loader-minimal-barra {
-  background: #d97757 !important;
+  background: #06b6d4 !important;
 }
 
 .btn-logo-app {
@@ -10700,7 +10700,7 @@ html, body {
 }
 
 .btn-conteudo-3d:hover {
-  border-color: rgba(217, 119, 87, 0.55) !important;
+  border-color: rgba(34, 211, 238, 0.55) !important;
   background: #1c2028 !important;
 }
 
@@ -10712,8 +10712,8 @@ html, body {
 }
 
 .btn-controle-flutuante.ativo {
-  background: #d97757 !important;
-  border-color: #d97757 !important;
+  background: #06b6d4 !important;
+  border-color: #06b6d4 !important;
   color: #14100e !important;
   box-shadow: none !important;
 }
@@ -10721,7 +10721,7 @@ html, body {
 .card-selecao {
   background: #15181e !important;
   border: 1px solid rgba(244, 242, 238, 0.12) !important;
-  border-left: 3px solid #d97757 !important;
+  border-left: 3px solid #06b6d4 !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42) !important;
 }
 
@@ -10733,9 +10733,9 @@ html, body {
 }
 
 .card-badge-sistema {
-  background: rgba(217, 119, 87, 0.14) !important;
-  color: #e8956f !important;
-  border: 1px solid rgba(217, 119, 87, 0.32) !important;
+  background: rgba(34, 211, 238, 0.14) !important;
+  color: #22d3ee !important;
+  border: 1px solid rgba(34, 211, 238, 0.32) !important;
 }
 
 .btn-card-ficha {
@@ -10766,31 +10766,31 @@ html, body {
 .config-tag-info,
 .config-tag-contador,
 .quiz-3d-tag {
-  background: rgba(217, 119, 87, 0.14) !important;
-  color: #e8956f !important;
-  border-color: rgba(217, 119, 87, 0.32) !important;
+  background: rgba(34, 211, 238, 0.14) !important;
+  color: #22d3ee !important;
+  border-color: rgba(34, 211, 238, 0.32) !important;
 }
 
 .pill-preset.ativo,
 .btn-opcao-voz.ativo,
 .btn-sheet-corte.ativo,
 .btn-aplicar-recomendado {
-  background: rgba(217, 119, 87, 0.18) !important;
-  border-color: #d97757 !important;
+  background: rgba(34, 211, 238, 0.18) !important;
+  border-color: #06b6d4 !important;
   color: #f4f2ee !important;
   box-shadow: none !important;
 }
 
 .switch-toggle input:checked + .switch-slider {
-  background-color: #d97757 !important;
-  border-color: #d97757 !important;
+  background-color: #06b6d4 !important;
+  border-color: #06b6d4 !important;
 }
 
 .config-slider-bpm {
-  accent-color: #d97757 !important;
+  accent-color: #06b6d4 !important;
 }
 
 .hud-quiz-3d {
   background: #15181e !important;
-  border-color: rgba(217, 119, 87, 0.38) !important;
+  border-color: rgba(34, 211, 238, 0.38) !important;
 }

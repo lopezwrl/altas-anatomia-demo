@@ -161,10 +161,10 @@ export function gerarConfiguracaoPadrao(preset?: PresetQualidade): Configuracoes
       qualidadeGeometria: 'completa',
       mostrarContadorFps: false,
       ajusteAutomaticoResolucao: false,
-      batimentoCardiaco: !ehMobile,
+      batimentoCardiaco: false,
       frequenciaCardiacaBpm: 72,
-      respiracaoPulmoes: !ehMobile,
-      fluxoSanguineo: !ehMobile,
+      respiracaoPulmoes: false,
+      fluxoSanguineo: false,
       autoRotacao: false,
       ghostingOclusao: false,
       modoReprodutorFeminino: false,
@@ -1061,12 +1061,19 @@ export class PainelConfiguracoes {
   }
 
   public aplicarPresetCompleto(preset: PresetQualidade): void {
-    const nova = gerarConfiguracaoPadrao(preset);
-    nova.modoReprodutorFeminino = this.config.modoReprodutorFeminino;
-    nova.modoCanhoto = this.config.modoCanhoto;
-    nova.tamanhoFonteFicha = this.config.tamanhoFonteFicha;
-    nova.velocidadeVoz = this.config.velocidadeVoz;
-    this.config = nova;
+    const presetGrafico = gerarConfiguracaoPadrao(preset);
+    // Trocar perfil gráfico (Leve / Equilibrado / Avançado) altera SOMENTE desempenho e gráficos.
+    // Todas as animações fisiológicas, camadas e preferências do usuário continuam intactas.
+    this.config = {
+      ...this.config,
+      preset: presetGrafico.preset,
+      limiteFps: presetGrafico.limiteFps,
+      escalaResolucao: presetGrafico.escalaResolucao,
+      antialiasing: presetGrafico.antialiasing,
+      qualidadeShaders: presetGrafico.qualidadeShaders,
+      qualidadeGeometria: presetGrafico.qualidadeGeometria,
+      ajusteAutomaticoResolucao: presetGrafico.ajusteAutomaticoResolucao,
+    };
     salvarConfiguracoes(this.config);
     this.atualizarCamposInterface();
     this.callbacks.onAplicarPreset(preset, this.config);
