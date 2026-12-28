@@ -468,3 +468,128 @@ input[type="range"] {
     opacity: 0 !important;
   }
 }
+
+/* --- 9. ALINHAMENTO DE CABEÇALHOS E ESPAÇAMENTO COMPACTO EM TODO O SITE --- */
+.config-header {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  row-gap: 6px !important;
+  padding: 14px 18px !important;
+}
+
+.config-header .config-drag-handle {
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
+  margin: 0 auto 2px !important;
+}
+
+.config-header .config-header-titulo {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.config-header .config-textos,
+.config-header .config-textos h2,
+.config-header .config-textos p {
+  text-align: left !important;
+  margin: 0 !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+
+.config-header .config-textos h2 {
+  line-height: 1.25 !important;
+}
+
+.config-header .config-textos p {
+  margin-top: 3px !important;
+  line-height: 1.35 !important;
+}
+
+.config-header .btn-fechar-config {
+  grid-column: 2 !important;
+  justify-self: end !important;
+  align-self: center !important;
+}
+
+/* Cabeçalhos de Camadas, Caderno, Busca, Sheet Mais e Gaveta alinhados sem buracos */
+.painel-filtro-modal .filtro-topo {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 12px 16px !important;
+}
+
+.painel-filtro-modal .flt-topo-texto,
+.painel-filtro-modal .flt-titulo,
+.painel-filtro-modal .flt-subtitulo {
+  text-align: left !important;
+  justify-self: start !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+
+.painel-filtro-modal .flt-acoes-topo {
+  width: 100% !important;
+  max-width: 100% !important;
+  justify-self: stretch !important;
+}
+
+.caderno-cabecalho,
+.filtro-cabecalho,
+.favoritos-cabecalho,
+.modal-cabecalho-generico,
+.sheet-cabecalho {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 14px 18px !important;
+}
+
+/* Normaliza espaçamento de letras e palavras (fim do texto esticado/espaçado) */
+.config-secao-cabecalho h3,
+.config-titulo-item,
+.recurso-titulo,
+.recurso-desc,
+.card-recomendacao-texto,
+.card-recomendacao-badge,
+.card-recomendacao-modelo,
+.gaveta-descricao,
+.gaveta-funcoes,
+.gaveta-nome-pt,
+.gaveta-nome-en-la,
+.card-titulo,
+.card-subtitulo,
+.loader-editorial-edicao,
+.loader-minimal-sub,
+.loader-status,
+.busca-item-titulo,
+.busca-item-subtitulo {
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  text-align: left;
+}
+
+.loader-minimal-card .loader-editorial-edicao,
+.loader-minimal-card .loader-minimal-sub {
+  text-align: center;
+}
+
+.config-secao-cabecalho,
+.card-recomendacao-cabecalho {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
