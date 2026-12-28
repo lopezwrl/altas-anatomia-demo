@@ -210,8 +210,66 @@ button:active:not(:disabled),
   color: var(--studio-text);
 }
 
-.config-painel-sheet .config-secao.aba-oculta {
+.config-painel-sheet [data-aba-grupo].aba-oculta,
+.config-painel-sheet .config-secao.aba-oculta,
+.config-painel-sheet .config-rodape.aba-oculta {
   display: none !important;
+}
+
+/* Estrutura flexível e ergonômica do painel de Configurações (1 única rolagem limpa, zero cards esmagados) */
+.config-painel-sheet {
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(520px, calc(100vw - 24px)) !important;
+  max-height: min(86vh, 740px) !important;
+  overflow: hidden !important;
+}
+
+.config-painel-sheet .config-header,
+.config-painel-sheet .config-abas-nav {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+}
+
+.config-painel-sheet .config-corpo-rolavel {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 14px 16px 22px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(244, 242, 238, 0.22) transparent !important;
+}
+
+.config-painel-sheet .config-secao,
+.config-painel-sheet .card-recomendacao-dispositivo,
+.config-painel-sheet .config-rodape,
+.filtro-card-camada,
+.card-orgao-360 {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .config-painel-sheet {
+    width: 100% !important;
+    max-width: 100vw !important;
+    max-height: 88dvh !important;
+    border-radius: 20px 20px 0 0 !important;
+  }
+
+  .config-painel-sheet .config-corpo-rolavel {
+    padding: 12px 12px calc(max(16px, env(safe-area-inset-bottom, 0px)) + 10px) !important;
+  }
 }
 
 /* --- 5. COREOGRAFIA MOTION 60 FPS (SHEETS, MODAIS E LISTAS) --- */
@@ -904,9 +962,9 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
 }
 
 /* --- 12. BLINDAGEM GLOBAL ANTI-OVERFLOW (ZERO VAZAMENTO NAS BORDAS EM TODO O APP) --- */
+/* IMPORTANTE: Nunca aplicar overflow-x: hidden em cards filhos de flex-column (senão o CSS força overflow-y: auto e esmaga os cards!) */
 .config-painel-sheet,
 .previa-dialog,
-.card-orgao-360,
 .painel-filtro-modal,
 .busca-painel,
 .caderno-sheet,
@@ -915,13 +973,17 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
 .hud-quiz-3d,
 .tour-360-pill,
 .sheet-mais-ferramentas,
-.loader-minimal-card,
-.filtro-card-camada,
-.config-secao,
-.card-recomendacao-dispositivo {
+.loader-minimal-card {
   box-sizing: border-box !important;
   max-width: calc(100vw - 16px) !important;
   overflow-x: hidden !important;
+}
+
+@media (max-width: 768px) {
+  .config-painel-sheet,
+  .sheet-mais-ferramentas {
+    max-width: 100vw !important;
+  }
 }
 
 .config-painel-sheet *,

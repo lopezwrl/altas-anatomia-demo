@@ -668,6 +668,13 @@ export class PainelConfiguracoes {
               <span class="switch-slider"></span>
             </label>
           </div>
+        </div>
+
+        <!-- SEÇÃO 4: VOZ, ERGONOMIA E APP -->
+        <div class="config-secao aba-oculta" data-aba-grupo="app">
+          <div class="config-secao-cabecalho">
+            <h3>Voz, Ergonomia e App</h3>
+          </div>
 
           <!-- 7. Narração e Pronúncia em Voz Alta + Velocidade -->
           <div class="config-item-recurso">
@@ -752,7 +759,7 @@ export class PainelConfiguracoes {
         </div>
 
         <!-- RODAPÉ COM REVER GUIA E RESTAURAR PADRÃO -->
-        <div class="config-rodape" data-aba-grupo="app">
+        <div class="config-rodape aba-oculta" data-aba-grupo="app">
           <button type="button" class="btn-rever-tutorial" id="btn-rever-tutorial">
             ${iconeSvg('book-open', 16)}
             <span>Rever Passo a Passo do App</span>
@@ -823,6 +830,8 @@ export class PainelConfiguracoes {
           const grupo = sec.getAttribute('data-aba-grupo');
           sec.classList.toggle('aba-oculta', grupo !== alvo);
         });
+        const corpoRolavel = this.painel.querySelector<HTMLElement>('.config-corpo-rolavel');
+        if (corpoRolavel) corpoRolavel.scrollTop = 0;
       });
     });
 
