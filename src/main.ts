@@ -663,7 +663,6 @@ async function iniciarAtlas(): Promise<void> {
           toolbar?.definirEstadoIsolar(false);
           mobileBar?.definirEstadoIsolar(false);
           gavetaLateral?.definirEstadoIsolar(false);
-          camera.enquadrarMalhas(todas.filter((m) => m.visible), 0.55);
         } else {
           const estadoAntes = new Map<THREE.Mesh, boolean>();
           for (const m of todas) estadoAntes.set(m, m.visible);
@@ -673,9 +672,10 @@ async function iniciarAtlas(): Promise<void> {
           toolbar?.definirEstadoIsolar(true);
           mobileBar?.definirEstadoIsolar(true);
           gavetaLateral?.definirEstadoIsolar(true);
-          camera.focarMalha(malhaAtiva, 0.55);
         }
-        cena.solicitarRender(45);
+        filtroSistemas?.sincronizar(obterEstadoCamadas());
+        catalogo?.sincronizar(obterEstadoCamadas());
+        cena.solicitarRender(30);
       }
     },
     onMostrarTudo: () => {
@@ -814,21 +814,23 @@ async function iniciarAtlas(): Promise<void> {
           historico.registrarIsolar(todas, estadoAntes, visibilidade);
 
           visibilidade.isolar(selecionadas, todas);
-          if (selecionadas.length === 1) {
-            camera.focarMalha(selecionadas[0], 0.55);
-          } else {
-            camera.enquadrarMalhas(selecionadas, 0.55);
-          }
-          picking.limparSelecao();
+          toolbar?.definirEstadoIsolar(true);
+          mobileBar?.definirEstadoIsolar(true);
+          gavetaLateral?.definirEstadoIsolar(true);
         } else {
           toolbar.definirEstadoIsolar(false);
+          mobileBar?.definirEstadoIsolar(false);
+          gavetaLateral?.definirEstadoIsolar(false);
         }
       } else {
         visibilidade.restaurarIsolamento(todas);
-        const visiveis = todas.filter((m) => m.visible);
-        camera.enquadrarMalhas(visiveis, 0.55);
+        toolbar?.definirEstadoIsolar(false);
+        mobileBar?.definirEstadoIsolar(false);
+        gavetaLateral?.definirEstadoIsolar(false);
       }
-      cena.solicitarRender(45);
+      filtroSistemas?.sincronizar(obterEstadoCamadas());
+      catalogo?.sincronizar(obterEstadoCamadas());
+      cena.solicitarRender(30);
     },
     onAlternarSelecaoMultipla: (ativo: boolean) => {
       picking.definirModoMultiplo(ativo);
@@ -1936,19 +1938,23 @@ async function iniciarAtlas(): Promise<void> {
           for (const m of todas) estadoAntes.set(m, m.visible);
           historico.registrarIsolar(todas, estadoAntes, visibilidade);
           visibilidade.isolar(selecionadas, todas);
-          if (selecionadas.length === 1) camera.focarMalha(selecionadas[0], 0.55);
-          else camera.enquadrarMalhas(selecionadas, 0.55);
-          picking.limparSelecao();
+          mobileBar.definirEstadoIsolar(true);
+          toolbar?.definirEstadoIsolar(true);
+          gavetaLateral?.definirEstadoIsolar(true);
         } else {
           mobileBar.definirEstadoIsolar(false);
           toolbar?.definirEstadoIsolar(false);
+          gavetaLateral?.definirEstadoIsolar(false);
         }
       } else {
         visibilidade.restaurarIsolamento(todas);
-        const visiveis = todas.filter((m) => m.visible);
-        camera.enquadrarMalhas(visiveis, 0.55);
+        mobileBar.definirEstadoIsolar(false);
+        toolbar?.definirEstadoIsolar(false);
+        gavetaLateral?.definirEstadoIsolar(false);
       }
-      cena.solicitarRender(45);
+      filtroSistemas?.sincronizar(obterEstadoCamadas());
+      catalogo?.sincronizar(obterEstadoCamadas());
+      cena.solicitarRender(30);
     },
     onAlternarSelecaoMultipla: (ativo) => {
       picking.definirModoMultiplo(ativo);

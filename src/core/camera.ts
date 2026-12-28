@@ -212,16 +212,20 @@ export class GerenciadorCamera {
     const centro = new THREE.Vector3();
     caixa.getCenter(centro);
 
-    const esfera = new THREE.Sphere();
-    caixa.getBoundingSphere(esfera);
-    const raio = Math.max(esfera.radius, 0.08);
+    const tamanho = new THREE.Vector3();
+    caixa.getSize(tamanho);
 
+    // Calcula separadamente o enquadramento vertical (altura) e horizontal (largura/profundidade)
+    // Evita o bug no celular em pé onde usar esfera no FOV horizontal jogava a câmera para 6 metros!
     const fovVerticalRad = (this.camera.fov * Math.PI) / 180;
-    const menorFov = Math.min(
-      fovVerticalRad,
-      2 * Math.atan(Math.tan(fovVerticalRad / 2) * this.camera.aspect)
-    );
-    const distancia = Math.max((raio / Math.sin(menorFov / 2)) * 1.22, 0.15);
+    const fovHorizontalRad = 2 * Math.atan(Math.tan(fovVerticalRad / 2) * this.camera.aspect);
+
+    const alturaAlvo = Math.max(tamanho.y, 0.08);
+    const larguraAlvo = Math.max(tamanho.x, tamanho.z, 0.08);
+
+    const distVertical = (alturaAlvo / (2 * Math.tan(fovVerticalRad / 2))) * 1.28;
+    const distHorizontal = (larguraAlvo / (2 * Math.tan(fovHorizontalRad / 2))) * 1.32;
+    const distancia = Math.min(Math.max(distVertical, distHorizontal, 0.16), 3.6);
 
     const direcao = this.camera.position.clone().sub(this.controles.target);
     if (direcao.lengthSq() < 0.0001) direcao.set(0, 0, 1);
