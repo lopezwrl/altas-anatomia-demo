@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f13" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>404 — Estrutura não encontrada | Atlas 3D</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 35%, #122331 0%, #0d0f13 62%, #080a0e 100%);
+      color: #f4f2ee;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(440px, 100%);
+      background: rgba(21, 24, 30, 0.92);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.34);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 18px;
+    }
+    .code {
+      font-size: clamp(54px, 14vw, 76px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #f4f2ee 0%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f4f2ee;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #a6a29a;
+      margin-bottom: 26px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 12px;
+      background: #06b6d4;
+      color: #081219;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 140ms ease, background-color 180ms ease;
+    }
+    .btn:hover { background: #22d3ee; }
+    .btn:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <span class="tag">Atlas de Anatomia 3D</span>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>Página não encontrada</h1>
+    <p>O endereço acessado não existe ou foi movido. Retorne ao visualizador anatômico 3D para continuar explorando.</p>
+    <a class="btn" href="./">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m12 19-7-7 7-7"></path>
+        <path d="M19 12H5"></path>
+      </svg>
+      <span>Voltar ao Atlas 3D</span>
+    </a>
+  </main>
+</body>
+</html>
