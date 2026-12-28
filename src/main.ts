@@ -58,6 +58,9 @@ const dicaGestos = document.getElementById('dica-gestos') as HTMLElement | null;
 
 // Elementos da tela de carregamento inicial
 const telaCarregamento = document.getElementById('tela-carregamento') as HTMLElement | null;
+if (typeof document !== 'undefined' && !document.getElementById('btn-logo-app')) {
+  document.body.classList.add('sem-logo-topo');
+}
 const progressoTexto = document.getElementById('progresso-texto') as HTMLElement | null;
 const carregamentoStatusTexto = document.getElementById('carregamento-status-texto') as HTMLElement | null;
 const barraProgressoIndicador = document.getElementById('barra-progresso-indicador') as HTMLElement | null;

@@ -156,11 +156,7 @@ export class PreviaShowcase360 {
       <div class="previa-dialog" role="dialog" aria-modal="true" aria-labelledby="previa-titulo">
         <header class="previa-cabecalho">
           <div class="previa-titulos">
-            <div class="previa-tag-topo">
-              <span class="previa-pulse-dot"></span>
-              <span>VISITAS INTERATIVAS 360°</span>
-            </div>
-            <h2 id="previa-titulo" class="previa-titulo">Prévia Anatômica em 360°</h2>
+            <h2 id="previa-titulo" class="previa-titulo">Prévia Anatômica 360°</h2>
             <p class="previa-subtitulo">
               Selecione qualquer órgão para isolar sua estrutura 3D com rotação orbital contínua e exame clínico.
             </p>
@@ -186,7 +182,7 @@ export class PreviaShowcase360 {
         <span class="tour-pill-indicador"></span>
         <span class="tour-pill-texto" id="tour-pill-texto">Órgão em 360°</span>
         <button type="button" class="tour-pill-btn" id="btn-tour-pausar" title="Pausar ou retomar rotação orbital">Pausar</button>
-        <button type="button" class="tour-pill-btn tour-pill-sair" id="btn-tour-sair" title="Sair da órbita 360°">Sair 360°</button>
+        <button type="button" class="tour-pill-btn tour-pill-sair" id="btn-tour-sair" title="Sair da órbita">Sair</button>
       </div>
     `;
 
@@ -214,10 +210,7 @@ export class PreviaShowcase360 {
       card.innerHTML = `
         <div class="card-360-topo-linha">
           <span class="card-360-sistema">${orgao.sistemaNome}</span>
-          <div class="card-360-badges">
-            ${orgao.temBatimento ? '<span class="badge-batimento-card"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> PULSO</span>' : ''}
-            <span class="badge-360-rotulo">360° 3D</span>
-          </div>
+          ${orgao.temBatimento ? '<div class="card-360-badges"><span class="badge-batimento-card"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> PULSO</span></div>' : ''}
         </div>
 
         <div class="card-360-visual-box">
@@ -234,7 +227,7 @@ export class PreviaShowcase360 {
 
         <div class="card-360-rodape">
           <button type="button" class="btn-entrar-orgao" data-id="${orgao.id}">
-            <span>Explorar em 360°</span>
+            <span>Explorar</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>

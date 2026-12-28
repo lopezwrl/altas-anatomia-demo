@@ -469,14 +469,15 @@ input[type="range"] {
   }
 }
 
-/* --- 9. ALINHAMENTO DE CABEÇALHOS E ESPAÇAMENTO COMPACTO EM TODO O SITE --- */
-.config-header {
+/* --- 9. CENTRALIZAÇÃO SIMÉTRICA DE CABEÇALHOS, TÍTULOS E ESPAÇAMENTO COMPACTO --- */
+.config-header,
+.previa-cabecalho {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-columns: 38px minmax(0, 1fr) 38px !important;
   align-items: center !important;
-  column-gap: 12px !important;
+  column-gap: 8px !important;
   row-gap: 6px !important;
-  padding: 14px 18px !important;
+  padding: 14px 16px !important;
 }
 
 .config-header .config-drag-handle {
@@ -485,44 +486,69 @@ input[type="range"] {
   margin: 0 auto 2px !important;
 }
 
-.config-header .config-header-titulo {
-  grid-column: 1 !important;
-  justify-self: start !important;
+.config-header .config-header-titulo,
+.previa-cabecalho .previa-titulos {
+  grid-column: 2 !important;
+  justify-self: center !important;
   width: 100% !important;
   min-width: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
+  text-align: center !important;
 }
 
 .config-header .config-textos,
 .config-header .config-textos h2,
-.config-header .config-textos p {
-  text-align: left !important;
-  margin: 0 !important;
+.config-header .config-textos p,
+.previa-cabecalho .previa-titulo,
+.previa-cabecalho .previa-subtitulo {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   letter-spacing: normal !important;
   word-spacing: normal !important;
 }
 
-.config-header .config-textos h2 {
+.config-header .config-textos h2,
+.previa-cabecalho .previa-titulo {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
   line-height: 1.25 !important;
 }
 
-.config-header .config-textos p {
-  margin-top: 3px !important;
-  line-height: 1.35 !important;
+.config-header .config-textos p,
+.previa-cabecalho .previa-subtitulo {
+  margin-top: 4px !important;
+  margin-bottom: 0 !important;
+  line-height: 1.38 !important;
 }
 
-.config-header .btn-fechar-config {
-  grid-column: 2 !important;
+.config-header .btn-fechar-config,
+.previa-cabecalho .btn-fechar-previa {
+  grid-column: 3 !important;
   justify-self: end !important;
   align-self: center !important;
 }
 
-/* Cabeçalhos de Camadas, Caderno, Busca, Sheet Mais e Gaveta alinhados sem buracos */
+/* Cards da Prévia 360° totalmente centralizados e sem texto esticado */
+.card-orgao-360 .card-360-topo-linha {
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+.card-orgao-360 .card-360-meta,
+.card-orgao-360 .card-360-nome,
+.card-orgao-360 .card-360-desc {
+  text-align: center !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+
+/* Cabeçalhos de Camadas, Caderno, Busca e Sheets centralizados simetricamente */
 .painel-filtro-modal .filtro-topo {
   display: flex !important;
   flex-direction: column !important;
-  align-items: stretch !important;
+  align-items: center !important;
   gap: 8px !important;
   height: auto !important;
   min-height: 0 !important;
@@ -532,16 +558,16 @@ input[type="range"] {
 .painel-filtro-modal .flt-topo-texto,
 .painel-filtro-modal .flt-titulo,
 .painel-filtro-modal .flt-subtitulo {
-  text-align: left !important;
-  justify-self: start !important;
+  text-align: center !important;
+  justify-self: center !important;
   letter-spacing: normal !important;
   word-spacing: normal !important;
 }
 
 .painel-filtro-modal .flt-acoes-topo {
-  width: 100% !important;
-  max-width: 100% !important;
-  justify-self: stretch !important;
+  width: min(100%, 260px) !important;
+  max-width: 260px !important;
+  justify-self: center !important;
 }
 
 .caderno-cabecalho,
@@ -549,14 +575,31 @@ input[type="range"] {
 .favoritos-cabecalho,
 .modal-cabecalho-generico,
 .sheet-cabecalho {
-  display: flex !important;
+  display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr) 36px !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-  padding: 14px 18px !important;
+  gap: 8px !important;
+  padding: 14px 16px !important;
+  text-align: center !important;
 }
 
-/* Normaliza espaçamento de letras e palavras (fim do texto esticado/espaçado) */
+.caderno-cabecalho > :first-child,
+.filtro-cabecalho > :first-child,
+.favoritos-cabecalho > :first-child,
+.modal-cabecalho-generico > :first-child {
+  grid-column: 2 !important;
+  text-align: center !important;
+}
+
+.caderno-cabecalho > button:last-child,
+.filtro-cabecalho > button:last-child,
+.favoritos-cabecalho > button:last-child,
+.modal-cabecalho-generico > button:last-child {
+  grid-column: 3 !important;
+  justify-self: end !important;
+}
+
+/* Normaliza espaçamento de letras e palavras (fim do texto esticado) */
 .config-secao-cabecalho h3,
 .config-titulo-item,
 .recurso-titulo,
@@ -577,12 +620,11 @@ input[type="range"] {
 .busca-item-subtitulo {
   letter-spacing: normal !important;
   word-spacing: normal !important;
-  text-align: left;
 }
 
 .loader-minimal-card .loader-editorial-edicao,
 .loader-minimal-card .loader-minimal-sub {
-  text-align: center;
+  text-align: center !important;
 }
 
 .config-secao-cabecalho,
@@ -592,4 +634,67 @@ input[type="range"] {
   justify-content: space-between !important;
   gap: 10px !important;
   flex-wrap: wrap !important;
+}
+
+/* --- 10. MODO SEM LOGO NO TOPO (DEMO): LUPA SOBE ALINHADA COM CONTEÚDO (ZERO BURACO) --- */
+body.sem-logo-topo .btn-busca,
+body:not(:has(#btn-logo-app)) .btn-busca {
+  top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+}
+
+body.sem-logo-topo .btn-filtro,
+body:not(:has(#btn-logo-app)) .btn-filtro {
+  top: calc(env(safe-area-inset-top, 0px) + 68px) !important;
+}
+
+body.sem-logo-topo .btn-previa-360,
+body:not(:has(#btn-logo-app)) .btn-previa-360 {
+  top: calc(env(safe-area-inset-top, 0px) + 124px) !important;
+}
+
+body.sem-logo-topo .btn-batimento-cardiaco,
+body:not(:has(#btn-logo-app)) .btn-batimento-cardiaco {
+  top: calc(env(safe-area-inset-top, 0px) + 180px) !important;
+}
+
+body.sem-logo-topo .btn-fluxo-sanguineo,
+body:not(:has(#btn-logo-app)) .btn-fluxo-sanguineo {
+  top: calc(env(safe-area-inset-top, 0px) + 236px) !important;
+}
+
+body.sem-logo-topo .btn-articulacao-topo,
+body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
+  top: calc(env(safe-area-inset-top, 0px) + 292px) !important;
+}
+
+@media (max-width: 768px) {
+  body.sem-logo-topo .btn-busca,
+  body:not(:has(#btn-logo-app)) .btn-busca {
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+  }
+
+  body.sem-logo-topo .btn-filtro,
+  body:not(:has(#btn-logo-app)) .btn-filtro {
+    top: calc(env(safe-area-inset-top, 0px) + 58px) !important;
+  }
+
+  body.sem-logo-topo .btn-previa-360,
+  body:not(:has(#btn-logo-app)) .btn-previa-360 {
+    top: calc(env(safe-area-inset-top, 0px) + 106px) !important;
+  }
+
+  body.sem-logo-topo .btn-batimento-cardiaco,
+  body:not(:has(#btn-logo-app)) .btn-batimento-cardiaco {
+    top: calc(env(safe-area-inset-top, 0px) + 154px) !important;
+  }
+
+  body.sem-logo-topo .btn-fluxo-sanguineo,
+  body:not(:has(#btn-logo-app)) .btn-fluxo-sanguineo {
+    top: calc(env(safe-area-inset-top, 0px) + 202px) !important;
+  }
+
+  body.sem-logo-topo .btn-articulacao-topo,
+  body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
+    top: calc(env(safe-area-inset-top, 0px) + 250px) !important;
+  }
 }

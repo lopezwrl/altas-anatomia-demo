@@ -223,7 +223,7 @@ export class BarraMobileThumb {
               <button type="button" class="btn-sheet-vista" data-vista="MED">MED</button>
               <button type="button" class="btn-sheet-vista" data-vista="SUP">SUP</button>
               <button type="button" class="btn-sheet-vista" data-vista="INF">INF</button>
-              <button type="button" class="btn-sheet-vista btn-vista-girar" id="btn-sheet-girar">360°</button>
+              <button type="button" class="btn-sheet-vista btn-vista-girar" id="btn-sheet-girar">Girar</button>
             </div>
           </div>
 
@@ -362,7 +362,7 @@ export class BarraMobileThumb {
                   <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
                 </svg>
                 <div class="modulo-textos">
-                  <strong>Prévia 360° em Órbita</strong>
+                  <strong>Visitas em Órbita</strong>
                   <span>Showcase dos 6 órgãos vitais</span>
                 </div>
               </button>
