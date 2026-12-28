@@ -1677,11 +1677,21 @@ async function iniciarAtlas(): Promise<void> {
     popupProximidade.className = 'popup-proximidade oculta';
     popupProximidade.innerHTML = `
       <div class="proximidade-cabecalho">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
-        <span>Peças sob o toque:</span>
+        <div class="proximidade-titulo-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Peças sob o toque</span>
+        </div>
+        <button type="button" class="btn-fechar-proximidade" id="btn-fechar-proximidade" title="Fechar lista sem desmarcar peça" aria-label="Fechar lista">×</button>
       </div>
       <div class="proximidade-chips" id="proximidade-chips-container"></div>
     `;
+    ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((evt) => {
+      popupProximidade!.addEventListener(evt, (e) => e.stopPropagation());
+    });
+    popupProximidade.querySelector('#btn-fechar-proximidade')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      ocultarPopupProximidade();
+    });
     document.body.appendChild(popupProximidade);
   }
 

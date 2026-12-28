@@ -265,15 +265,24 @@ export class PreviaShowcase360 {
       }
     });
 
+    ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((evt) => {
+      this.tourPill.addEventListener(evt, (e) => e.stopPropagation());
+    });
+
     const btnPausar = this.tourPill.querySelector('#btn-tour-pausar') as HTMLButtonElement | null;
-    btnPausar?.addEventListener('click', () => {
+    btnPausar?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       this.rotando = !this.rotando;
       btnPausar.textContent = this.rotando ? 'Pausar' : 'Retomar';
+      btnPausar.classList.toggle('ativo', !this.rotando);
       this.config.onAlternarRotacao?.(this.rotando);
     });
 
     const btnSairTour = this.tourPill.querySelector('#btn-tour-sair');
-    btnSairTour?.addEventListener('click', () => {
+    btnSairTour?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       this.finalizarTour();
     });
   }

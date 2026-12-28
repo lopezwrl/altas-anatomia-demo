@@ -698,3 +698,122 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     top: calc(env(safe-area-inset-top, 0px) + 250px) !important;
   }
 }
+
+/* --- 11. POSICIONAMENTO LIMPO: "PEÇAS SOB O TOQUE" E "ÓRBITA 360°" NO CANTO SUPERIOR DIREITO --- */
+/* Nunca sobrepõe o dock inferior de controles nem o corpo 3D no centro */
+.popup-proximidade {
+  top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
+  right: 16px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: min(290px, calc(100vw - 88px)) !important;
+  background: var(--studio-surface) !important;
+  border: 1px solid rgba(34, 211, 238, 0.35) !important;
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  z-index: 96 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+.popup-proximidade.oculta {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-8px) !important;
+}
+
+.proximidade-cabecalho {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+  letter-spacing: normal !important;
+}
+
+.proximidade-titulo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-fechar-proximidade {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 242, 238, 0.16);
+  background: rgba(244, 242, 238, 0.08);
+  color: var(--studio-text);
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-fechar-proximidade:hover {
+  background: rgba(34, 211, 238, 0.22);
+  border-color: var(--studio-accent);
+}
+
+.tour-360-pill {
+  top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+  right: 16px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  max-width: min(390px, calc(100vw - 84px)) !important;
+  z-index: 98 !important;
+  padding: 6px 12px !important;
+}
+
+.tour-pill-conteudo {
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+
+.tour-pill-texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.tour-pill-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tour-pill-btn.ativo {
+  background: var(--studio-accent-soft) !important;
+  border-color: var(--studio-accent) !important;
+  color: var(--studio-text) !important;
+}
+
+@media (max-width: 768px) {
+  .popup-proximidade {
+    top: calc(env(safe-area-inset-top, 0px) + 58px) !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    max-width: min(260px, calc(100vw - 68px)) !important;
+  }
+
+  .tour-360-pill {
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    max-width: calc(100vw - 68px) !important;
+    padding: 5px 10px !important;
+  }
+
+  .tour-pill-texto {
+    max-width: 110px;
+    font-size: 11.5px;
+  }
+}
