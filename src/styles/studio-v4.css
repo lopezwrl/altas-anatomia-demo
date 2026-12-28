@@ -1165,3 +1165,260 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   transform: scale(1.04) !important;
   margin-right: 2px !important;
 }
+
+/* --- 14. TIPOGRAFIA MODERNA UNIFICADA E POLIMENTO MOBILE-FIRST (<= 768px) --- */
+/* Remove mistura de serif (Times/Georgia) com sans-serif que deixava textos com cara antiga */
+.gaveta-nome-pt,
+.card-titulo,
+.loader-minimal-nome,
+.previa-titulo,
+.config-textos h2 {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Consistência de alinhamento na ficha anatômica (Gaveta): título + subtítulo sempre alinhados entre si */
+.gaveta-cabecalho {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.gaveta-tag-fma {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.gaveta-titulos .gaveta-nome-pt,
+.gaveta-titulos .gaveta-nome-en-la {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.gaveta-titulos .gaveta-nome-pt {
+  font-size: 17px !important;
+  line-height: 1.28 !important;
+}
+
+.gaveta-titulos .gaveta-nome-en-la {
+  font-size: 12px !important;
+  line-height: 1.38 !important;
+  color: var(--studio-muted) !important;
+}
+
+.gaveta-acoes-rapidas .btn-acao-rapida {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+@media (max-width: 768px) {
+  /* Configurações no mobile: empilha linhas longas para zero texto espremido */
+  .config-painel-sheet .config-linha {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 10px 0 !important;
+  }
+
+  .config-painel-sheet .config-linha-texto {
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+  .config-painel-sheet .config-botoes-grupo {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .config-painel-sheet .btn-opcao-shader,
+  .config-painel-sheet .btn-opcao-geometria,
+  .config-painel-sheet .btn-opcao-voz {
+    min-height: 40px !important;
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  .config-painel-sheet .config-seletor-fps,
+  .config-painel-sheet .config-select {
+    width: 100% !important;
+    min-height: 40px !important;
+  }
+
+  /* Cards de preset (Leve / Equilibrado / Avançado) equilibrados no mobile */
+  .config-painel-sheet .config-presets-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .config-painel-sheet .pill-preset {
+    padding: 10px 6px !important;
+    gap: 4px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .config-painel-sheet .preset-nome {
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  .config-painel-sheet .preset-desc {
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+  }
+
+  .config-painel-sheet .config-secao-cabecalho {
+    justify-content: space-between !important;
+    text-align: left !important;
+  }
+
+  .config-painel-sheet .config-secao-cabecalho h3 {
+    font-size: 12px !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  .config-painel-sheet .recurso-topo {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  .config-painel-sheet .recurso-nome,
+  .config-painel-sheet .config-titulo-item {
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+
+  .config-painel-sheet .recurso-desc,
+  .config-painel-sheet .config-subtitulo-item,
+  .config-painel-sheet .card-recomendacao-texto {
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+    text-align: left !important;
+  }
+
+  /* Sheet "Mais" no mobile: adeus grade de 7 colunas esmagadas! */
+  .sheet-mais-header {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) 36px !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 12px 14px !important;
+  }
+
+  .sheet-mais-header h3,
+  .sheet-mais-header .sheet-mais-titulo {
+    grid-column: 2 !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+  }
+
+  .sheet-mais-header .btn-sheet-fechar {
+    grid-column: 3 !important;
+    justify-self: end !important;
+  }
+
+  .sheet-grade-vistas {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .btn-sheet-vista {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    padding: 0 4px !important;
+  }
+
+  .sheet-grade-acoes {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .btn-sheet-acao {
+    padding: 8px 4px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .sheet-grade-modulos {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .btn-sheet-modulo {
+    padding: 10px !important;
+    align-items: center !important;
+    text-align: left !important;
+  }
+
+  .btn-sheet-modulo strong {
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  .btn-sheet-modulo small,
+  .btn-sheet-modulo span {
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Barra inferior polegar: centralização perfeita dos 5 itens */
+  .btn-thumb-acao {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    text-align: center !important;
+  }
+
+  .btn-thumb-acao .thumb-rotulo {
+    font-size: 10.5px !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  /* Prévia 360° no mobile: 1 coluna respirável e centralizada */
+  .previa-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Gaveta no mobile: títulos e ações limpos */
+  .gaveta-lateral .gaveta-titulos {
+    padding: 10px 14px 8px !important;
+  }
+
+  .gaveta-lateral .gaveta-nome-pt {
+    font-size: 16px !important;
+  }
+
+  .gaveta-lateral .gaveta-nome-en-la {
+    font-size: 11.5px !important;
+  }
+}
