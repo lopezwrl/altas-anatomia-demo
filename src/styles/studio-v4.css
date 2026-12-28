@@ -883,8 +883,6 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
 }
 
 .card-selecao .card-bloco-info,
-.gaveta-titulos,
-.gaveta-titulo-linha,
 .filtro-info-camada,
 .busca-item-info,
 .caderno-item-info,
@@ -892,6 +890,25 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   min-width: 0 !important;
   max-width: 100% !important;
   overflow: hidden !important;
+}
+
+.gaveta-titulos,
+.gaveta-titulo-linha {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+.gaveta-titulo-linha {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+.gaveta-titulo-linha .gaveta-nome-pt {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
 }
 
 .dica-gestos {
@@ -936,4 +953,73 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   max-width: 100% !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
+}
+
+/* --- 13. TRAVAMENTO GLOBAL 1:1 DE TODOS OS BOTÕES CIRCULARES (ZERO BOTÃO OVAL/DEFORMADO) --- */
+.btn-gaveta-acao-topo,
+.btn-gaveta-fechar,
+.btn-pronuncia-audio,
+.btn-fechar-config,
+.btn-fechar-previa,
+.btn-card-fechar,
+.btn-sheet-fechar,
+.btn-fechar-proximidade,
+.btn-controle-flutuante,
+.btn-cat-fechar,
+.btn-caderno-fechar,
+.btn-busca-fechar,
+.btn-filtro-fechar,
+.btn-quiz-fechar {
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  line-height: 1 !important;
+}
+
+.btn-gaveta-acao-topo,
+.btn-gaveta-fechar,
+.btn-pronuncia-audio,
+.btn-fechar-config,
+.btn-fechar-previa,
+.btn-sheet-fechar,
+.btn-cat-fechar,
+.btn-caderno-fechar,
+.btn-busca-fechar,
+.btn-filtro-fechar,
+.btn-quiz-fechar {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+}
+
+.btn-card-fechar {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  max-width: 32px !important;
+  max-height: 32px !important;
+}
+
+.btn-fechar-proximidade {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+}
+
+.btn-pronuncia-audio.falando {
+  transform: scale(1.04) !important;
+  margin-right: 2px !important;
 }
