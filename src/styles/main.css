@@ -13,15 +13,15 @@
 }
 
 :root {
-  --cor-fundo: #000000;
-  --cor-fundo-cartao: #f7f7f7;
+  --cor-fundo: #0d0f13;
+  --cor-fundo-cartao: #f4f2ee;
   --cor-texto-primario: #111111;
   --cor-texto-secundario: #555555;
-  --cor-destaque: #06b6d4;       /* Laranja do botão Conteúdo e destaques */
-  --cor-destaque-ativo: #0891b2; /* Fundo dos botões ativos da barra */
-  --cor-fundo-toolbar: #161616;
-  --cor-fundo-sheet: rgba(15, 19, 28, 0.96);
-  --cor-fundo-modal: rgba(15, 20, 30, 0.96);
+  --cor-destaque: #d97757;       /* Terracota unificado para todos os estados ativos */
+  --cor-destaque-ativo: #c26243; /* Fundo dos botões ativos da barra */
+  --cor-fundo-toolbar: #15181e;
+  --cor-fundo-sheet: rgba(21, 24, 30, 0.96);
+  --cor-fundo-modal: rgba(21, 24, 30, 0.96);
   --raio-borda-cartao: 7px;
   --sombra-cartao: 0 4px 16px rgba(0, 0, 0, 0.5);
 }

@@ -2134,10 +2134,23 @@ async function iniciarAtlas(): Promise<void> {
 
     definirProgresso(100, 'Atlas anatômico pronto.', 2, 2);
 
-    // Fade rápido (220ms) assim que o corpo 3D está pronto na GPU
+    // Abertura cinematográfica estilo Portão (duas folhas deslizam revelando o corpo 3D)
     if (telaCarregamento) {
-      telaCarregamento.style.transition = 'opacity 0.22s ease';
-      telaCarregamento.style.opacity = '0';
+      const prefereMovimentoReduzido =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      telaCarregamento.classList.add('portao-abrindo');
+      cena.solicitarRender(60);
+
+      // Reveal suave da câmera acompanhando a abertura das folhas do portão
+      if (!prefereMovimentoReduzido) {
+        camera.camera.position.set(0, 0.84, 3.12);
+        camera.focarCorpoInteiro(0.85);
+      }
+
+      const duracaoPortaoMs = prefereMovimentoReduzido ? 180 : 820;
       setTimeout(() => {
         telaCarregamento.classList.add('oculta');
         cena.solicitarRender(60);
@@ -2148,7 +2161,7 @@ async function iniciarAtlas(): Promise<void> {
             tutorialOnboarding.abrir();
           }, 300);
         }
-      }, 220);
+      }, duracaoPortaoMs);
     }
 
     const fecharDicaGestos = () => {

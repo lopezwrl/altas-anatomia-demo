@@ -114,15 +114,15 @@ export class GerenciadorSelecao {
     }
     this.tooltipHover = elTooltip;
 
-    // Material de destaque: Ciano cirúrgico de alta luminescência (efeito Atlas 3D)
+    // Material de destaque: Terracota Anatômico unificado com a UI Studio v4.0
     this.materialDestaque = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x38bdf8),
-      emissive: new THREE.Color(0x00d2ff),
-      emissiveIntensity: 0.95,
-      roughness: 0.25,
-      metalness: 0.1,
+      color: new THREE.Color(0xe8956f),
+      emissive: new THREE.Color(0xd97757),
+      emissiveIntensity: 0.78,
+      roughness: 0.28,
+      metalness: 0.08,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.94,
       side: THREE.DoubleSide,
     });
 

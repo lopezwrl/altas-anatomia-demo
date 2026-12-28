@@ -6,17 +6,17 @@
 
 :root {
   /* 1. CORES BASE */
-  --cor-fundo-app: #000000;
-  --cor-texto-claro: #f8fafc;
+  --cor-fundo-app: #0d0f13;
+  --cor-texto-claro: #f4f2ee;
   --cor-texto-escuro: #333333;
-  --cor-texto-secundario: #555555;
-  --cor-texto-esmaecido: #4a4a4a;
+  --cor-texto-secundario: #a6a29a;
+  --cor-texto-esmaecido: #5c5953;
 
-  /* 2. CORES DE DESTAQUE E MARCADORES (PINS) */
-  --cor-laranja-destaque: #06b6d4;       /* Botão Conteúdo, modo ativo, Mostrar interface */
-  --cor-laranja-ativo-barra: #0891b2;    /* Fundo ativo dos botões da barra inferior */
-  --cor-amarelo-pins: #ffe600;           /* Pins ativos e botão PINS ligado */
-  --cor-peca-selecionada: #22d3ee;       /* Tom creme/amarelado da peça anatômica selecionada */
+  /* 2. CORES DE DESTAQUE E MARCADORES (TERRACOTA STUDIO UNIFICADO) */
+  --cor-laranja-destaque: #d97757;       /* Botão Conteúdo, modo ativo, Mostrar interface */
+  --cor-laranja-ativo-barra: #c26243;    /* Fundo ativo dos botões da barra inferior */
+  --cor-amarelo-pins: #e8956f;           /* Pins ativos e botão PINS ligado */
+  --cor-peca-selecionada: #e8956f;       /* Destaque terracota da peça anatômica selecionada */
 
   /* 3. CARTÃO DE IDENTIFICAÇÃO SUPERIOR */
   --cor-fundo-cartao: #f7f7f7;
@@ -28,8 +28,8 @@
   /* 4. BOTÃO CONTEÚDO (TOPO ESQUERDO) */
   --altura-btn-conteudo: 37px;
   --largura-btn-conteudo: 74px;
-  --cor-borda-btn-conteudo: #22d3ee;
-  --cor-fundo-btn-conteudo: #071a26;
+  --cor-borda-btn-conteudo: #d97757;
+  --cor-fundo-btn-conteudo: #1c1513;
 
   /* 5. BOTÕES CIRCULARES LATERAIS (BUSCA, FILTRO, CONFIG, FAV, AJUDA) */
   --tamanho-btn-circular: 32px;
@@ -55,12 +55,12 @@
   --cor-legenda-cartao-catalogo: #151515;
 
   /* 8. SUPERFÍCIES DA INTERFACE */
-  --cor-superficie-elevada: rgba(15, 23, 42, 0.94);
-  --cor-superficie-controle: #1b1b1b;
-  --cor-borda-interface: rgba(255, 255, 255, 0.12);
-  --cor-borda-destaque-suave: rgba(34, 211, 238, 0.28);
-  --cor-destaque-suave: rgba(34, 211, 238, 0.12);
-  --sombra-interface: 0 16px 40px rgba(0, 0, 0, 0.42);
+  --cor-superficie-elevada: rgba(21, 24, 30, 0.94);
+  --cor-superficie-controle: #15181e;
+  --cor-borda-interface: rgba(244, 242, 238, 0.12);
+  --cor-borda-destaque-suave: rgba(217, 119, 87, 0.34);
+  --cor-destaque-suave: rgba(217, 119, 87, 0.16);
+  --sombra-interface: 0 16px 40px rgba(0, 0, 0, 0.48);
 
   /* 9. TRANSIÇÕES E ANIMAÇÕES */
   --duracao-camera-rapida: 450ms;

@@ -260,3 +260,211 @@ button:active:not(:disabled),
     animation: none !important;
   }
 }
+
+/* --- 6. NORMALIZAÇÃO TOTAL DE CORES ATIVAS (TERRACOTA STUDIO #d97757) --- */
+input[type="range"] {
+  accent-color: var(--studio-accent) !important;
+}
+
+.btn-controle-flutuante.ativo,
+.btn-acao-rapida.ativo,
+.btn-camada.ativo,
+.chip-filtro.ativo,
+.chip-filtro.chip-visceras.ativo,
+.sheet-btn-ferramenta.ativo,
+.sheet-vista-btn.ativo,
+.btn-sheet-acao.ativo,
+.btn-sheet-vista.ativo,
+.btn-sheet-modulo.ativo,
+.btn-inverter-corte.ativo,
+.btn-corte-plano.ativo,
+.btn-audiencia.ativo,
+.btn-perfil-grafico.ativo,
+.btn-config-perfil.ativo,
+.btn-pronuncia-audio.tocando,
+.crumb-item.ativo,
+.btn-pins.ativo {
+  background: var(--studio-accent-soft) !important;
+  border-color: var(--studio-accent) !important;
+  color: var(--studio-text) !important;
+  box-shadow: 0 0 0 1px rgba(217, 119, 87, 0.24) inset !important;
+}
+
+.btn-controle-flutuante.ativo svg,
+.btn-acao-rapida.ativo svg,
+.sheet-btn-ferramenta.ativo svg,
+.btn-pronuncia-audio.tocando svg {
+  color: #e8956f !important;
+  stroke: #e8956f !important;
+}
+
+.switch-camada input:checked + .switch-trilho,
+.config-switch input:checked + .config-switch-trilho,
+.toggle-switch input:checked + .toggle-slider {
+  background-color: var(--studio-accent) !important;
+  border-color: var(--studio-accent) !important;
+}
+
+.badge-fma,
+.card-badge-sistema,
+.badge-sistema,
+.thumb-badge-ativo {
+  background: var(--studio-accent-soft) !important;
+  border-color: rgba(217, 119, 87, 0.42) !important;
+  color: #f0a888 !important;
+}
+
+.btn-conteudo-3d,
+.btn-mostrar-ui,
+.btn-card-ficha,
+.btn-salvar-visao-atual:hover {
+  border-color: rgba(217, 119, 87, 0.55) !important;
+}
+
+.btn-conteudo-3d.ativo,
+.btn-card-ficha:hover,
+.btn-mostrar-ui:hover {
+  background: var(--studio-accent) !important;
+  border-color: var(--studio-accent) !important;
+  color: #0d0f13 !important;
+}
+
+/* --- 7. ERGONOMIA MOBILE REFORÇADA (POLEGAR + AÇÕES RÁPIDAS SEM POLUIR) --- */
+@media (max-width: 768px) {
+  .gaveta-lateral.gaveta-parcial .gaveta-acoes-rapidas {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 8px 12px 10px !important;
+  }
+
+  .gaveta-lateral.gaveta-parcial .btn-acao-rapida {
+    min-height: 46px !important;
+    padding: 6px 4px !important;
+    border-radius: 12px !important;
+    background: rgba(244, 242, 238, 0.05) !important;
+    border: 1px solid var(--studio-border) !important;
+    font-size: 10.5px !important;
+    gap: 4px !important;
+  }
+
+  .mobile-floating-undo {
+    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 74px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: var(--studio-surface) !important;
+    border: 1px solid rgba(217, 119, 87, 0.45) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52) !important;
+    transition: bottom 220ms var(--studio-ease-out), opacity 180ms ease !important;
+  }
+
+  body.gaveta-mobile-aberta .mobile-floating-undo {
+    bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 236px) !important;
+  }
+
+  .sheet-mais-ferramentas .sheet-conteudo,
+  .sheet-mais-ferramentas {
+    background: var(--studio-surface-solid) !important;
+    border-top: 1px solid var(--studio-border-strong) !important;
+  }
+}
+
+/* --- 8. ENTRADA CINEMATOGRÁFICA ESTILO PORTÃO (GATE REVEAL) --- */
+.tela-carregamento-portao {
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+.tela-carregamento-portao .portao-folha {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 1;
+  background: radial-gradient(circle at center, #181c24 0%, #0d0f13 78%, #08090c 100%);
+  will-change: transform;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tela-carregamento-portao .portao-esquerda {
+  left: 0;
+  border-right: 1px solid rgba(217, 119, 87, 0.36);
+  box-shadow: inset -18px 0 38px rgba(0, 0, 0, 0.45);
+}
+
+.tela-carregamento-portao .portao-direita {
+  right: 0;
+  border-left: 1px solid rgba(217, 119, 87, 0.36);
+  box-shadow: inset 18px 0 38px rgba(0, 0, 0, 0.45);
+}
+
+.tela-carregamento-portao .portao-friso {
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(217, 119, 87, 0.55) 30%,
+    rgba(244, 242, 238, 0.45) 50%,
+    rgba(217, 119, 87, 0.55) 70%,
+    transparent 100%
+  );
+  opacity: 0.75;
+}
+
+.tela-carregamento-portao .portao-esquerda .portao-friso {
+  right: 12px;
+}
+
+.tela-carregamento-portao .portao-direita .portao-friso {
+  left: 12px;
+}
+
+.tela-carregamento-portao .loader-minimal-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(17, 20, 26, 0.92) !important;
+  border: 1px solid rgba(217, 119, 87, 0.28) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
+  transition: opacity 220ms ease, transform 240ms var(--studio-ease-out);
+}
+
+.tela-carregamento-portao .loader-minimal-barra {
+  background: linear-gradient(90deg, #c26243 0%, #d97757 65%, #e8956f 100%) !important;
+}
+
+/* Estado de abertura do portão */
+.tela-carregamento-portao.portao-abrindo {
+  pointer-events: none !important;
+}
+
+.tela-carregamento-portao.portao-abrindo .loader-minimal-card {
+  opacity: 0 !important;
+  transform: scale(0.94) !important;
+}
+
+.tela-carregamento-portao.portao-abrindo .portao-esquerda {
+  transform: translate3d(-102%, 0, 0) !important;
+  transition-delay: 90ms;
+}
+
+.tela-carregamento-portao.portao-abrindo .portao-direita {
+  transform: translate3d(102%, 0, 0) !important;
+  transition-delay: 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tela-carregamento-portao .portao-folha,
+  .tela-carregamento-portao .loader-minimal-card {
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+  }
+  .tela-carregamento-portao.portao-abrindo {
+    opacity: 0 !important;
+  }
+}

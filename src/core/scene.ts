@@ -181,9 +181,9 @@ export class GerenciadorCena {
     const ctx = canvas.getContext('2d');
     if (ctx) {
       const grad = ctx.createRadialGradient(256, 230, 20, 256, 256, 360);
-      grad.addColorStop(0, '#0e3a4e');   // Centro cinza-azulado cirúrgico escuro
-      grad.addColorStop(0.55, '#071e2c'); // Transição suave
-      grad.addColorStop(1, '#05101a');    // Borda escura profunda
+      grad.addColorStop(0, '#1b1f27');   // Centro ônix iluminado de estúdio
+      grad.addColorStop(0.55, '#11141a'); // Transição neutra suave
+      grad.addColorStop(1, '#090b0f');    // Borda escura profunda
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 512, 512);
     }
@@ -232,8 +232,8 @@ export class GerenciadorCena {
     this.luzPrincipal.castShadow = false;
     grupoLuzes.add(this.luzPrincipal);
 
-    // Luz de preenchimento (Fill Light) lateral fria para revelar sulcos e cavidades
-    const luzPreenchimento = new THREE.DirectionalLight(0x93c5fd, 0.52);
+    // Luz de preenchimento (Fill Light) neutra-marfim para preservar cores anatômicas reais
+    const luzPreenchimento = new THREE.DirectionalLight(0xe6dfd5, 0.50);
     luzPreenchimento.position.set(-5.0, 3.0, 4.5);
     grupoLuzes.add(luzPreenchimento);
 
