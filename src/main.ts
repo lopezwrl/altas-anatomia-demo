@@ -1321,6 +1321,12 @@ async function iniciarAtlas(): Promise<void> {
         malhaAtiva = null;
         painelInfo.ocultar();
         gavetaLateral.fechar();
+      } else {
+        picking.reindexarSemLimpar();
+        const estadoRestaurado = obterEstadoCamadas();
+        filtroSistemas?.sincronizar(estadoRestaurado);
+        catalogo?.sincronizar(estadoRestaurado);
+        cena.solicitarRender(45);
       }
     },
   });
@@ -1859,9 +1865,21 @@ async function iniciarAtlas(): Promise<void> {
   // 14.5. Barra Inferior Mobile (Thumb Zone - 5 ações principais) e Bottom Sheet Mais
   mobileBar = new BarraMobileThumb(document.body, {
     onAbrirCamadas: () => {
+      if (filtroSistemas.estaAberto()) {
+        filtroSistemas.fechar();
+        return;
+      }
+      barraBusca.fechar();
+      painelConfiguracoes.fechar();
       filtroSistemas.abrir();
     },
     onAbrirBusca: () => {
+      if (barraBusca.estaAberta()) {
+        barraBusca.fechar();
+        return;
+      }
+      filtroSistemas.fechar();
+      painelConfiguracoes.fechar();
       barraBusca.abrir();
     },
     onAlternarSexo: async () => {
@@ -1870,6 +1888,12 @@ async function iniciarAtlas(): Promise<void> {
       mobileBar.atualizarEstadoSexo(novoModo);
     },
     onAbrirAjustes: () => {
+      if (painelConfiguracoes.estaAberto()) {
+        painelConfiguracoes.fechar();
+        return;
+      }
+      filtroSistemas.fechar();
+      barraBusca.fechar();
       painelConfiguracoes.abrir();
     },
     onSelecionarVista: (vista) => {

@@ -287,6 +287,7 @@ export class ControladorBiomecanica {
 
   // Estado de visibilidade prévia do usuário (evita ligar todas as peças e restaurar gênero incorreto)
   private visibilidadeAnterior = new Map<THREE.Mesh, boolean>();
+  private opacidadeMuscularAnterior = 1.0;
 
   // Estado Three.js da articulação
   private grupoPivo: THREE.Group | null = null;
@@ -619,6 +620,12 @@ export class ControladorBiomecanica {
   }
 
   public async ativar(): Promise<void> {
+    if (this.ativo) {
+      this.minimizado = false;
+      this.containerUI.classList.remove('oculta');
+      this.containerPill.classList.add('oculta');
+      return;
+    }
     this.ativo = true;
     this.minimizado = window.innerWidth <= 640;
     this.btnAbrirTopo.classList.add('ativo');
@@ -631,8 +638,9 @@ export class ControladorBiomecanica {
     }
     this.config.onEstadoMudou?.(true);
 
-    // Salva o estado exato dos sistemas e peças que o usuário tinha na tela antes de entrar
+    // Salva o estado exato dos sistemas, peças e opacidade muscular que o usuário tinha na tela antes de entrar
     this.visibilidadeAnterior.clear();
+    this.opacidadeMuscularAnterior = this.config.modelos.obterOpacidadeSistema('muscular');
     for (const m of this.config.modelos.obterTodasMalhas()) {
       this.visibilidadeAnterior.set(m, m.visible);
     }
@@ -651,13 +659,13 @@ export class ControladorBiomecanica {
     this.btnAbrirTopo.classList.remove('ativo');
     this.containerUI.classList.add('oculta');
     this.containerPill.classList.add('oculta');
-    this.config.onEstadoMudou?.(false);
 
-    // Restaura a visibilidade anterior que o usuário estava estudando
+    // Restaura fielmente TODAS as malhas (incluindo sistemas carregados durante a biomecânica, que voltam ocultos)
     if (this.visibilidadeAnterior.size > 0) {
-      for (const [m, visivel] of this.visibilidadeAnterior.entries()) {
-        m.visible = visivel;
+      for (const m of this.config.modelos.obterTodasMalhas()) {
+        m.visible = this.visibilidadeAnterior.get(m) ?? false;
       }
+      this.visibilidadeAnterior.clear();
     } else {
       for (const m of this.config.modelos.obterTodasMalhas()) {
         const sis = m.userData.sistema;
@@ -665,7 +673,9 @@ export class ControladorBiomecanica {
       }
     }
     // Aplica exclusividade de sexo estrita (remove mamas femininas se o corpo for masculino)
+    this.config.modelos.definirOpacidadeSistema('muscular', this.opacidadeMuscularAnterior);
     this.config.modelos.aplicarExclusividadeSexo();
+    this.config.onEstadoMudou?.(false);
     this.config.camera.focarCorpoInteiro(0.55);
     this.config.onSolicitarRender(45);
   }

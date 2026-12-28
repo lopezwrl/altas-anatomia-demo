@@ -1566,4 +1566,55 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   .btn-articulacao-topo {
     display: none !important;
   }
+
+  /* Abrir e fechar com facilidade no celular: botões X e expandir com alvo de toque 42px (1:1) */
+  .btn-gaveta-acao-topo,
+  .btn-gaveta-fechar,
+  .btn-fechar-config,
+  .btn-fechar-previa,
+  .btn-fechar-filtro,
+  .btn-sheet-fechar,
+  .btn-cat-fechar,
+  .btn-caderno-fechar,
+  .btn-busca-fechar,
+  .btn-filtro-fechar,
+  .btn-quiz-fechar {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    max-width: 42px !important;
+    max-height: 42px !important;
+    background: rgba(244, 242, 238, 0.11) !important;
+    border: 1px solid rgba(244, 242, 238, 0.2) !important;
+    color: #f4f2ee !important;
+  }
+
+  .btn-card-fechar {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    max-width: 36px !important;
+    max-height: 36px !important;
+  }
+
+  /* Alças de arraste confortáveis para puxar e fechar com o polegar */
+  .gaveta-alca-container,
+  .sheet-alca-container {
+    min-height: 28px !important;
+    padding: 10px 0 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: grab !important;
+  }
+
+  .config-header .config-drag-handle {
+    width: 56px !important;
+    height: 26px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
 }

@@ -261,18 +261,13 @@ export function sanitizarConfiguracoes(raw: unknown): ConfiguracoesAppV2 {
       typeof parsed.ajusteAutomaticoResolucao === 'boolean'
         ? parsed.ajusteAutomaticoResolucao
         : false,
-    batimentoCardiaco:
-      typeof parsed.batimentoCardiaco === 'boolean'
-        ? parsed.batimentoCardiaco
-        : base.batimentoCardiaco,
+    // Todas as animações (batimento, respiração, fluxo sanguíneo e auto-rotação) sempre iniciam DESATIVADAS
+    // a cada abertura do APK/site, ficando 100% opcional ao usuário ativá-las durante o estudo.
+    batimentoCardiaco: false,
     frequenciaCardiacaBpm,
-    respiracaoPulmoes:
-      typeof parsed.respiracaoPulmoes === 'boolean'
-        ? parsed.respiracaoPulmoes
-        : base.respiracaoPulmoes,
-    fluxoSanguineo:
-      typeof parsed.fluxoSanguineo === 'boolean' ? parsed.fluxoSanguineo : base.fluxoSanguineo,
-    autoRotacao: typeof parsed.autoRotacao === 'boolean' ? parsed.autoRotacao : base.autoRotacao,
+    respiracaoPulmoes: false,
+    fluxoSanguineo: false,
+    autoRotacao: false,
     ghostingOclusao:
       typeof parsed.ghostingOclusao === 'boolean' ? parsed.ghostingOclusao : base.ghostingOclusao,
     modoReprodutorFeminino:

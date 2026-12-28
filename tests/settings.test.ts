@@ -63,4 +63,23 @@ describe('qualidade visual das configuracoes', () => {
 
     expect(getItem).toHaveBeenCalledWith(CHAVE_STORAGE_CONFIG);
   });
+
+  it('sempre inicia todas as animacoes desativadas a cada abertura mesmo se salvas como ativas', () => {
+    const getItem = vi.fn().mockReturnValue(
+      JSON.stringify({
+        preset: 'personalizado',
+        batimentoCardiaco: true,
+        respiracaoPulmoes: true,
+        fluxoSanguineo: true,
+        autoRotacao: true,
+      }),
+    );
+    vi.stubGlobal('localStorage', { getItem });
+
+    const carregado = carregarConfiguracoesSalvas();
+    expect(carregado.batimentoCardiaco).toBe(false);
+    expect(carregado.respiracaoPulmoes).toBe(false);
+    expect(carregado.fluxoSanguineo).toBe(false);
+    expect(carregado.autoRotacao).toBe(false);
+  });
 });
