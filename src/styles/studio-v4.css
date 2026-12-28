@@ -961,6 +961,10 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
 .btn-pronuncia-audio,
 .btn-fechar-config,
 .btn-fechar-previa,
+.btn-fechar-vista,
+.btn-fechar-filtro,
+.btn-presente-fechar,
+.btn-modal-foto-fechar,
 .btn-card-fechar,
 .btn-sheet-fechar,
 .btn-fechar-proximidade,
@@ -982,11 +986,22 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   line-height: 1 !important;
 }
 
+.cat-item-circulo,
+.painel-filtro-modal .flt-cor-emblema,
+.aba-icone-circulo {
+  aspect-ratio: 1 / 1 !important;
+  flex-shrink: 0 !important;
+}
+
 .btn-gaveta-acao-topo,
 .btn-gaveta-fechar,
 .btn-pronuncia-audio,
 .btn-fechar-config,
 .btn-fechar-previa,
+.btn-fechar-vista,
+.btn-fechar-filtro,
+.btn-presente-fechar,
+.btn-modal-foto-fechar,
 .btn-sheet-fechar,
 .btn-cat-fechar,
 .btn-caderno-fechar,
