@@ -473,8 +473,13 @@ input[type="range"] {
     bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 242px) !important;
   }
 
-  .sheet-mais-ferramentas .sheet-conteudo,
   .sheet-mais-ferramentas {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .sheet-mais-ferramentas .sheet-mais-painel,
+  .sheet-mais-ferramentas .sheet-conteudo {
     background: var(--studio-surface-solid) !important;
     border-top: 1px solid var(--studio-border-strong) !important;
   }
