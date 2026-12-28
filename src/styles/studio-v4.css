@@ -702,17 +702,17 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
 /* --- 11. POSICIONAMENTO LIMPO: "PEÇAS SOB O TOQUE" E "ÓRBITA 360°" NO CANTO SUPERIOR DIREITO --- */
 /* Nunca sobrepõe o dock inferior de controles nem o corpo 3D no centro */
 .popup-proximidade {
-  top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
-  right: 16px !important;
+  top: calc(env(safe-area-inset-top, 0px) + 72px) !important;
+  right: 12px !important;
   left: auto !important;
   bottom: auto !important;
   transform: none !important;
-  width: min(300px, calc(100vw - 88px)) !important;
-  max-width: min(300px, calc(100vw - 88px)) !important;
+  width: min(276px, calc(100vw - 88px)) !important;
+  max-width: min(276px, calc(100vw - 88px)) !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
   background: var(--studio-surface) !important;
-  border: 1px solid rgba(34, 211, 238, 0.35) !important;
+  border: 1px solid rgba(34, 211, 238, 0.32) !important;
   border-radius: 14px !important;
   padding: 10px 12px !important;
   z-index: 96 !important;
@@ -791,11 +791,11 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
 
 .tour-360-pill {
   top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
-  right: 16px !important;
+  right: 68px !important;
   left: auto !important;
   bottom: auto !important;
   transform: none !important;
-  max-width: min(390px, calc(100vw - 84px)) !important;
+  max-width: min(360px, calc(100vw - 140px)) !important;
   z-index: 98 !important;
   padding: 6px 12px !important;
 }
@@ -826,25 +826,80 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
 
 @media (max-width: 768px) {
   .popup-proximidade {
-    top: calc(env(safe-area-inset-top, 0px) + 58px) !important;
+    top: calc(env(safe-area-inset-top, 0px) + 74px) !important;
     right: 10px !important;
     left: auto !important;
     bottom: auto !important;
-    max-width: min(260px, calc(100vw - 68px)) !important;
+    width: min(256px, calc(100vw - 72px)) !important;
+    max-width: min(256px, calc(100vw - 72px)) !important;
   }
 
   .tour-360-pill {
     top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
-    right: 10px !important;
+    right: 58px !important;
     left: auto !important;
     bottom: auto !important;
-    max-width: calc(100vw - 68px) !important;
+    max-width: calc(100vw - 120px) !important;
     padding: 5px 10px !important;
   }
 
   .tour-pill-texto {
     max-width: 110px;
     font-size: 11.5px;
+  }
+}
+
+/* --- 11B. CARD DE SELEÇÃO MINIMALISTA NO TOPO (FIM DA FAIXA GIGANTE DE PONTA A PONTA) --- */
+.card-selecao {
+  top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  min-width: 240px !important;
+  max-width: min(460px, calc(100vw - 340px)) !important;
+  padding: 8px 12px !important;
+  border-radius: 14px !important;
+  gap: 12px !important;
+  align-items: center !important;
+  z-index: 90 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48) !important;
+}
+
+.card-selecao.oculta {
+  transform: translate(-50%, -10px) !important;
+}
+
+.card-selecao .card-titulo {
+  font-size: 14.5px !important;
+  line-height: 1.3 !important;
+  padding-bottom: 1px !important;
+}
+
+.card-selecao .card-subtitulo {
+  font-size: 11.5px !important;
+  line-height: 1.38 !important;
+  padding-bottom: 2px !important;
+}
+
+@media (max-width: 768px) {
+  .card-selecao {
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 124px) !important;
+    padding: 6px 10px !important;
+    gap: 8px !important;
+  }
+
+  .card-selecao .card-titulo {
+    font-size: 13px !important;
+  }
+
+  .card-selecao .card-subtitulo {
+    display: none !important;
   }
 }
 
