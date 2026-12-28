@@ -924,14 +924,50 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   right: auto !important;
   transform: translateX(-50%) !important;
   width: auto !important;
-  min-width: 240px !important;
-  max-width: min(460px, calc(100vw - 340px)) !important;
+  min-width: 280px !important;
+  max-width: min(480px, calc(100vw - 320px)) !important;
   padding: 8px 12px !important;
   border-radius: 14px !important;
   gap: 12px !important;
   align-items: center !important;
   z-index: 90 !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48) !important;
+}
+
+.card-selecao .card-bloco-info {
+  flex: 1 1 auto !important;
+  min-width: 120px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.card-selecao .card-linha-sistema {
+  display: flex !important;
+  align-items: center !important;
+  max-width: 100% !important;
+}
+
+.card-selecao .card-badge-sistema {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  padding: 2px 7px !important;
+  border-radius: 6px !important;
+  letter-spacing: 0.03em !important;
+}
+
+.card-selecao .card-botoes-acao {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
 }
 
 .card-selecao.oculta {
@@ -955,15 +991,15 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
     left: 50% !important;
     right: auto !important;
-    width: auto !important;
+    width: min(360px, calc(100vw - 24px)) !important;
     min-width: 0 !important;
-    max-width: calc(100vw - 124px) !important;
-    padding: 6px 10px !important;
-    gap: 8px !important;
+    max-width: calc(100vw - 24px) !important;
+    padding: 8px 12px !important;
+    gap: 10px !important;
   }
 
   .card-selecao .card-titulo {
-    font-size: 13px !important;
+    font-size: 13.5px !important;
   }
 
   .card-selecao .card-subtitulo {
@@ -1095,7 +1131,6 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
 .btn-card-fechar,
 .btn-sheet-fechar,
 .btn-fechar-proximidade,
-.btn-controle-flutuante,
 .btn-cat-fechar,
 .btn-caderno-fechar,
 .btn-busca-fechar,
@@ -1107,6 +1142,18 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   padding: 0 !important;
   border-radius: 50% !important;
   display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  line-height: 1 !important;
+}
+
+.btn-controle-flutuante {
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
@@ -1503,5 +1550,20 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     white-space: normal !important;
     overflow-wrap: anywhere !important;
     line-height: 1.25 !important;
+  }
+
+  /* No mobile, toda a coluna lateral desktop fica oculta (já existe na barra inferior polegar e no sheet Mais) */
+  .btn-busca,
+  .btn-filtro,
+  .btn-previa-topo,
+  .btn-previa-360,
+  .btn-conteudo-3d,
+  #btn-visita-360,
+  #btn-abrir-previa-360,
+  #btn-batimento-cardiaco,
+  #btn-fluxo-sanguineo,
+  #btn-biomecanica,
+  .btn-articulacao-topo {
+    display: none !important;
   }
 }
