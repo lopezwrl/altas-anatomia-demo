@@ -357,13 +357,31 @@ export class PainelConfiguracoes {
     return this.aberto;
   }
 
+  private dragRafId: number | null = null;
+
+  private limparEstilosArrasto(): void {
+    if (this.dragRafId !== null) {
+      cancelAnimationFrame(this.dragRafId);
+      this.dragRafId = null;
+    }
+    this.modalContainer.classList.remove('config-arrastando');
+    this.painel.style.transform = '';
+    this.painel.style.transition = '';
+    this.painel.style.willChange = '';
+    if (this.backdrop) {
+      this.backdrop.style.opacity = '';
+    }
+  }
+
   public abrir(): void {
+    this.limparEstilosArrasto();
     this.aberto = true;
     this.modalContainer.classList.remove('oculta');
     this.atualizarCamposInterface();
   }
 
   public fechar(): void {
+    this.limparEstilosArrasto();
     this.aberto = false;
     this.modalContainer.classList.add('oculta');
     this.callbacks.onFechar?.();
@@ -831,45 +849,130 @@ export class PainelConfiguracoes {
     });
 
     const handle = this.painel.querySelector('.config-drag-handle') as HTMLElement | null;
-    if (handle) {
+    const header = this.painel.querySelector('.config-header') as HTMLElement | null;
+    const backdrop = this.backdrop;
+    const zonasArrasto = [handle, header].filter((el): el is HTMLElement => Boolean(el));
+
+    if (zonasArrasto.length > 0) {
       let inicioY = 0;
+      let atualY = 0;
+      let ultimoY = 0;
+      let ultimoTempo = 0;
+      let velocidadeY = 0;
+      let alturaPainel = 0;
       let arrastando = false;
-      handle.addEventListener('pointerdown', (e) => {
-        inicioY = e.clientY;
-        arrastando = true;
-        handle.setPointerCapture(e.pointerId);
-        this.painel.style.transition = 'none';
-        this.painel.style.willChange = 'transform, max-height';
-      });
-      handle.addEventListener('pointermove', (e) => {
-        if (!arrastando || window.innerWidth > 768) return;
-        const deltaY = e.clientY - inicioY;
-        const limiteSuperior = -Math.min(180, Math.max(0, window.innerHeight * 0.22));
-        const deltaLimitado = Math.max(limiteSuperior, Math.min(deltaY, window.innerHeight * 0.4));
-        this.painel.style.transform = `translateY(${deltaLimitado}px)`;
-      });
-      handle.addEventListener('pointerup', (e) => {
-        if (!arrastando) return;
-        arrastando = false;
-        if (window.innerWidth > 768) {
-          this.painel.style.transform = '';
-          this.painel.style.transition = '';
-          this.painel.style.willChange = '';
-          return;
+      let moveu = false;
+      let pointerIdAtivo: number | null = null;
+      let zonaAtiva: HTMLElement | null = null;
+
+      const aplicarFrame = (deltaY: number): void => {
+        if (this.dragRafId !== null) {
+          cancelAnimationFrame(this.dragRafId);
         }
-        const deltaY = e.clientY - inicioY;
-        this.painel.style.transform = '';
-        this.painel.style.transition = '';
-        if (deltaY > 70) this.fechar();
-        else if (deltaY < -40) this.painel.classList.add('config-expandido');
-        else if (deltaY >= -40) this.painel.classList.remove('config-expandido');
-        this.painel.style.willChange = '';
-      });
-      handle.addEventListener('pointercancel', () => {
+        this.dragRafId = requestAnimationFrame(() => {
+          this.dragRafId = null;
+          if (!arrastando) return;
+          const expandido = this.painel.classList.contains('config-expandido');
+          let offsetY = 0;
+          if (deltaY >= 0) {
+            offsetY = deltaY;
+            if (backdrop) {
+              const progresso = Math.max(0, 1 - deltaY / Math.max(240, alturaPainel));
+              backdrop.style.opacity = progresso.toFixed(3);
+            }
+          } else {
+            offsetY = expandido
+              ? Math.max(-24, deltaY * 0.18)
+              : Math.max(-120, deltaY * 0.45);
+          }
+          this.painel.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+        });
+      };
+
+      const iniciar = (e: PointerEvent, zona: HTMLElement): void => {
+        if (window.innerWidth > 768) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const alvo = e.target as HTMLElement | null;
+        if (alvo?.closest('button, a, input, select, textarea')) return;
+
+        arrastando = true;
+        moveu = zona === handle;
+        pointerIdAtivo = e.pointerId;
+        zonaAtiva = zona;
+        inicioY = e.clientY;
+        atualY = inicioY;
+        ultimoY = inicioY;
+        ultimoTempo = performance.now();
+        velocidadeY = 0;
+        alturaPainel = this.painel.getBoundingClientRect().height || window.innerHeight * 0.86;
+
+        try {
+          zona.setPointerCapture(e.pointerId);
+        } catch {}
+
+        if (moveu) {
+          this.modalContainer.classList.add('config-arrastando');
+        }
+      };
+
+      const mover = (e: PointerEvent): void => {
+        if (!arrastando || (pointerIdAtivo !== null && e.pointerId !== pointerIdAtivo)) return;
+        if (window.innerWidth > 768) return;
+
+        atualY = e.clientY;
+        const deltaY = atualY - inicioY;
+
+        if (!moveu) {
+          if (Math.abs(deltaY) < 3) return;
+          moveu = true;
+          this.modalContainer.classList.add('config-arrastando');
+        }
+
+        const agora = performance.now();
+        const dt = agora - ultimoTempo;
+        if (dt >= 8) {
+          const velInst = (atualY - ultimoY) / dt;
+          velocidadeY = velocidadeY * 0.35 + velInst * 0.65;
+          ultimoY = atualY;
+          ultimoTempo = agora;
+        }
+
+        aplicarFrame(deltaY);
+      };
+
+      const finalizar = (e: PointerEvent, cancelado: boolean): void => {
+        if (!arrastando || (pointerIdAtivo !== null && e.pointerId !== pointerIdAtivo)) return;
+        const houveMovimento = moveu;
         arrastando = false;
-        this.painel.style.transform = '';
-        this.painel.style.transition = '';
-        this.painel.style.willChange = '';
+        moveu = false;
+
+        if (zonaAtiva && pointerIdAtivo !== null) {
+          try {
+            if (zonaAtiva.hasPointerCapture(pointerIdAtivo)) {
+              zonaAtiva.releasePointerCapture(pointerIdAtivo);
+            }
+          } catch {}
+        }
+        pointerIdAtivo = null;
+        zonaAtiva = null;
+
+        this.limparEstilosArrasto();
+
+        if (cancelado || !houveMovimento || window.innerWidth > 768) return;
+
+        const deltaY = atualY - inicioY;
+        if (deltaY > 42 || (velocidadeY > 0.3 && deltaY > 14)) {
+          this.fechar();
+        } else if (deltaY < -30 || (velocidadeY < -0.3 && deltaY < -12)) {
+          this.painel.classList.add('config-expandido');
+        }
+      };
+
+      zonasArrasto.forEach((zona) => {
+        zona.addEventListener('pointerdown', (e) => iniciar(e, zona));
+        zona.addEventListener('pointermove', mover);
+        zona.addEventListener('pointerup', (e) => finalizar(e, false));
+        zona.addEventListener('pointercancel', (e) => finalizar(e, true));
       });
     }
     // Botão Fechar X

@@ -39,6 +39,7 @@ export interface MobileBarCallbacks {
 export class BarraMobileThumb {
   private containerBarra: HTMLElement;
   private containerSheet: HTMLElement;
+  private sheetRafId: number | null = null;
   private callbacks: MobileBarCallbacks;
 
   // Estados
@@ -553,36 +554,139 @@ export class BarraMobileThumb {
     this.configurarArrastoSheet();
   }
 
+  private limparEstilosArrastoSheet(): void {
+    if (this.sheetRafId !== null) {
+      cancelAnimationFrame(this.sheetRafId);
+      this.sheetRafId = null;
+    }
+    this.containerSheet.classList.remove('sheet-arrastando');
+    const painel = this.containerSheet.querySelector('.sheet-mais-painel') as HTMLElement | null;
+    const backdrop = this.containerSheet.querySelector('#sheet-mais-backdrop') as HTMLElement | null;
+    if (painel) {
+      painel.style.transition = '';
+      painel.style.transform = '';
+      painel.style.willChange = '';
+    }
+    if (backdrop) {
+      backdrop.style.opacity = '';
+    }
+  }
+
   private configurarArrastoSheet(): void {
-    const alca = this.containerSheet.querySelector('#sheet-mais-alca') as HTMLElement;
-    if (!alca) return;
+    const alca = this.containerSheet.querySelector('#sheet-mais-alca') as HTMLElement | null;
+    const cabecalho = this.containerSheet.querySelector('.sheet-mais-cabecalho') as HTMLElement | null;
+    const painel = this.containerSheet.querySelector('.sheet-mais-painel') as HTMLElement | null;
+    const backdrop = this.containerSheet.querySelector('#sheet-mais-backdrop') as HTMLElement | null;
+    if (!alca || !painel) return;
+
+    const zonasArrasto = [alca, cabecalho].filter((el): el is HTMLElement => Boolean(el));
 
     let startY = 0;
     let currentY = 0;
-    const painel = this.containerSheet.querySelector('.sheet-mais-painel') as HTMLElement;
+    let lastY = 0;
+    let lastTime = 0;
+    let velocidadeY = 0;
+    let alturaPainel = 0;
+    let arrastando = false;
+    let moveu = false;
+    let pointerIdAtivo: number | null = null;
+    let zonaAtiva: HTMLElement | null = null;
 
-    alca.addEventListener('touchstart', (e) => {
-      startY = e.touches[0].clientY;
+    const aplicarFrame = (deltaY: number): void => {
+      if (this.sheetRafId !== null) {
+        cancelAnimationFrame(this.sheetRafId);
+      }
+      this.sheetRafId = requestAnimationFrame(() => {
+        this.sheetRafId = null;
+        if (!arrastando) return;
+        const offsetY = deltaY >= 0 ? deltaY : Math.max(-24, deltaY * 0.18);
+        painel.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+        if (backdrop) {
+          const progresso = deltaY >= 0 ? Math.max(0, 1 - deltaY / Math.max(220, alturaPainel)) : 1;
+          backdrop.style.opacity = progresso.toFixed(3);
+        }
+      });
+    };
+
+    const iniciar = (e: PointerEvent, zona: HTMLElement): void => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const alvo = e.target as HTMLElement | null;
+      if (alvo?.closest('button, a, input, select, textarea')) return;
+
+      arrastando = true;
+      moveu = zona === alca;
+      pointerIdAtivo = e.pointerId;
+      zonaAtiva = zona;
+      startY = e.clientY;
       currentY = startY;
-      if (painel) painel.style.transition = 'none';
-    }, { passive: true });
+      lastY = startY;
+      lastTime = performance.now();
+      velocidadeY = 0;
+      alturaPainel = painel.getBoundingClientRect().height || window.innerHeight * 0.65;
 
-    alca.addEventListener('touchmove', (e) => {
-      currentY = e.touches[0].clientY;
-      const delta = currentY - startY;
-      if (delta > 0 && painel) {
-        painel.style.transform = `translateY(${delta}px)`;
+      try {
+        zona.setPointerCapture(e.pointerId);
+      } catch {}
+
+      if (moveu) {
+        this.containerSheet.classList.add('sheet-arrastando');
       }
-    }, { passive: true });
+    };
 
-    alca.addEventListener('touchend', () => {
-      if (painel) painel.style.transition = '';
-      const delta = currentY - startY;
-      if (delta > 90) {
+    const mover = (e: PointerEvent): void => {
+      if (!arrastando || (pointerIdAtivo !== null && e.pointerId !== pointerIdAtivo)) return;
+      currentY = e.clientY;
+      const deltaY = currentY - startY;
+
+      if (!moveu) {
+        if (Math.abs(deltaY) < 3) return;
+        moveu = true;
+        this.containerSheet.classList.add('sheet-arrastando');
+      }
+
+      const agora = performance.now();
+      const dt = agora - lastTime;
+      if (dt >= 8) {
+        const velInst = (currentY - lastY) / dt;
+        velocidadeY = velocidadeY * 0.35 + velInst * 0.65;
+        lastY = currentY;
+        lastTime = agora;
+      }
+
+      aplicarFrame(deltaY);
+    };
+
+    const finalizar = (e: PointerEvent, cancelado: boolean): void => {
+      if (!arrastando || (pointerIdAtivo !== null && e.pointerId !== pointerIdAtivo)) return;
+      const houveMovimento = moveu;
+      arrastando = false;
+      moveu = false;
+
+      if (zonaAtiva && pointerIdAtivo !== null) {
+        try {
+          if (zonaAtiva.hasPointerCapture(pointerIdAtivo)) {
+            zonaAtiva.releasePointerCapture(pointerIdAtivo);
+          }
+        } catch {}
+      }
+      pointerIdAtivo = null;
+      zonaAtiva = null;
+
+      this.limparEstilosArrastoSheet();
+
+      if (cancelado || !houveMovimento) return;
+
+      const deltaY = currentY - startY;
+      if (deltaY > 42 || (velocidadeY > 0.3 && deltaY > 14)) {
         this.fecharMais();
-      } else if (painel) {
-        painel.style.transform = '';
       }
+    };
+
+    zonasArrasto.forEach((zona) => {
+      zona.addEventListener('pointerdown', (e) => iniciar(e, zona));
+      zona.addEventListener('pointermove', mover);
+      zona.addEventListener('pointerup', (e) => finalizar(e, false));
+      zona.addEventListener('pointercancel', (e) => finalizar(e, true));
     });
   }
 
@@ -595,6 +699,7 @@ export class BarraMobileThumb {
   }
 
   public abrirMais(): void {
+    this.limparEstilosArrastoSheet();
     this.modoMaisAberto = true;
     this.containerSheet.classList.remove('oculta');
     requestAnimationFrame(() => {
@@ -605,16 +710,16 @@ export class BarraMobileThumb {
 
   public fecharMais(): void {
     if (!this.modoMaisAberto) return;
+    this.limparEstilosArrastoSheet();
     this.modoMaisAberto = false;
     this.containerSheet.classList.remove('aberto');
     this.btnMais.classList.remove('ativo');
     setTimeout(() => {
       if (!this.modoMaisAberto) {
         this.containerSheet.classList.add('oculta');
-        const painel = this.containerSheet.querySelector('.sheet-mais-painel') as HTMLElement;
-        if (painel) painel.style.transform = '';
+        this.limparEstilosArrastoSheet();
       }
-    }, 280);
+    }, 240);
   }
 
   public estaMaisAberto(): boolean {

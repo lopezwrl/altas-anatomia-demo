@@ -367,91 +367,180 @@ export class GavetaLateralAnatomica {
     this.configurarErgonomia();
   }
 
-  private configurarArrastoBottomsheet(): void {
-    const alca = this.container.querySelector('#gaveta-alca-touch') as HTMLElement;
-    const conteudo = this.container.querySelector('#gaveta-conteudo') as HTMLElement;
-    if (!alca || !conteudo) return;
-
-    let startY = 0;
-    let currentY = 0;
-    let startTime = 0;
-    let arrastando = false;
-    let alturaAoIniciar: AlturaGaveta = 'fechado';
-
-    alca.addEventListener('pointerdown', (e) => {
-      arrastando = true;
-      alca.setPointerCapture(e.pointerId);
-      startY = e.clientY;
-      currentY = startY;
-      startTime = Date.now();
-      alturaAoIniciar = this.alturaAtual;
-      conteudo.style.transition = 'none';
-      conteudo.style.willChange = 'max-height, transform';
-    });
-
-    alca.addEventListener('pointermove', (e) => {
-      if (!arrastando) return;
-      currentY = e.clientY;
-      const deltaY = currentY - startY;
-      if (window.innerWidth > 768) return;
-
-      const alturaCheia = window.innerHeight * 0.64;
-      const alturaParcial = 148;
-
-      if (alturaAoIniciar === 'parcial' && deltaY < 0) {
-        const alturaArrastada = Math.min(alturaCheia, alturaParcial + Math.abs(deltaY));
-        conteudo.style.maxHeight = `${alturaArrastada}px`;
-        conteudo.style.transform = 'none';
-        if (alturaArrastada > Math.max(220, window.innerHeight * 0.38)) {
-          this.container.classList.remove('gaveta-parcial');
-          this.container.classList.add('gaveta-cheio');
-        }
-      } else if (alturaAoIniciar === 'parcial' && deltaY >= 0) {
-        conteudo.style.maxHeight = `${Math.max(alturaParcial, alturaParcial - deltaY)}px`;
-      } else if (alturaAoIniciar === 'cheio' && deltaY > 0) {
-        const alturaArrastada = Math.max(alturaParcial, alturaCheia - deltaY);
-        conteudo.style.maxHeight = `${alturaArrastada}px`;
-        conteudo.style.transform = 'none';
-        if (alturaArrastada <= alturaParcial + 18) {
-          this.container.classList.remove('gaveta-cheio');
-          this.container.classList.add('gaveta-parcial');
-        }
-      } else if (alturaAoIniciar === 'cheio' && deltaY <= 0) {
-        const alturaArrastada = Math.min(alturaCheia, alturaCheia + Math.abs(deltaY));
-        conteudo.style.maxHeight = `${alturaArrastada}px`;
-        conteudo.style.transform = 'none';
-        this.container.classList.remove('gaveta-parcial');
-        this.container.classList.add('gaveta-cheio');
-      }
-    });
-
-    const finalizarArrasto = () => {
-      if (!arrastando) return;
-      arrastando = false;
+  private limparEstilosArrasto(): void {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+    this.container.classList.remove('gaveta-arrastando');
+    const conteudo = this.container.querySelector('#gaveta-conteudo') as HTMLElement | null;
+    const backdrop = this.container.querySelector('#gaveta-backdrop') as HTMLElement | null;
+    if (conteudo) {
       conteudo.style.transition = '';
       conteudo.style.transform = '';
       conteudo.style.maxHeight = '';
+      conteudo.style.opacity = '';
       conteudo.style.willChange = '';
+    }
+    if (backdrop) {
+      backdrop.style.opacity = '';
+    }
+  }
+
+  private configurarArrastoBottomsheet(): void {
+    const alca = this.container.querySelector('#gaveta-alca-touch') as HTMLElement | null;
+    const cabecalho = this.container.querySelector('.gaveta-cabecalho') as HTMLElement | null;
+    const titulos = this.container.querySelector('.gaveta-titulos') as HTMLElement | null;
+    const conteudo = this.container.querySelector('#gaveta-conteudo') as HTMLElement | null;
+    const backdrop = this.container.querySelector('#gaveta-backdrop') as HTMLElement | null;
+    if (!alca || !conteudo) return;
+
+    const zonasArrasto = [alca, cabecalho, titulos].filter((el): el is HTMLElement => Boolean(el));
+
+    let startY = 0;
+    let currentY = 0;
+    let lastY = 0;
+    let lastTime = 0;
+    let velocidadeY = 0;
+    let alturaConteudo = 0;
+    let arrastando = false;
+    let moveu = false;
+    let pointerIdAtivo: number | null = null;
+    let zonaAtiva: HTMLElement | null = null;
+    let alturaAoIniciar: AlturaGaveta = 'fechado';
+
+    const aplicarFrameArrasto = (deltaY: number): void => {
+      if (this.rafId !== null) {
+        cancelAnimationFrame(this.rafId);
+      }
+      this.rafId = requestAnimationFrame(() => {
+        this.rafId = null;
+        if (!arrastando) return;
+
+        let offsetY = 0;
+        if (alturaAoIniciar === 'cheio') {
+          if (deltaY >= 0) {
+            offsetY = deltaY;
+            if (backdrop) {
+              const progresso = Math.max(0, 1 - deltaY / Math.max(220, alturaConteudo));
+              backdrop.style.opacity = progresso.toFixed(3);
+            }
+          } else {
+            offsetY = Math.max(-28, deltaY * 0.18);
+          }
+        } else if (alturaAoIniciar === 'parcial') {
+          if (deltaY >= 0) {
+            offsetY = deltaY;
+            const opacidade = Math.max(0.35, 1 - deltaY / 220);
+            conteudo.style.opacity = opacidade.toFixed(3);
+          } else {
+            offsetY = Math.max(-140, deltaY * 0.7);
+            conteudo.style.opacity = '';
+          }
+        }
+
+        conteudo.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+      });
+    };
+
+    const iniciarArrasto = (e: PointerEvent, zona: HTMLElement): void => {
+      if (window.innerWidth > 768) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const alvo = e.target as HTMLElement | null;
+      if (alvo?.closest('button, a, input, select, textarea')) return;
+
+      arrastando = true;
+      moveu = zona === alca;
+      pointerIdAtivo = e.pointerId;
+      zonaAtiva = zona;
+      startY = e.clientY;
+      currentY = startY;
+      lastY = startY;
+      lastTime = performance.now();
+      velocidadeY = 0;
+      alturaAoIniciar = this.alturaAtual;
+      alturaConteudo = conteudo.getBoundingClientRect().height || window.innerHeight * 0.64;
+
+      try {
+        zona.setPointerCapture(e.pointerId);
+      } catch {}
+
+      if (moveu) {
+        this.container.classList.add('gaveta-arrastando');
+      }
+    };
+
+    const moverArrasto = (e: PointerEvent): void => {
+      if (!arrastando || (pointerIdAtivo !== null && e.pointerId !== pointerIdAtivo)) return;
+      if (window.innerWidth > 768) return;
+
+      currentY = e.clientY;
       const deltaY = currentY - startY;
-      const tempo = Date.now() - startTime;
-      const velocidade = Math.abs(deltaY) / Math.max(tempo, 1);
+
+      if (!moveu) {
+        if (Math.abs(deltaY) < 3) return;
+        moveu = true;
+        this.container.classList.add('gaveta-arrastando');
+      }
+
+      const agora = performance.now();
+      const dt = agora - lastTime;
+      if (dt >= 8) {
+        const velInst = (currentY - lastY) / dt;
+        velocidadeY = velocidadeY * 0.35 + velInst * 0.65;
+        lastY = currentY;
+        lastTime = agora;
+      }
+
+      aplicarFrameArrasto(deltaY);
+    };
+
+    const finalizarArrasto = (e: PointerEvent, cancelado: boolean): void => {
+      if (!arrastando || (pointerIdAtivo !== null && e.pointerId !== pointerIdAtivo)) return;
+      const houveMovimento = moveu;
+      arrastando = false;
+      moveu = false;
+
+      if (zonaAtiva && pointerIdAtivo !== null) {
+        try {
+          if (zonaAtiva.hasPointerCapture(pointerIdAtivo)) {
+            zonaAtiva.releasePointerCapture(pointerIdAtivo);
+          }
+        } catch {}
+      }
+      pointerIdAtivo = null;
+      zonaAtiva = null;
+
+      this.limparEstilosArrasto();
+
+      if (cancelado || !houveMovimento) return;
+
+      const deltaY = currentY - startY;
 
       if (alturaAoIniciar === 'parcial') {
-        if (deltaY < -40 || (velocidade > 0.4 && deltaY < -15)) {
+        if (deltaY < -30 || (velocidadeY < -0.3 && deltaY < -12)) {
           this.definirAltura('cheio');
-        } else if (deltaY > 50) {
+        } else if (deltaY > 36 || (velocidadeY > 0.3 && deltaY > 12)) {
           this.fechar();
           this.config.onFechar();
         }
       } else if (alturaAoIniciar === 'cheio') {
-        if (deltaY > 60 || (velocidade > 0.4 && deltaY > 20)) {
+        const limiteFecharDireto = Math.max(170, alturaConteudo * 0.52);
+        if (deltaY > limiteFecharDireto || (velocidadeY > 0.85 && deltaY > 70)) {
+          this.fechar();
+          this.config.onFechar();
+        } else if (deltaY > 38 || (velocidadeY > 0.3 && deltaY > 14)) {
           this.definirAltura('parcial');
         }
       }
     };
 
-    alca.addEventListener('pointerup', finalizarArrasto);
-    alca.addEventListener('pointercancel', finalizarArrasto);
+    zonasArrasto.forEach((zona) => {
+      zona.addEventListener('pointerdown', (e) => iniciarArrasto(e, zona));
+      zona.addEventListener('pointermove', moverArrasto);
+      zona.addEventListener('pointerup', (e) => finalizarArrasto(e, false));
+      zona.addEventListener('pointercancel', (e) => finalizarArrasto(e, true));
+    });
   }
 
   /**
@@ -555,6 +644,7 @@ export class GavetaLateralAnatomica {
   }
 
   public definirAltura(altura: AlturaGaveta): void {
+    this.limparEstilosArrasto();
     this.alturaAtual = altura;
     if (altura === 'fechado') {
       this.fechar();
@@ -644,6 +734,7 @@ export class GavetaLateralAnatomica {
   }
 
   public fechar(): void {
+    this.limparEstilosArrasto();
     this.interromperFala();
     this.alturaAtual = 'fechado';
     this.container.classList.remove('gaveta-aberta', 'gaveta-parcial', 'gaveta-cheio');

@@ -131,6 +131,152 @@ describe('Stress Test: Abrir a guia (Drawer) 516 vezes', () => {
     expect(onFechar).toHaveBeenCalledTimes(1);
     expect(gaveta.estaAberta()).toBe(false);
   });
+
+  it('arrasta a ficha no mobile via GPU (translate3d) com resposta leve em todas as direções', () => {
+    const originalWidth = window.innerWidth;
+    const originalRaf = window.requestAnimationFrame;
+    Object.defineProperty(window, 'innerWidth', { value: 390, configurable: true });
+    window.requestAnimationFrame = ((cb: FrameRequestCallback) => {
+      cb(performance.now());
+      return 1;
+    }) as typeof window.requestAnimationFrame;
+
+    try {
+      const onFechar = vi.fn();
+      const gaveta = new GavetaLateralAnatomica({
+        onFocar: vi.fn(),
+        onIsolar: vi.fn(),
+        onAlternarTransparencia: vi.fn(),
+        onOcultar: vi.fn(),
+        onFechar,
+      });
+
+      const container = document.getElementById('gaveta-lateral-anatomica')!;
+      const alca = container.querySelector<HTMLElement>('#gaveta-alca-touch')!;
+      const cabecalho = container.querySelector<HTMLElement>('.gaveta-cabecalho')!;
+      const conteudo = container.querySelector<HTMLElement>('#gaveta-conteudo')!;
+
+      // 1. Em 'parcial', arrastar levemente para baixo acompanha o dedo via translate3d e fecha
+      gaveta.exibir(dadosExemplo, 'parcial');
+      alca.dispatchEvent(new PointerEvent('pointerdown', { clientY: 500, pointerId: 1, bubbles: true }));
+      expect(container.classList.contains('gaveta-arrastando')).toBe(true);
+      alca.dispatchEvent(new PointerEvent('pointermove', { clientY: 545, pointerId: 1, bubbles: true }));
+      expect(conteudo.style.transform).toBe('translate3d(0, 45px, 0)');
+      expect(conteudo.style.maxHeight).toBe('');
+      alca.dispatchEvent(new PointerEvent('pointerup', { clientY: 545, pointerId: 1, bubbles: true }));
+      expect(container.classList.contains('gaveta-arrastando')).toBe(false);
+      expect(gaveta.estaAberta()).toBe(false);
+      expect(onFechar).toHaveBeenCalledTimes(1);
+
+      // 2. Em 'parcial', arrastar levemente para cima expande para 'cheio'
+      gaveta.exibir(dadosExemplo, 'parcial');
+      alca.dispatchEvent(new PointerEvent('pointerdown', { clientY: 500, pointerId: 2, bubbles: true }));
+      alca.dispatchEvent(new PointerEvent('pointermove', { clientY: 460, pointerId: 2, bubbles: true }));
+      expect(conteudo.style.transform).toContain('translate3d(0, -');
+      alca.dispatchEvent(new PointerEvent('pointerup', { clientY: 460, pointerId: 2, bubbles: true }));
+      expect(gaveta.obterAltura()).toBe('cheio');
+
+      // 3. Em 'cheio', arrastar levemente para baixo pelo cabeçalho recolhe para 'parcial'
+      cabecalho.dispatchEvent(new PointerEvent('pointerdown', { clientY: 300, pointerId: 3, bubbles: true }));
+      cabecalho.dispatchEvent(new PointerEvent('pointermove', { clientY: 350, pointerId: 3, bubbles: true }));
+      expect(conteudo.style.transform).toBe('translate3d(0, 50px, 0)');
+      cabecalho.dispatchEvent(new PointerEvent('pointerup', { clientY: 350, pointerId: 3, bubbles: true }));
+      expect(gaveta.obterAltura()).toBe('parcial');
+
+      // 4. Em 'cheio', arrastar profundamente para baixo fecha diretamente
+      gaveta.definirAltura('cheio');
+      alca.dispatchEvent(new PointerEvent('pointerdown', { clientY: 200, pointerId: 4, bubbles: true }));
+      alca.dispatchEvent(new PointerEvent('pointermove', { clientY: 520, pointerId: 4, bubbles: true }));
+      alca.dispatchEvent(new PointerEvent('pointerup', { clientY: 520, pointerId: 4, bubbles: true }));
+      expect(gaveta.estaAberta()).toBe(false);
+      expect(onFechar).toHaveBeenCalledTimes(2);
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { value: originalWidth, configurable: true });
+      window.requestAnimationFrame = originalRaf;
+    }
+  });
+
+  it('arrasta os bottom sheets Mais e Ajustes com GPU (translate3d) e limpa transform ao fechar', () => {
+    const originalWidth = window.innerWidth;
+    const originalRaf = window.requestAnimationFrame;
+    Object.defineProperty(window, 'innerWidth', { value: 390, configurable: true });
+    window.requestAnimationFrame = ((cb: FrameRequestCallback) => {
+      cb(performance.now());
+      return 1;
+    }) as typeof window.requestAnimationFrame;
+
+    try {
+      // 1. Bottom Sheet "Mais"
+      const mobileBar = new BarraMobileThumb(document.body, {
+        onAbrirCamadas: vi.fn(),
+        onAbrirBusca: vi.fn(),
+        onAlternarSexo: vi.fn(),
+        onAbrirAjustes: vi.fn(),
+        onSelecionarVista: vi.fn(),
+        onResetarVista: vi.fn(),
+        onAlternarAutoRotacao: vi.fn(),
+        onAlternarTransparencia: vi.fn(),
+        onMudarOpacidade: vi.fn(),
+        onCentralizar: vi.fn(),
+        onAlternarIsolar: vi.fn(),
+        onAlternarSelecaoMultipla: vi.fn(),
+        onOcultarPecas: vi.fn(),
+        onDesfazer: vi.fn(),
+        onRedefinir: vi.fn(),
+        onAbrirBiomecanica: vi.fn(),
+        onAbrirPrevia360: vi.fn(),
+        onAlternarBatimento: vi.fn(),
+        onAlternarFluxo: vi.fn(),
+      });
+
+      mobileBar.abrirMais();
+      const sheetMais = document.getElementById('sheet-mais-ferramentas')!;
+      const painelMais = sheetMais.querySelector<HTMLElement>('.sheet-mais-painel')!;
+      const cabecalhoMais = sheetMais.querySelector<HTMLElement>('.sheet-mais-cabecalho')!;
+
+      cabecalhoMais.dispatchEvent(new PointerEvent('pointerdown', { clientY: 300, pointerId: 10, bubbles: true }));
+      cabecalhoMais.dispatchEvent(new PointerEvent('pointermove', { clientY: 355, pointerId: 10, bubbles: true }));
+      expect(sheetMais.classList.contains('sheet-arrastando')).toBe(true);
+      expect(painelMais.style.transform).toBe('translate3d(0, 55px, 0)');
+      cabecalhoMais.dispatchEvent(new PointerEvent('pointerup', { clientY: 355, pointerId: 10, bubbles: true }));
+      expect(sheetMais.classList.contains('sheet-arrastando')).toBe(false);
+      expect(painelMais.style.transform).toBe('');
+      expect(mobileBar.estaMaisAberto()).toBe(false);
+
+      // 2. Bottom Sheet "Ajustes" (PainelConfiguracoes)
+      const onFecharConfig = vi.fn();
+      const painelConfig = new PainelConfiguracoes(document.body, {
+        onMudancaConfig: vi.fn(),
+        onFechar: onFecharConfig,
+      });
+      painelConfig.abrir();
+
+      const modalConfig = document.querySelector<HTMLElement>('.modal-configuracoes-atlas')!;
+      const sheetConfig = modalConfig.querySelector<HTMLElement>('.config-painel-sheet')!;
+      const headerConfig = modalConfig.querySelector<HTMLElement>('.config-header')!;
+
+      // Puxar para cima expande
+      headerConfig.dispatchEvent(new PointerEvent('pointerdown', { clientY: 300, pointerId: 11, bubbles: true }));
+      headerConfig.dispatchEvent(new PointerEvent('pointermove', { clientY: 255, pointerId: 11, bubbles: true }));
+      expect(modalConfig.classList.contains('config-arrastando')).toBe(true);
+      expect(sheetConfig.style.transform).toContain('translate3d(0, -');
+      headerConfig.dispatchEvent(new PointerEvent('pointerup', { clientY: 255, pointerId: 11, bubbles: true }));
+      expect(sheetConfig.classList.contains('config-expandido')).toBe(true);
+      expect(sheetConfig.style.transform).toBe('');
+
+      // Puxar levemente para baixo fecha sem deixar transform residual
+      headerConfig.dispatchEvent(new PointerEvent('pointerdown', { clientY: 300, pointerId: 12, bubbles: true }));
+      headerConfig.dispatchEvent(new PointerEvent('pointermove', { clientY: 355, pointerId: 12, bubbles: true }));
+      expect(sheetConfig.style.transform).toBe('translate3d(0, 55px, 0)');
+      headerConfig.dispatchEvent(new PointerEvent('pointerup', { clientY: 355, pointerId: 12, bubbles: true }));
+      expect(modalConfig.classList.contains('config-arrastando')).toBe(false);
+      expect(sheetConfig.style.transform).toBe('');
+      expect(onFecharConfig).toHaveBeenCalledTimes(1);
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { value: originalWidth, configurable: true });
+      window.requestAnimationFrame = originalRaf;
+    }
+  });
 });
 
 describe('Testes de Todos os Botões: BarraMobileThumb & Bottom Sheet Mais', () => {
