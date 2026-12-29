@@ -1,4 +1,4 @@
-# Relatório de QA — Natlas 3D
+# Relatório de QA — Naltas 3D
 
 Data: 02/11/2026  
 Branch: `qa/polimento-apk`  

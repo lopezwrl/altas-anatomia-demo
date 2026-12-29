@@ -37,8 +37,8 @@ if (fs.existsSync(manifestPath)) {
   console.log('android:largeHeap="true", hardwareAccelerated e TTS_SERVICE queries configurados no AndroidManifest.xml.');
 }
 
-// 3. strings.xml: nome configurável (Natlas 3D ou Atlas Demo)
-const appName = process.env.ANDROID_APP_NAME || 'Natlas 3D';
+// 3. strings.xml: nome configurável (Naltas 3D ou Naltas Demo)
+const appName = process.env.ANDROID_APP_NAME || 'Naltas 3D';
 const stringsPath = path.join('android', 'app', 'src', 'main', 'res', 'values', 'strings.xml');
 if (fs.existsSync(stringsPath)) {
   let strings = fs.readFileSync(stringsPath, 'utf8');

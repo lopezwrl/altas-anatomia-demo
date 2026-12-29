@@ -37,7 +37,7 @@ export class GuiaPassoAPasso {
     {
       numero: 1,
       badge: 'BEM-VINDO',
-      titulo: 'Natlas 3D',
+      titulo: 'Naltas 3D',
       subtitulo: 'Ambiente Clínico e Interativo',
       iconeSvg: `
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

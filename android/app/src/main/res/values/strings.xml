@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Atlas Demo</string>
-    <string name="title_activity_main">Atlas Demo</string>
+    <string name="app_name">Naltas Demo</string>
+    <string name="title_activity_main">Naltas Demo</string>
     <string name="package_name">com.lo.naltas3d</string>
     <string name="custom_url_scheme">com.lo.naltas3d</string>
 </resources>

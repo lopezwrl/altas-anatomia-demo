@@ -1,6 +1,6 @@
 {
   "appId": "com.lo.atlasdemo",
-  "appName": "Atlas Demo",
+  "appName": "Naltas Demo",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

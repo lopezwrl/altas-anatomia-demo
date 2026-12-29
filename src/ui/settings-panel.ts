@@ -419,7 +419,7 @@ export class PainelConfiguracoes {
         <div class="config-drag-handle" aria-hidden="true"></div>
         <div class="config-header-titulo">
           <div class="config-textos">
-            <h2>Configurações do Natlas 3D</h2>
+            <h2>Configurações do Naltas 3D</h2>
             <p>Ajuste desempenho gráfico, fisiologia e recursos anatômicos</p>
           </div>
         </div>
@@ -790,7 +790,7 @@ export class PainelConfiguracoes {
         <!-- SEÇÃO PÚBLICA: SOBRE / CRÉDITOS -->
         <div class="config-secao config-secao-sobre aba-oculta" data-aba-grupo="app">
           <div class="config-secao-cabecalho">
-            <h3>Sobre o Atlas Demo</h3>
+            <h3>Sobre o Naltas Demo</h3>
           </div>
           <div class="config-sobre-conteudo">
             <div class="config-sobre-idealizacao">
@@ -811,7 +811,7 @@ export class PainelConfiguracoes {
             </div>
             <div class="config-versao-linha" id="linha-versao-app" title="Versão do Aplicativo">
               <span class="config-versao-rotulo">Versão do Aplicativo</span>
-              <span class="config-versao-numero">v2.3.0 (Atlas Demo Open Source)</span>
+              <span class="config-versao-numero">v2.3.0 (Naltas Demo Open Source)</span>
             </div>
           </div>
         </div>

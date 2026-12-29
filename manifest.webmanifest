@@ -1,6 +1,6 @@
 {
-  "name": "Atlas Demo 3D",
-  "short_name": "Atlas Demo",
+  "name": "Naltas 3D Demo",
+  "short_name": "Naltas Demo",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#071522",

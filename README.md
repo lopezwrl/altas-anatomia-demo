@@ -1,4 +1,4 @@
-# Natlas 3D — Atlas de Anatomia Humana Interativo
+# Naltas 3D — Atlas de Anatomia Humana Interativo
 
 [![Build APK](https://github.com/lopezwrl/altas-anatomia/actions/workflows/build-apk.yml/badge.svg)](https://github.com/lopezwrl/altas-anatomia/actions/workflows/build-apk.yml)
 [![Tests](https://img.shields.io/badge/Tests-37%20passed%20(100%25)-brightgreen.svg)](tests/)

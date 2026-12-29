@@ -37,7 +37,7 @@ jobs:
       - name: Configure Android Project for 3D GLB & Draco
         run: node scripts/configurar-android.mjs
         env:
-          ANDROID_APP_NAME: Atlas Demo
+          ANDROID_APP_NAME: Naltas Demo
           ANDROID_VERSION_NAME: 2.3.0
           ANDROID_VERSION_CODE: 11
       - name: Generate icons
@@ -48,8 +48,8 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Atlas-Demo-v2.3.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Naltas-Demo-v2.3.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Atlas-Demo-v2.3.0-apk
-          path: android/app/build/outputs/apk/debug/Atlas-Demo-v2.3.0.apk
+          name: Naltas-Demo-v2.3.0-apk
+          path: android/app/build/outputs/apk/debug/Naltas-Demo-v2.3.0.apk
