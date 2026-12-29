@@ -1337,13 +1337,21 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     gap: 8px !important;
   }
 
+  .config-painel-sheet .config-botoes-grupo.config-botoes-voz {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
   .config-painel-sheet .btn-opcao-shader,
   .config-painel-sheet .btn-opcao-geometria,
-  .config-painel-sheet .btn-opcao-voz {
+  .config-painel-sheet .btn-opcao-voz,
+  .config-painel-sheet .config-aba-btn,
+  .config-painel-sheet .btn-calibrar-auto {
     min-height: 40px !important;
     width: 100% !important;
-    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
     justify-content: center !important;
+    text-align: center !important;
   }
 
   .config-painel-sheet .config-seletor-fps,
@@ -1468,6 +1476,17 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     text-align: center !important;
     justify-content: center !important;
     padding: 0 4px !important;
+  }
+
+  #btn-sheet-girar {
+    grid-column: span 2 !important;
+  }
+
+  .btn-sheet-corte {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
   }
 
   .sheet-grade-acoes {
@@ -1608,10 +1627,21 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     font-size: 11.5px !important;
   }
 
+  /* Cabeçalhos com botão X de 42px: colunas simétricas para centralização exata no mobile */
+  .config-header,
+  .previa-cabecalho,
+  .caderno-topo,
+  .caderno-cabecalho,
+  .filtro-cabecalho,
+  .favoritos-cabecalho,
+  .modal-cabecalho-generico,
+  .sheet-cabecalho {
+    grid-template-columns: 42px minmax(0, 1fr) 42px !important;
+  }
+
   /* Caderno de Estudos (.caderno-topo), Catálogo (.cat-topo), Guia (.onboarding) e Quiz 3D no mobile */
   .caderno-topo {
     display: grid !important;
-    grid-template-columns: 36px minmax(0, 1fr) 36px !important;
     align-items: center !important;
     gap: 8px !important;
     padding: 12px 14px !important;
@@ -1632,6 +1662,13 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 10px !important;
+  }
+
+  .cat-bloco-topo {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    text-align: center !important;
   }
 
   .cat-titulo-wrap,
@@ -1659,11 +1696,36 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
     line-height: 1.28 !important;
   }
 
-  .onboarding-cabecalho,
+  .onboarding-conteudo {
+    align-items: center !important;
+  }
+
+  .onboarding-icone-container {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
   .onboarding-titulo,
-  .onboarding-subtitulo {
+  .onboarding-subtitulo,
+  .onboarding-descricao {
+    width: 100% !important;
     text-align: center !important;
     letter-spacing: normal !important;
+  }
+
+  .onboarding-lista-destaques,
+  .onboarding-dica-rodape {
+    width: 100% !important;
+  }
+
+  .onboarding-destaque-item,
+  .onboarding-destaque-item .destaque-texto {
+    text-align: left !important;
+  }
+
+  .onboarding-dica-rodape {
+    justify-content: center !important;
+    text-align: center !important;
   }
 
   .hud-quiz-3d {
@@ -1678,6 +1740,19 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   .hud-quiz-3d .quiz-3d-topo {
     justify-content: space-between !important;
     gap: 8px !important;
+  }
+
+  .hud-quiz-3d .quiz-3d-pergunta-linha,
+  .hud-quiz-3d .quiz-3d-feedback {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .hud-quiz-3d .quiz-3d-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
   }
 
   .painel-filtro-modal .flt-item-titulo {
@@ -1711,8 +1786,10 @@ body:not(:has(#btn-logo-app)) .btn-articulacao-topo {
   .btn-cat-fechar,
   .btn-caderno-fechar,
   .btn-busca-fechar,
+  .btn-fechar-busca,
   .btn-filtro-fechar,
-  .btn-quiz-fechar {
+  .btn-quiz-fechar,
+  .quiz-3d-btn-fechar {
     width: 42px !important;
     height: 42px !important;
     min-width: 42px !important;
